@@ -3,10 +3,11 @@ import SwiftUI
 
 struct ShowcaseRootView: View {
   @Binding var appearance: ShowcaseAppearance
+  @State private var selection: ShowcaseSection?
 
   var body: some View {
-    NavigationStack {
-      List {
+    NavigationSplitView {
+      List(selection: $selection) {
         Section {
           Picker("Appearance", selection: $appearance) {
             ForEach(ShowcaseAppearance.allCases) { appearance in
@@ -26,9 +27,16 @@ struct ShowcaseRootView: View {
       }
       .dsListBackgroundColor(.dsBackground)
       .navigationTitle(Text(verbatim: "JDesignSystem"))
-      .navigationDestination(for: ShowcaseSection.self) { section in
-        section.destination
-          .navigationTitle(Text(verbatim: section.title))
+    } detail: {
+      if let selection {
+        selection.destination
+          .navigationTitle(Text(verbatim: selection.title))
+      } else {
+        ContentUnavailableView {
+          Text(verbatim: "Pick a component")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.dsBackground)
       }
     }
   }

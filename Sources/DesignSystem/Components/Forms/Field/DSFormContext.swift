@@ -92,17 +92,14 @@ private struct DSKeyboardToolbarModifier<Field: Hashable & CaseIterable>: ViewMo
   let order: [Field]
   let toolbar: DSFormKeyboardToolbar?
 
-  @ViewBuilder
   func body(content: Content) -> some View {
     #if os(iOS)
-    if let toolbar {
-      content.toolbar {
+    content.toolbar {
+      if let toolbar {
         ToolbarItemGroup(placement: .keyboard) {
           DSKeyboardToolbarButtons(focus: focus, order: order, toolbar: toolbar)
         }
       }
-    } else {
-      content
     }
     #else
     content

@@ -16,6 +16,7 @@ public struct DSTextArea: View {
 
   @Binding private var text: String
   @Environment(\.isEnabled) private var isEnabled
+  @Environment(\.locale) private var locale
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
@@ -109,7 +110,8 @@ public struct DSTextArea: View {
         Spacer(minLength: .spacingXXS)
 
         if showsCharacterCount, let maxLength {
-          Text(verbatim: "\(text.count)/\(maxLength)")
+          let number = IntegerFormatStyle<Int>.number.locale(locale)
+          Text(verbatim: "\(text.count.formatted(number))/\(maxLength.formatted(number))")
             .font(.caption)
             .foregroundStyle(appearance.supportColor(state: resolvedState, isEnabled: isEnabled))
         }

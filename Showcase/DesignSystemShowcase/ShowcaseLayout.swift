@@ -89,7 +89,7 @@ struct SkeletonShowcase: View {
       DSDivider()
 
       VStack(alignment: .leading, spacing: .spacingM) {
-        ForEach(Array(SkeletonItem.items(isLoading: isLoading).enumerated()), id: \.element.id) { index, item in
+        ForEach(SkeletonItem.items(isLoading: isLoading).enumerated(), id: \.element.id) { index, item in
           row(item)
             .dsCard(SkeletonItem.variants[index % SkeletonItem.variants.count])
         }

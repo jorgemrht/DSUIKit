@@ -6,6 +6,28 @@ public extension View {
   }
 }
 
+struct DSSkeletonVisualState: Equatable {
+  let redactionReasons: RedactionReasons
+  let grayscale: Double
+  let tint: Color
+  let isDisabled: Bool
+  let isAccessibilityHidden: Bool
+  let showsShimmer: Bool
+}
+
+extension DSSkeletonAppearance {
+  func visualState(isLoading: Bool, reduceMotion: Bool) -> DSSkeletonVisualState {
+    DSSkeletonVisualState(
+      redactionReasons: isLoading ? .placeholder : [],
+      grayscale: isLoading ? 1 : 0,
+      tint: isLoading ? tint ?? .white : .white,
+      isDisabled: isLoading,
+      isAccessibilityHidden: isLoading,
+      showsShimmer: isLoading && !reduceMotion
+    )
+  }
+}
+
 private struct DSSkeletonModifier: ViewModifier {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -13,30 +35,30 @@ private struct DSSkeletonModifier: ViewModifier {
   let appearance: DSSkeletonAppearance
 
   func body(content: Content) -> some View {
-    if isLoading {
-      placeholder(content)
-    } else {
-      content
-    }
+    let state = appearance.visualState(isLoading: isLoading, reduceMotion: reduceMotion)
+
+    content
+      .redacted(reason: state.redactionReasons)
+      .grayscale(state.grayscale)
+      .colorMultiply(state.tint)
+      .disabled(state.isDisabled)
+      .accessibilityHidden(state.isAccessibilityHidden)
+      .mask { DSSkeletonMask(showsShimmer: state.showsShimmer) }
   }
+}
 
-  @ViewBuilder
-  private func placeholder(_ content: Content) -> some View {
-    let redacted = content
-      .redacted(reason: .placeholder)
-      .grayscale(1)
-      .colorMultiply(appearance.tint ?? .white)
-      .disabled(true)
-      .accessibilityHidden(true)
+private struct DSSkeletonMask: View {
+  let showsShimmer: Bool
 
-    if reduceMotion {
-      redacted
-    } else {
-      redacted.phaseAnimator([0.0, 2.0]) { view, phase in
-        view.mask { DSSkeletonShimmer(phase: phase) }
+  var body: some View {
+    if showsShimmer {
+      Color.black.phaseAnimator([0.0, 2.0]) { _, phase in
+        DSSkeletonShimmer(phase: phase)
       } animation: { phase in
         phase == 2 ? .linear(duration: 1.4) : nil
       }
+    } else {
+      Color.black
     }
   }
 }
