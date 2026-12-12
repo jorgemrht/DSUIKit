@@ -17,7 +17,6 @@ public struct DSTextArea: View {
   @Binding private var text: String
   @Environment(\.isEnabled) private var isEnabled
   @Environment(\.locale) private var locale
-  @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
 
@@ -51,14 +50,13 @@ public struct DSTextArea: View {
     let resolvedState = resolvedState
     let validationMessage = fieldContext.validationMessage
 
-    VStack(alignment: .leading, spacing: .spacingXXXS) {
-      if let title {
-        Text(title)
-          .font(.subheadline)
-          .foregroundStyle(appearance.labelColor(state: resolvedState, isEnabled: isEnabled))
-          .accessibilityHidden(true)
-      }
-
+    DSFieldLayout(
+      title: title,
+      variant: .bordered,
+      state: resolvedState,
+      cornerStyle: cornerStyle,
+      appearance: appearance
+    ) {
       ZStack(alignment: .topLeading) {
         if text.isEmpty {
           Text(placeholder)
@@ -86,19 +84,7 @@ public struct DSTextArea: View {
             }
           }
       }
-      .background {
-        DSCornerSurface(
-          cornerStyle: DSCornerStyle.resolved(
-            cornerStyle,
-            inherited: inheritedCornerStyle,
-            default: .fixed(.cornerRadiusM)
-          ),
-          fill: appearance.outlinedContainer,
-          outline: appearance.outlineColor(state: resolvedState, isEnabled: isEnabled, variant: .bordered),
-          lineWidth: resolvedState.lineWidth
-        )
-      }
-
+    } support: {
       HStack(alignment: .firstTextBaseline, spacing: .spacingXXS) {
         TextFieldSupportText(
           message: validationMessage ?? message,

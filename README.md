@@ -28,7 +28,7 @@ A SwiftUI design system for Apple platforms: themed components, a Material 3 col
 - [x] Buttons, glass buttons, text fields, toggles, progress, cards, banners, skeletons and more
 - [x] 29 Material 3 color roles resolved from the environment, with light and dark appearances
 - [x] One shape, one accent and one variant vocabulary shared by every component
-- [x] Corner style, card variant and appearances that a container can set once for everything below
+- [x] Corner style, card and text field variants and appearances that a container can set once for everything below
 - [x] Dynamic Type, Reduce Motion and VoiceOver aware
 - [x] No third-party dependencies, no UIKit or AppKit, no user-facing text of its own
 - [x] A demo app that renders every component
@@ -72,7 +72,7 @@ Text buttons follow `controlSize` and `buttonSizing`. Glass buttons are not avai
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsPlainTextField`, `dsTintedTextField`, `dsBorderedTextField`, `dsUnderlinedTextField` | Text field styles | title, message, system symbol, accessory, state, error announcement, corner style, appearance |
+| `dsTextField`, `dsTextFieldVariant` | Look of a `TextField` or `SecureField`, applied to the field itself | variant (plain, tinted, bordered, underlined), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
 | `DSTextFieldAccessory` | Trailing element of a field | clear button, system image, button, text |
 | `DSTextArea` | Multi-line input | minimum height, maximum length, character count, state, corner style, appearance |
 | `dsSwitch`, `dsCheckbox` | Toggle styles | appearance |
@@ -146,6 +146,7 @@ Colors are named `dsPrimary`, `dsOnSurface` and so on, and resolve the active th
 | Appearance | Toggles, progress, cards, text fields and skeletons have `.standard` and `.tinted(_:)`. Buttons have presets such as `.outlined(_:)`. Pass them with a leading dot, never by naming the type. |
 | Corner style | `dsCornerStyle(_:)` on a container changes text buttons, fields, text areas and cards below it. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it. A variant passed to `dsCard` always wins. |
+| Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
 | Texts and symbols | The package defines no text and no symbol. The app passes every `LocalizedStringResource` and `DSSystemSymbol`. |
 | Accessibility | Custom styles keep the behavior of the SwiftUI control they replace. Animations stop with Reduce Motion. |
 

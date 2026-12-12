@@ -11,38 +11,36 @@ struct TextFieldsShowcase: View {
     ShowcasePage {
       ShowcaseGroup(title: "Plain") {
         TextField("Name", text: $plain)
-          .textFieldStyle(.dsPlainTextField(title: "Name", message: "Helper text"))
+          .dsTextField(.plain, title: "Name", message: "Helper text")
       }
 
       ShowcaseGroup(title: "Tinted · icon and clear button") {
         TextField("Email", text: $tinted)
-          .textFieldStyle(
-            .dsTintedTextField(
-              title: "Email",
-              systemSymbol: .envelope,
-              accessory: .clear(
-                $tinted,
-                title: "Clear",
-                systemSymbol: .clearText
-              )
+          .dsTextField(
+            .tinted,
+            title: "Email",
+            systemSymbol: .envelope,
+            accessory: .clear(
+              $tinted,
+              title: "Clear",
+              systemSymbol: .clearText
             )
           )
       }
 
       ShowcaseGroup(title: "Bordered · error") {
         TextField("Password", text: $bordered)
-          .textFieldStyle(
-            .dsBorderedTextField(
-              title: "Password",
-              message: "At least 8 characters",
-              state: .error
-            )
+          .dsTextField(
+            .bordered,
+            title: "Password",
+            message: "At least 8 characters",
+            state: .error
           )
       }
 
       ShowcaseGroup(title: "Underlined · disabled") {
         TextField("Username", text: $underlined)
-          .textFieldStyle(.dsUnderlinedTextField(title: "Username"))
+          .dsTextField(.underlined, title: "Username")
           .disabled(true)
       }
     }

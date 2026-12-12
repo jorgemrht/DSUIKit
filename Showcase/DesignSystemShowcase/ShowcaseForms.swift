@@ -49,15 +49,15 @@ struct FormsShowcase: View {
     Form {
       Section {
         TextField("Name", text: $model.name)
-          .textFieldStyle(.dsBorderedTextField(title: "Name"))
+          .dsTextField(.bordered, title: "Name")
           .dsField(SignUpField.name, value: model.name, validator: model.nameRule)
 
         TextField("Email", text: $model.email)
-          .textFieldStyle(.dsBorderedTextField(title: "Email"))
+          .dsTextField(.bordered, title: "Email")
           .dsField(SignUpField.email, value: model.email, validator: model.emailRule)
 
         SecureField("Password", text: $model.password)
-          .textFieldStyle(.dsBorderedTextField(title: "Password"))
+          .dsTextField(.bordered, title: "Password")
           .dsField(
             SignUpField.password,
             value: model.password,

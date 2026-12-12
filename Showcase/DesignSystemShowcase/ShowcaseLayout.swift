@@ -95,7 +95,7 @@ struct SkeletonShowcase: View {
         }
 
         TextField("Name", text: $name)
-          .textFieldStyle(.dsBorderedTextField(title: "Full name", message: "Shown on your profile"))
+          .dsTextField(.bordered, title: "Full name", message: "Shown on your profile")
 
         Toggle(isOn: $notifications) { Text(verbatim: "Notifications") }
           .toggleStyle(.dsSwitch)
@@ -249,7 +249,7 @@ struct CornerStyleShowcase: View {
         Button("Primary") {}
           .buttonStyle(.dsPrimary)
         TextField("Name", text: $text)
-          .textFieldStyle(.dsBorderedTextField(title: "Bordered"))
+          .dsTextField(.bordered, title: "Bordered")
         #if !os(tvOS) && !os(watchOS)
         DSTextArea("Notes", text: $area)
         #endif
