@@ -1,11 +1,25 @@
 import Foundation
 
 public extension CGFloat {
-  static let controlSizeS: CGFloat = 44
-  static let controlSizeM: CGFloat = 48
-  static let controlSizeL: CGFloat = 56
-  static let controlSizeXL: CGFloat = 68
+  static let controlSizeS: CGFloat = platformControlSize
+  static let controlSizeM: CGFloat = platformControlSize + 4
+  static let controlSizeL: CGFloat = platformControlSize + 12
+  static let controlSizeXL: CGFloat = platformControlSize + 24
 
   static let iconSizeM: CGFloat = 24
   static let iconSizeL: CGFloat = 36
+}
+
+extension CGFloat {
+  static var platformControlSize: CGFloat {
+    #if os(macOS)
+    28
+    #elseif os(tvOS)
+    66
+    #elseif os(visionOS)
+    60
+    #else
+    44
+    #endif
+  }
 }

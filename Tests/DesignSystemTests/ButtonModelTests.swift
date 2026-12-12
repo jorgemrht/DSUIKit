@@ -26,7 +26,10 @@ struct ButtonModelTests {
     #expect(sizes.map(\.horizontalPadding) == sizes.map(\.horizontalPadding).sorted())
     #expect(sizes.map(\.iconButtonDiameter) == sizes.map(\.iconButtonDiameter).sorted())
     #expect(sizes.map(\.fabDiameter) == sizes.map(\.fabDiameter).sorted())
-    #expect(sizes.allSatisfy { $0.minHeight >= 44 && $0.iconButtonDiameter >= 44 && $0.fabDiameter >= 44 })
+    #expect(sizes
+      .allSatisfy {
+        $0.minHeight >= .controlSizeS && $0.iconButtonDiameter >= .controlSizeS && $0.fabDiameter >= .controlSizeS
+      })
   }
 
   @Test(arguments: DSButtonSize.allCases, [

@@ -131,7 +131,7 @@ The asset catalog is the source of truth for color. `DSColorTheme` is the runtim
 | Color roles | `primary`, `secondary`, `tertiary` and `error`, each with `on…`, `…Container` and `on…Container` roles; `background`, `surface`, `surfaceVariant`, `surfaceTint`, `inverseSurface`, `inversePrimary`, `outline`, `outlineVariant`, `scrim` and their `on…` roles |
 | Apple aliases | `dsTint`, `dsLabel`, `dsSecondaryLabel`, `dsSystemBackground`, `dsGroupedBackground`, `dsSystemFill`, `dsSeparator` |
 | Spacing | `spacingXXXXS` to `spacingXXL` |
-| Size | `controlSizeS` to `controlSizeXL`, `iconSizeM`, `iconSizeL` |
+| Size | `controlSizeS` to `controlSizeXL`, starting at each platform's default control size (44 pt on iOS, iPadOS and watchOS, 28 pt on macOS, 66 pt on tvOS, 60 pt on visionOS); `iconSizeM`, `iconSizeL` |
 | Corner radius | `cornerRadiusNone` to `cornerRadiusXXL` |
 | Corner style | `capsule`, `fixed(_:)`, `concentric(minimum:)` |
 | Opacity | disabled, disabled subtle, disabled outline, disabled fill, pressed content, pressed overlay |

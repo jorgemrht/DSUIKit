@@ -14,7 +14,7 @@ struct DSTextFieldAccessoryView: View {
       }
       .labelStyle(.iconOnly)
       .buttonStyle(.plain)
-      .frame(minWidth: 44, minHeight: 44)
+      .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
       .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
       .opacity(isVisible ? 1 : 0)
       .disabled(!isVisible)
@@ -28,7 +28,7 @@ struct DSTextFieldAccessoryView: View {
       Button(title, systemImage: systemSymbol.rawValue, action: action)
         .labelStyle(.iconOnly)
         .buttonStyle(.plain)
-        .frame(minWidth: 44, minHeight: 44)
+        .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
         .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
 
     case let .text(text):

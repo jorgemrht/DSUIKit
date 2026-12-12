@@ -20,10 +20,17 @@ struct TokenTests {
     #expect(radii == radii.sorted())
   }
 
-  @Test func `control sizes keep the minimum touch target`() {
+  @Test func `control sizes start at the platform default control size`() {
     let controls: [CGFloat] = [.controlSizeS, .controlSizeM, .controlSizeL, .controlSizeXL]
+    #if os(macOS)
+    #expect(controls == [28, 32, 40, 52])
+    #elseif os(tvOS)
+    #expect(controls == [66, 70, 78, 90])
+    #elseif os(visionOS)
+    #expect(controls == [60, 64, 72, 84])
+    #else
     #expect(controls == [44, 48, 56, 68])
-    #expect(controls.allSatisfy { $0 >= 44 })
+    #endif
     #expect(CGFloat.iconSizeM < .iconSizeL)
   }
 

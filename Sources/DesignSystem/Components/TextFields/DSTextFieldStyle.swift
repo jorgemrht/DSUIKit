@@ -61,8 +61,8 @@ private struct DSTextFieldStyleBody: View {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
-  @ScaledMetric(relativeTo: .body) private var compactHeight: CGFloat = 44
-  @ScaledMetric(relativeTo: .body) private var regularHeight: CGFloat = 52
+  @ScaledMetric(relativeTo: .body) private var compactHeight: CGFloat = .controlSizeS
+  @ScaledMetric(relativeTo: .body) private var regularHeight: CGFloat = .controlSizeS + .spacingXXS
 
   let configuration: TextField<DSTextFieldStyle._Label>
   let title: LocalizedStringResource?
