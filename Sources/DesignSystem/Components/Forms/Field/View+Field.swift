@@ -72,7 +72,7 @@ private extension View {
       #if DEBUG
       assertionFailure(message)
       #else
-      Logger(subsystem: "JDesignSystem", category: "Forms").fault("\(message, privacy: .public)")
+      Logger(subsystem: "dsUIkit", category: "Forms").fault("\(message, privacy: .public)")
       #endif
     }
   }

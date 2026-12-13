@@ -1,31 +1,42 @@
 import SwiftUI
 
 public struct DSDivider: View {
-  private let color: Color
+  @State private var isVertical = false
 
-  public init(color: Color = .dsOutlineVariant) {
-    self.color = color
+  private let color: DSAppearanceColor
+
+  public init(color: some ShapeStyle = .dsSeparator) {
+    self.color = DSAppearanceColor(color)
   }
 
   public var body: some View {
     Divider()
-      .overlay(color)
+      .hidden()
+      .onGeometryChange(for: Bool.self) { proxy in
+        proxy.size.height > proxy.size.width
+      } action: { isVertical in
+        self.isVertical = isVertical
+      }
+      .frame(width: isVertical ? Self.thickness : nil, height: isVertical ? nil : Self.thickness)
+      .background(color)
   }
+
+  static let thickness: CGFloat = 1
 }
 
 #if DEBUG
 #Preview("Dividers") {
-  VStack(spacing: .spacingS) {
-    Text(verbatim: "Above")
-    DSDivider()
-    HStack(spacing: .spacingS) {
-      Text(verbatim: "Leading")
+  DSThemePreview {
+    VStack(spacing: .spacingS) {
+      Text(verbatim: "Above")
       DSDivider()
-      Text(verbatim: "Trailing")
+      HStack(spacing: .spacingS) {
+        Text(verbatim: "Leading")
+        DSDivider()
+        Text(verbatim: "Trailing")
+      }
+      .fixedSize(horizontal: false, vertical: true)
     }
-    .fixedSize(horizontal: false, vertical: true)
   }
-  .padding(.spacingS)
-  .background(.dsBackground)
 }
 #endif

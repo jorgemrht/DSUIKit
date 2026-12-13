@@ -3,12 +3,18 @@ import SwiftUI
 struct DSTextFieldAccessoryView: View {
   let accessory: DSTextFieldAccessory
   let appearance: DSTextFieldAppearance
+  let isFocused: Bool
 
   @Environment(\.isEnabled) private var isEnabled
 
   var body: some View {
     switch accessory {
-    case let .clearButton(title, systemSymbol, isVisible, action):
+    case let .clearButton(title, systemSymbol, isVisible, whileEditing, action):
+      let showsButton = DSTextFieldAccessory.showsClearButton(
+        isVisible: isVisible,
+        whileEditing: whileEditing,
+        isFocused: isFocused
+      )
       Button(title, systemImage: systemSymbol.rawValue) {
         action()
       }
@@ -16,8 +22,8 @@ struct DSTextFieldAccessoryView: View {
       .buttonStyle(.plain)
       .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
       .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
-      .opacity(isVisible ? 1 : 0)
-      .disabled(!isVisible)
+      .opacity(showsButton ? 1 : 0)
+      .disabled(!showsButton)
 
     case let .systemImage(systemSymbol):
       Image(systemSymbol: systemSymbol)

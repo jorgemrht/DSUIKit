@@ -61,7 +61,7 @@ public struct DSTextArea: View {
         if text.isEmpty {
           Text(placeholder)
             .font(.body)
-            .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
+            .foregroundStyle(appearance.placeholderColor(isEnabled: isEnabled))
             .padding(.top, .spacingXS)
             .padding(.horizontal, .spacingS)
             .allowsHitTesting(false)
@@ -75,8 +75,8 @@ public struct DSTextArea: View {
           .padding(.horizontal, .spacingXXS)
           .padding(.vertical, .spacingXXXS)
           .frame(minHeight: minHeight)
-          .modifier(DSLocalFocusModifier(context: fieldContext, binding: $isFocused))
-          .accessibilityLabel(Text(title ?? placeholder))
+          .focused($isFocused)
+          .accessibilityLabel(title ?? placeholder, isEnabled: title != nil || !placeholder.key.isEmpty)
           .onChange(of: text) { _, newValue in
             let limited = Self.limited(newValue, to: maxLength)
             if limited != newValue {
@@ -88,7 +88,7 @@ public struct DSTextArea: View {
       HStack(alignment: .firstTextBaseline, spacing: .spacingXXS) {
         TextFieldSupportText(
           message: validationMessage ?? message,
-          errorAnnouncement: validationMessage ?? errorAnnouncement,
+          errorAnnouncement: errorAnnouncement,
           state: resolvedState,
           appearance: appearance
         )
@@ -119,17 +119,17 @@ public struct DSTextArea: View {
 #Preview("Text area counter") {
   @Previewable @State var text = ""
 
-  DSTextArea("Notes", text: $text, placeholder: "Write here", maxLength: 120, showsCharacterCount: true)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    DSTextArea("Notes", text: $text, placeholder: "Write here", maxLength: 120, showsCharacterCount: true)
+  }
 }
 
 #Preview("Text area error") {
   @Previewable @State var text = ""
 
-  DSTextArea("Error", text: $text, message: "Required field", state: .error)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    DSTextArea("Error", text: $text, message: "Required field", state: .error)
+  }
 }
 #endif
 #endif

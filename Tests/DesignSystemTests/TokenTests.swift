@@ -1,4 +1,4 @@
-import JDesignSystem
+import dsUIkit
 import SwiftUI
 import Testing
 
@@ -31,6 +31,9 @@ struct TokenTests {
     #else
     #expect(controls == [44, 48, 56, 68])
     #endif
+  }
+
+  @Test func `the large icon is bigger than the medium one`() {
     #expect(CGFloat.iconSizeM < .iconSizeL)
   }
 
@@ -40,7 +43,8 @@ struct TokenTests {
     (Double.opacityDisabledOutline, 0.24),
     (Double.opacityDisabledFill, 0.04),
     (Double.opacityPressedContent, 0.70),
-    (Double.opacityPressedOverlay, 0.10)
+    (Double.opacityPressedOverlay, 0.10),
+    (Double.opacityDisabledControl, 0.5)
   ])
   func `opacity tokens keep their state values`(token: Double, expected: Double) {
     #expect(token == expected)

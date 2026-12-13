@@ -7,40 +7,56 @@ struct DSToggleControlState {
   let appearance: DSToggleAppearance
   let scale: CGFloat
 
-  var track: Color {
+  var track: DSAppearanceColor {
     appearance.trackColor(isOn: isOn, isEnabled: isEnabled)
   }
 
-  var thumb: Color {
+  var thumb: DSAppearanceColor {
     appearance.thumbColor(isOn: isOn, isEnabled: isEnabled)
   }
 
-  var outline: Color {
+  var checkmark: DSAppearanceColor {
+    appearance.checkmarkColor(isEnabled: isEnabled)
+  }
+
+  var outline: DSAppearanceColor {
     appearance.outlineColor(isOn: isOn, isEnabled: isEnabled)
+  }
+
+  var showsGlassThumb: Bool {
+    #if os(visionOS)
+    false
+    #else
+    isPressed && isEnabled
+    #endif
+  }
+
+  var opacity: Double {
+    isEnabled ? 1 : appearance.disabledControlOpacity
   }
 }
 
 struct DSSwitchMetrics: Equatable {
   let scale: CGFloat
 
-  var trackHeight: CGFloat {
-    32 * scale
-  }
-
   var trackWidth: CGFloat {
-    52 * scale
+    64 * scale
   }
 
-  func thumbDiameter(isOn: Bool, isPressed: Bool) -> CGFloat {
-    switch (isPressed, isOn) {
-    case (true, _): 28 * scale
-    case (false, true): 24 * scale
-    case (false, false): 16 * scale
-    }
+  var trackHeight: CGFloat {
+    28 * scale
   }
 
-  func thumbInset(isOn: Bool, isPressed: Bool) -> CGFloat {
-    (trackHeight - thumbDiameter(isOn: isOn, isPressed: isPressed)) / 2
+  var thumbInset: CGFloat {
+    2 * scale
+  }
+
+  var restingThumbSize: CGSize {
+    CGSize(width: 38 * scale, height: 24 * scale)
+  }
+
+  func thumbSize(isPressed: Bool) -> CGSize {
+    isPressed ? CGSize(width: 58 * scale, height: 38 * scale) : restingThumbSize
   }
 }
 
@@ -49,7 +65,7 @@ struct DSSwitchControl: View {
 
   var body: some View {
     let metrics = DSSwitchMetrics(scale: state.scale)
-    let diameter = metrics.thumbDiameter(isOn: state.isOn, isPressed: state.isPressed)
+    let alignment: Alignment = state.isOn ? .trailing : .leading
 
     Capsule()
       .fill(state.track)
@@ -57,13 +73,43 @@ struct DSSwitchControl: View {
         Capsule().strokeBorder(state.outline, lineWidth: 2)
       }
       .frame(width: metrics.trackWidth, height: metrics.trackHeight)
-      .overlay(alignment: state.isOn ? .trailing : .leading) {
-        Circle()
-          .fill(state.thumb)
-          .frame(width: diameter, height: diameter)
-          .padding(.horizontal, metrics.thumbInset(isOn: state.isOn, isPressed: state.isPressed))
+      .overlay(alignment: alignment) {
+        thumb(metrics: metrics) {
+          Capsule()
+            .fill(state.thumb)
+            .opacity(state.showsGlassThumb ? 0 : 1)
+        }
+      }
+      .compositingGroup()
+      .opacity(state.opacity)
+      .overlay(alignment: alignment) {
+        thumb(metrics: metrics) {
+          DSSwitchGlassThumb(isPressed: state.showsGlassThumb)
+        }
       }
       .accessibilityHidden(true)
+  }
+
+  private func thumb(metrics: DSSwitchMetrics, @ViewBuilder content: () -> some View) -> some View {
+    let size = metrics.thumbSize(isPressed: state.showsGlassThumb)
+    let rest = metrics.restingThumbSize
+    return content()
+      .frame(width: size.width, height: size.height)
+      .frame(width: rest.width, height: rest.height)
+      .padding(.horizontal, metrics.thumbInset)
+  }
+}
+
+private struct DSSwitchGlassThumb: View {
+  let isPressed: Bool
+
+  var body: some View {
+    #if os(visionOS)
+    Color.clear
+    #else
+    Color.clear
+      .glassEffect(isPressed ? .regular : .identity, in: Capsule())
+    #endif
   }
 }
 
@@ -76,15 +122,18 @@ struct DSCheckboxControl: View {
     RoundedRectangle(cornerRadius: .cornerRadiusXS)
       .fill(state.isOn ? state.track : .clear)
       .overlay {
+        RoundedRectangle(cornerRadius: .cornerRadiusXS).strokeBorder(state.isOn ? .clear : state.track, lineWidth: 2)
         RoundedRectangle(cornerRadius: .cornerRadiusXS).strokeBorder(state.outline, lineWidth: 2)
       }
       .overlay {
         DSCheckmark()
           .trim(from: 0, to: state.isOn ? 1 : 0)
-          .stroke(state.thumb, style: StrokeStyle(lineWidth: 2 * state.scale, lineCap: .round, lineJoin: .round))
+          .stroke(state.checkmark, style: StrokeStyle(lineWidth: 2 * state.scale, lineCap: .round, lineJoin: .round))
           .padding(side * 0.22)
       }
       .frame(width: side, height: side)
+      .compositingGroup()
+      .opacity(state.opacity)
       .accessibilityHidden(true)
   }
 }

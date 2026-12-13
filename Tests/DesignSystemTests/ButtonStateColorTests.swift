@@ -1,25 +1,31 @@
+@testable import dsUIkit
 import Foundation
-@testable import JDesignSystem
 import SwiftUI
 import Testing
 
 struct ButtonStateColorTests {
-  @Test func `every appearance resolves the same colors in every state`() {
+  @Test func `every appearance paints the same roles in every state`() throws {
     let report = ButtonStateColorReport.lines.joined(separator: "\n") + "\n"
     let url = URL(filePath: #filePath)
       .deletingLastPathComponent()
       .appending(path: "References/StateColors/state-colors.txt")
-    let reference = try? String(contentsOf: url, encoding: .utf8)
-    #expect(reference == report, "state colors differ from References/StateColors/state-colors.txt")
+    let reference = try String(contentsOf: url, encoding: .utf8)
+    if reference != report {
+      Attachment.record(report, named: "state-colors.txt")
+    }
+    #expect(
+      reference == report,
+      "state colors differ from References/StateColors/state-colors.txt; the new report is attached"
+    )
   }
 
   @Test(arguments: [
     (
-      DSButtonAppearance.filled(.dsTertiaryContainer, foreground: .dsOnTertiaryContainer),
+      DSButtonAppearance.filled(.dsTertiaryAccent.background, foreground: .dsTertiaryAccent.label),
       DSButtonAppearance.testTertiaryContainer
     ),
     (
-      DSButtonAppearance.filled(.dsPrimaryContainer, foreground: .dsOnPrimaryContainer),
+      DSButtonAppearance.container(.dsAccent.background, foreground: .dsAccent.label),
       DSButtonAppearance.testPrimaryContainer
     ),
     (DSButtonAppearance.outlined(.dsError, border: .dsError), DSButtonAppearance.testErrorOutline),
@@ -32,29 +38,34 @@ struct ButtonStateColorTests {
     #expect(ButtonStateColorReport.lines(for: factory) == ButtonStateColorReport.lines(for: literal))
   }
 
-  @Test(arguments: ButtonStateColorReport.appearances)
+  @Test(arguments: ButtonStateColorReport.appearances, ButtonStateSample.all)
   func `show borders outlines only the appearances without a visible edge`(
-    name: String,
-    appearance: DSButtonAppearance
+    entry: NamedAppearance,
+    sample: ButtonStateSample
   ) {
-    let hidden = ButtonStateColorReport.lines(for: appearance)
-    let shown = ButtonStateColorReport.lines(for: appearance, showsBorders: true)
-    #expect(hidden.count == shown.count)
-    if appearance.background != nil || appearance.border != nil {
-      #expect(shown == hidden, "\(name) changed with Show Borders")
-      return
-    }
-    for (hiddenLine, shownLine) in zip(hidden, shown) {
-      let colorScheme: ColorScheme = shownLine.hasPrefix("dark") ? .dark : .light
-      let outline = ButtonStateColorReport.rgba(.dsOutline, in: colorScheme)
-      #expect(shownLine.contains("border=\(outline) "), "\(name) has no outline: \(shownLine)")
-      #expect(shownLine.hasSuffix("width=1.0"), "\(name) has no 1 pt edge: \(shownLine)")
-      #expect(hiddenLine.hasSuffix("width=0.0"), "\(name) already had an edge: \(hiddenLine)")
+    let hidden = ButtonStateColorReport.line(for: entry.appearance, sample: sample)
+    let shown = ButtonStateColorReport.line(for: entry.appearance, sample: sample, showsBorders: true)
+    if !entry.outlinedByShowBorders {
+      #expect(shown == hidden, "\(entry.name) changed with Show Borders")
+    } else {
+      #expect(shown.contains("border=dsSeparator.opaque "), "\(entry.name) has no outline: \(shown)")
+      #expect(shown.hasSuffix("width=1.0"), "\(entry.name) has no 1 pt edge: \(shown)")
+      #expect(hidden.hasSuffix("width=0.0"), "\(entry.name) already had an edge: \(hidden)")
     }
   }
 }
 
-struct ButtonStateSample {
+struct NamedAppearance: CustomTestStringConvertible {
+  let name: String
+  let appearance: DSButtonAppearance
+  let outlinedByShowBorders: Bool
+
+  var testDescription: String {
+    name
+  }
+}
+
+struct ButtonStateSample: CustomTestStringConvertible {
   let name: String
   let isEnabled: Bool
   let isPressed: Bool
@@ -65,59 +76,179 @@ struct ButtonStateSample {
     Self(name: "disabled", isEnabled: false, isPressed: false),
     Self(name: "disabledPressed", isEnabled: false, isPressed: true)
   ]
+
+  var testDescription: String {
+    name
+  }
 }
 
 enum ButtonStateColorReport {
-  nonisolated static let appearances: [(String, DSButtonAppearance)] = [
-    ("primary", DSButtonHierarchy.primary.appearance(isDestructive: false)),
-    ("secondary", DSButtonHierarchy.secondary.appearance(isDestructive: false)),
-    ("bordered", DSButtonHierarchy.bordered.appearance(isDestructive: false)),
-    ("tertiary", DSButtonHierarchy.tertiary.appearance(isDestructive: false)),
-    ("iconPlain", DSIconButtonProminence.plain.appearance),
-    ("iconBordered", DSIconButtonProminence.bordered.appearance),
-    ("iconBorderedProminent", DSIconButtonProminence.primary.appearance),
-    ("fabPrimary", DSFABButtonVariant.primaryContainer.appearance),
-    ("fabSecondary", DSFABButtonVariant.secondaryContainer.appearance),
-    ("fabTertiary", DSFABButtonVariant.tertiaryContainer.appearance),
-    ("customTertiaryContainer", .testTertiaryContainer),
-    ("customPrimaryContainer", .testPrimaryContainer),
-    ("customErrorOutline", .testErrorOutline),
-    ("customErrorText", .testErrorText)
+  static let appearances: [NamedAppearance] = [
+    NamedAppearance(
+      name: "primary",
+      appearance: DSButtonHierarchy.primary.appearance(isDestructive: false),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "secondary",
+      appearance: DSButtonHierarchy.secondary.appearance(isDestructive: false),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "bordered",
+      appearance: DSButtonHierarchy.bordered.appearance(isDestructive: false),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "tertiary",
+      appearance: DSButtonHierarchy.tertiary.appearance(isDestructive: false),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "destructivePrimary",
+      appearance: DSButtonHierarchy.primary.appearance(isDestructive: true),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "destructiveSecondary",
+      appearance: DSButtonHierarchy.secondary.appearance(isDestructive: true),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "destructiveBordered",
+      appearance: DSButtonHierarchy.bordered.appearance(isDestructive: true),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "destructiveTertiary",
+      appearance: DSButtonHierarchy.tertiary.appearance(isDestructive: true),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "iconPlain",
+      appearance: DSIconButtonProminence.plain.appearance(isDestructive: false),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "iconBordered",
+      appearance: DSIconButtonProminence.bordered.appearance(isDestructive: false),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "iconBorderedProminent",
+      appearance: DSIconButtonProminence.primary.appearance(isDestructive: false),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "iconDestructivePlain",
+      appearance: DSIconButtonProminence.plain.appearance(isDestructive: true),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "iconDestructiveBordered",
+      appearance: DSIconButtonProminence.bordered.appearance(isDestructive: true),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "iconDestructiveBorderedProminent",
+      appearance: DSIconButtonProminence.primary.appearance(isDestructive: true),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "fabPrimary",
+      appearance: DSFABButtonVariant.primaryContainer.appearance,
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "fabSecondary",
+      appearance: DSFABButtonVariant.secondaryContainer.appearance,
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "fabTertiary",
+      appearance: DSFABButtonVariant.tertiaryContainer.appearance,
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "glassIconPlain",
+      appearance: DSIconButtonProminence.plain.glassAppearance(isDestructive: false),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "glassIconBordered",
+      appearance: DSIconButtonProminence.bordered.glassAppearance(isDestructive: false),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "glassIconPrimary",
+      appearance: DSIconButtonProminence.primary.glassAppearance(isDestructive: false),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "glassIconDestructivePlain",
+      appearance: DSIconButtonProminence.plain.glassAppearance(isDestructive: true),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "glassIconDestructiveBordered",
+      appearance: DSIconButtonProminence.bordered.glassAppearance(isDestructive: true),
+      outlinedByShowBorders: true
+    ),
+    NamedAppearance(
+      name: "glassIconDestructivePrimary",
+      appearance: DSIconButtonProminence.primary.glassAppearance(isDestructive: true),
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "glassFABPrimary",
+      appearance: DSFABButtonVariant.primaryContainer.glassAppearance,
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "glassFABSecondary",
+      appearance: DSFABButtonVariant.secondaryContainer.glassAppearance,
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(
+      name: "glassFABTertiary",
+      appearance: DSFABButtonVariant.tertiaryContainer.glassAppearance,
+      outlinedByShowBorders: false
+    ),
+    NamedAppearance(name: "customTertiaryContainer", appearance: .testTertiaryContainer, outlinedByShowBorders: false),
+    NamedAppearance(name: "customPrimaryContainer", appearance: .testPrimaryContainer, outlinedByShowBorders: false),
+    NamedAppearance(name: "customErrorOutline", appearance: .testErrorOutline, outlinedByShowBorders: false),
+    NamedAppearance(name: "customErrorText", appearance: .testErrorText, outlinedByShowBorders: true),
+    NamedAppearance(name: "customColor", appearance: .testCustomColor, outlinedByShowBorders: false)
   ]
 
   static var lines: [String] {
-    appearances.flatMap { name, appearance in
-      lines(for: appearance).map { "\(name) \($0)" }
+    appearances.flatMap { entry in
+      lines(for: entry.appearance).map { "\(entry.name) \($0)" }
     }
   }
 
   static func lines(for appearance: DSButtonAppearance, showsBorders: Bool = false) -> [String] {
-    [ColorScheme.light, .dark].flatMap { colorScheme in
-      ButtonStateSample.all.map { sample in
-        let visualState = appearance.visualState(
-          isEnabled: sample.isEnabled,
-          isPressed: sample.isPressed,
-          showsBorders: showsBorders
-        )
-        return "\(colorScheme) \(sample.name) \(describe(visualState, in: colorScheme))"
-      }
-    }
+    ButtonStateSample.all.map { line(for: appearance, sample: $0, showsBorders: showsBorders) }
   }
 
-  static func rgba(_ color: Color, in colorScheme: ColorScheme) -> String {
-    var environment = EnvironmentValues()
-    environment.colorScheme = colorScheme
-    let resolved = color.resolve(in: environment)
-    return [resolved.red, resolved.green, resolved.blue, resolved.opacity]
-      .map { String(format: "%.4f", Double($0)) }
-      .joined(separator: ",")
+  static func line(
+    for appearance: DSButtonAppearance,
+    sample: ButtonStateSample,
+    showsBorders: Bool = false
+  ) -> String {
+    let visualState = appearance.visualState(
+      isEnabled: sample.isEnabled,
+      isPressed: sample.isPressed,
+      showsBorders: showsBorders
+    )
+    return "\(sample.name) \(describe(visualState))"
   }
 
-  private static func describe(_ visualState: DSButtonVisualState, in colorScheme: ColorScheme) -> String {
-    let foreground = rgba(visualState.foreground, in: colorScheme)
-    let background = rgba(visualState.background, in: colorScheme)
-    let border = rgba(visualState.border, in: colorScheme)
-    let overlay = rgba(visualState.overlay, in: colorScheme)
+  private static func describe(_ visualState: DSButtonVisualState) -> String {
+    let foreground = described(visualState.foreground)
+    let background = described(visualState.background)
+    let border = described(visualState.border)
+    let overlay = described(visualState.overlay)
     return "fg=\(foreground) bg=\(background) border=\(border) overlay=\(overlay) width=\(visualState.borderWidth)"
   }
 }

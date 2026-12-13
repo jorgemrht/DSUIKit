@@ -7,7 +7,7 @@ public extension View {
 
       TextFieldSupportText(
         message: result?.message,
-        errorAnnouncement: result?.message,
+        errorAnnouncement: nil,
         state: DSTextFieldState(result),
         appearance: appearance
       )

@@ -81,19 +81,21 @@ private extension Double {
 
 #if DEBUG
 #Preview("Skeleton") {
-  VStack(spacing: .spacingS) {
-    ForEach(0 ..< 3, id: \.self) { _ in
-      VStack(alignment: .leading, spacing: .spacingXXS) {
-        Text(verbatim: "Placeholder title")
-          .font(.headline)
-        Text(verbatim: "Placeholder subtitle for the row")
-          .foregroundStyle(.dsOnSurfaceVariant)
+  DSThemePreview {
+    VStack(spacing: .spacingS) {
+      ForEach(0 ..< 3, id: \.self) { _ in
+        VStack(alignment: .leading, spacing: .spacingXXS) {
+          Text(verbatim: "Placeholder title")
+            .font(.headline)
+          Text(verbatim: "Placeholder subtitle for the row")
+            .foregroundStyle(.dsLabel.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard(.outlined)
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .dsCard(.outlined)
     }
+    .padding(.spacingS)
+    .dsSkeleton(true)
   }
-  .padding(.spacingS)
-  .dsSkeleton(true)
 }
 #endif

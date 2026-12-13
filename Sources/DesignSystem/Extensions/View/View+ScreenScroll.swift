@@ -20,26 +20,30 @@ private struct DSScreenScrollModifier: ViewModifier {
 
 #if DEBUG
 #Preview("Short content") {
-  VStack {
-    Text(verbatim: "Title")
-      .font(.largeTitle)
-    Spacer()
-    Button("Continue") {}
-      .buttonStyle(.dsPrimary)
+  DSThemePreview {
+    VStack {
+      Text(verbatim: "Title")
+        .font(.largeTitle)
+      Spacer()
+      Button("Continue") {}
+        .buttonStyle(.dsPrimary)
+    }
+    .padding(.spacingS)
+    .dsScreenScroll()
   }
-  .padding(.spacingS)
-  .dsScreenScroll()
 }
 
 #Preview("Long content") {
-  VStack(spacing: .spacingS) {
-    ForEach(0 ..< 30, id: \.self) { index in
-      Text(verbatim: "Row \(index + 1)")
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard()
+  DSThemePreview {
+    VStack(spacing: .spacingS) {
+      ForEach(0 ..< 30, id: \.self) { index in
+        Text(verbatim: "Row \(index + 1)")
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .dsCard()
+      }
     }
+    .padding(.spacingS)
+    .dsScreenScroll()
   }
-  .padding(.spacingS)
-  .dsScreenScroll()
 }
 #endif

@@ -1,7 +1,7 @@
-@testable import JDesignSystem
+@testable import dsUIkit
 import Testing
 
-struct LoadMoreCase: Sendable {
+struct LoadMoreCase {
   let isLoading: Bool
   let isVisible: Bool
   let expected: Bool

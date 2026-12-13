@@ -20,16 +20,18 @@ public struct DSGlassIconButtonStyle: ButtonStyle {
   }
 
   public func makeBody(configuration: Configuration) -> some View {
-    let appearance = appearance ?? prominence.appearance
+    let appearance = appearance ?? prominence.glassAppearance(isDestructive: configuration.role == .destructive)
     let visualState = appearance.visualState(isEnabled: isEnabled, isPressed: false)
 
     DSCircularButtonLabel(
       label: configuration.label,
-      variant: .icon,
+      variant: .glassIcon,
       size: size,
-      foreground: visualState.foreground
+      foreground: visualState.foreground,
+      fontWeight: .medium
     )
     .modifier(DSGlassButtonSurface(appearance: appearance, isEnabled: isEnabled))
+    .modifier(DSHitTarget(minimum: .controlSizeS))
   }
 }
 
@@ -57,17 +59,21 @@ private extension DSSystemSymbol {
 }
 
 #Preview("Glass icon plain") {
-  Button("Search", systemSymbol: .search) {}
-    .buttonStyle(.dsGlassIcon)
-    .padding(.spacingXL)
-    .background(.dsPrimaryContainer)
+  DSThemePreview {
+    Button("Search", systemSymbol: .search) {}
+      .buttonStyle(.dsGlassIcon)
+      .padding(.spacingXL)
+      .background(.dsAccent.background)
+  }
 }
 
 #Preview("Glass icon primary") {
-  Button("Search", systemSymbol: .search) {}
-    .buttonStyle(.dsGlassIcon(prominence: .primary))
-    .padding(.spacingXL)
-    .background(.dsPrimaryContainer)
+  DSThemePreview {
+    Button("Search", systemSymbol: .search) {}
+      .buttonStyle(.dsGlassIcon(prominence: .primary))
+      .padding(.spacingXL)
+      .background(.dsAccent.background)
+  }
 }
 #endif
 #endif

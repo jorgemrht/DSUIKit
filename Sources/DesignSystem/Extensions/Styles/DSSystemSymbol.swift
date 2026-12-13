@@ -19,11 +19,6 @@ public extension Image {
 }
 
 public extension Label where Title == Text, Icon == Image {
-  init(_ titleKey: LocalizedStringKey, systemSymbol: DSSystemSymbol) {
-    self.init(titleKey, systemImage: systemSymbol.rawValue)
-  }
-
-  @_disfavoredOverload
   init(_ titleResource: LocalizedStringResource, systemSymbol: DSSystemSymbol) {
     self.init(titleResource, systemImage: systemSymbol.rawValue)
   }
@@ -42,11 +37,11 @@ public extension Button where Label == SwiftUI.Label<Text, Image> {
 
 public extension Tab where Value: Hashable, Content: View, Label == DefaultTabLabel {
   init(
-    _ titleKey: LocalizedStringKey,
+    _ titleResource: LocalizedStringResource,
     systemSymbol: DSSystemSymbol,
     value: Value,
     @ViewBuilder content: () -> Content
   ) {
-    self.init(titleKey, systemImage: systemSymbol.rawValue, value: value, content: content)
+    self.init(titleResource, systemImage: systemSymbol.rawValue, value: value, content: content)
   }
 }

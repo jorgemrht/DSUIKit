@@ -1,26 +1,34 @@
-@testable import JDesignSystem
+@testable import dsUIkit
 import SwiftUI
 import Testing
 
 struct BannerSymbolTests {
-  @Test func `banner styles map to distinct theme roles`() {
+  @Test(arguments: [
+    (DSBannerStyle.success, "dsSuccess", "dsSuccess.label", "dsSuccess.background"),
+    (.warning, "dsWarning", "dsWarning.label", "dsWarning.background"),
+    (.error, "dsError", "dsError.label", "dsError.background"),
+    (.info, "dsInfo", "dsInfo.label", "dsInfo.background")
+  ])
+  func `banner styles paint with their color family`(
+    style: DSBannerStyle,
+    symbol: String,
+    foreground: String,
+    background: String
+  ) {
+    #expect(described(DSAppearanceColor(style.symbol)) == symbol)
+    #expect(described(DSAppearanceColor(style.foreground)) == foreground)
+    #expect(described(DSAppearanceColor(style.background)) == background)
+  }
+
+  @Test func `banner styles list every case`() {
     #expect(DSBannerStyle.allCases == [.success, .warning, .error, .info])
-    #expect(rgba(DSBannerStyle.success.background) == rgba(.dsTertiaryContainer))
-    #expect(rgba(DSBannerStyle.success.foreground) == rgba(.dsOnTertiaryContainer))
-    #expect(rgba(DSBannerStyle.warning.background) == rgba(.dsSecondaryContainer))
-    #expect(rgba(DSBannerStyle.warning.foreground) == rgba(.dsOnSecondaryContainer))
-    #expect(rgba(DSBannerStyle.error.background) == rgba(.dsError))
-    #expect(rgba(DSBannerStyle.error.foreground) == rgba(.dsOnError))
-    #expect(rgba(DSBannerStyle.info.background) == rgba(.dsPrimaryContainer))
-    #expect(rgba(DSBannerStyle.info.foreground) == rgba(.dsOnPrimaryContainer))
-    let backgrounds = DSBannerStyle.allCases.map { rgba($0.background) }
-    #expect(Set(backgrounds).count == backgrounds.count)
   }
 
   @Test func `banner colors follow a custom theme`() {
-    let theme = DSTheme(colors: .uniform(.green, primary: .red))
-    #expect(rgba(DSBannerStyle.info.background, theme: theme) == rgba(.green, theme: theme))
-    #expect(rgba(DSBannerStyle.error.background, theme: theme) == rgba(.green, theme: theme))
+    var environment = EnvironmentValues()
+    environment.dsTheme = DSTheme(colors: DSColorTheme(errorLabel: .mint, infoBackground: .green))
+    #expect(DSBannerStyle.info.background.resolve(in: environment) == Color.green.resolve(in: environment))
+    #expect(DSBannerStyle.error.foreground.resolve(in: environment) == Color.mint.resolve(in: environment))
   }
 
   @Test func `app update keeps its values`() throws {
@@ -32,10 +40,10 @@ struct BannerSymbolTests {
   }
 
   @Test func `system symbols compare and hash by name`() {
-    #expect(DSSystemSymbol.testStar == DSSystemSymbol.testStar)
-    #expect(DSSystemSymbol.testStar != DSSystemSymbol.testMoon)
-    #expect(DSSystemSymbol.testStar.rawValue == "star")
-    #expect(Set([DSSystemSymbol.testStar, DSSystemSymbol.testStar]).count == 1)
+    #expect(DSSystemSymbol("star") == .testStar)
+    #expect(DSSystemSymbol(rawValue: "star") == .testStar)
+    #expect(DSSystemSymbol.testStar != .testMoon)
+    #expect(Set([DSSystemSymbol("star"), DSSystemSymbol(rawValue: "star")]).count == 1)
   }
 
   @Test func `update texts keep every resource`() {

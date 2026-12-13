@@ -64,6 +64,7 @@ private struct DSTextFieldModifier: ViewModifier {
   func body(content: Content) -> some View {
     let variant = variant ?? inheritedVariant
     let resolvedState = state.resolved(isFocused: isFocused, in: fieldContext)
+    let isEditing = fieldContext.isFocused(local: isFocused)
     let validationMessage = fieldContext.validationMessage
 
     DSFieldLayout(
@@ -83,7 +84,7 @@ private struct DSTextFieldModifier: ViewModifier {
         field(content)
 
         if let accessory {
-          DSTextFieldAccessoryView(accessory: accessory, appearance: appearance)
+          DSTextFieldAccessoryView(accessory: accessory, appearance: appearance, isFocused: isEditing)
         }
       }
       .padding(.horizontal, horizontalPadding(variant))
@@ -91,7 +92,7 @@ private struct DSTextFieldModifier: ViewModifier {
     } support: {
       TextFieldSupportText(
         message: validationMessage ?? message,
-        errorAnnouncement: validationMessage ?? errorAnnouncement,
+        errorAnnouncement: errorAnnouncement,
         state: resolvedState,
         appearance: appearance
       )
@@ -105,17 +106,9 @@ private struct DSTextFieldModifier: ViewModifier {
       .font(.body)
       .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
 
-    return labeled(field)
-      .modifier(DSLocalFocusModifier(context: fieldContext, binding: $isFocused))
-  }
-
-  @ViewBuilder
-  private func labeled(_ field: some View) -> some View {
-    if let title {
-      field.accessibilityLabel(Text(title))
-    } else {
-      field
-    }
+    return field
+      .accessibilityLabel(title.map { Text($0) } ?? Text(verbatim: ""), isEnabled: title != nil)
+      .focused($isFocused)
   }
 
   private func horizontalPadding(_ variant: DSTextFieldVariant) -> CGFloat {
@@ -145,37 +138,37 @@ private extension DSSystemSymbol {
 #Preview("Text input plain") {
   @Previewable @State var text = ""
 
-  TextField("Email", text: $text)
-    .dsTextField(.plain, title: "Email", message: "Help")
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    TextField("Email", text: $text)
+      .dsTextField(.plain, title: "Email", message: "Help")
+  }
 }
 
 #Preview("Text input tinted") {
   @Previewable @State var text = "dev@example.com"
 
-  TextField("Email", text: $text)
-    .dsTextField(.tinted, title: "Tinted", systemSymbol: .envelope)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    TextField("Email", text: $text)
+      .dsTextField(.tinted, title: "Tinted", systemSymbol: .envelope)
+  }
 }
 
 #Preview("Text input bordered error") {
   @Previewable @State var text = "dev@example.com"
 
-  TextField("Email", text: $text)
-    .dsTextField(.bordered, title: "Bordered", message: "Error", state: .error)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    TextField("Email", text: $text)
+      .dsTextField(.bordered, title: "Bordered", message: "Error", state: .error)
+  }
 }
 
 #Preview("Text input underlined disabled") {
   @Previewable @State var text = "dev@example.com"
 
-  TextField("Email", text: $text)
-    .dsTextField(.underlined, title: "Underlined")
-    .disabled(true)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    TextField("Email", text: $text)
+      .dsTextField(.underlined, title: "Underlined")
+      .disabled(true)
+  }
 }
 #endif

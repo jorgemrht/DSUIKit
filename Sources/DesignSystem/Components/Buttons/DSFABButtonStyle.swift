@@ -35,8 +35,19 @@ public struct DSFABButtonStyle: ButtonStyle {
       size: size,
       foreground: visualState.foreground
     )
-    .modifier(DSButtonSurface(visualState: visualState, shape: Circle(), shadow: isEnabled ? shadow : nil))
+    .modifier(
+      DSButtonSurface(
+        visualState: visualState,
+        shape: Circle(),
+        shadow: isEnabled ? shadow : nil,
+        base: Self.base
+      )
+    )
   }
+}
+
+extension DSFABButtonStyle {
+  static let base = DSAppearanceColor(.dsBackground)
 }
 
 public extension ButtonStyle where Self == DSFABButtonStyle {
@@ -65,24 +76,24 @@ private extension DSSystemSymbol {
 }
 
 #Preview("FAB primary") {
-  Button("Add", systemSymbol: .add) {}
-    .buttonStyle(.dsFAB)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Add", systemSymbol: .add) {}
+      .buttonStyle(.dsFAB)
+  }
 }
 
 #Preview("FAB tertiary") {
-  Button("Add", systemSymbol: .add) {}
-    .buttonStyle(.dsFAB(variant: .tertiaryContainer))
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Add", systemSymbol: .add) {}
+      .buttonStyle(.dsFAB(variant: .tertiaryContainer))
+  }
 }
 
 #Preview("FAB disabled") {
-  Button("Add", systemSymbol: .add) {}
-    .buttonStyle(.dsFAB)
-    .disabled(true)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Add", systemSymbol: .add) {}
+      .buttonStyle(.dsFAB)
+      .disabled(true)
+  }
 }
 #endif

@@ -9,10 +9,6 @@ struct DSFieldContext: Equatable {
   let result: DSValidationResult?
   let focus: DSFieldFocus
 
-  var ownsFocus: Bool {
-    focus != .local
-  }
-
   func isFocused(local: Bool) -> Bool {
     switch focus {
     case .local: local
@@ -24,6 +20,10 @@ struct DSFieldContext: Equatable {
 extension DSFieldContext? {
   var validationMessage: LocalizedStringResource? {
     self?.result?.message
+  }
+
+  func isFocused(local: Bool) -> Bool {
+    self?.isFocused(local: local) ?? local
   }
 }
 

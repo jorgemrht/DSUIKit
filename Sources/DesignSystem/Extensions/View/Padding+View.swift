@@ -52,20 +52,22 @@ private extension EdgeInsets {
 
 #if DEBUG
 #Preview {
-  VStack(spacing: .spacingM) {
-    Text(verbatim: "Directional")
-      .font(.headline)
-      .foregroundStyle(.dsOnPrimaryContainer)
-      .dsPadding(top: .spacingXS, leading: .spacingM, bottom: .spacingXS, trailing: .spacingL)
-      .background(.dsPrimaryContainer, in: .rect(cornerRadius: .spacingXS))
+  DSThemePreview {
+    VStack(spacing: .spacingM) {
+      Text(verbatim: "Directional")
+        .font(.headline)
+        .foregroundStyle(.dsAccent.label)
+        .dsPadding(top: .spacingXS, leading: .spacingM, bottom: .spacingXS, trailing: .spacingL)
+        .background(.dsAccent.background, in: .rect(cornerRadius: .spacingXS))
 
-    Text(verbatim: "Axis")
-      .font(.headline)
-      .foregroundStyle(.dsOnSecondaryContainer)
-      .dsPadding(vertical: .spacingS, horizontal: .spacingL)
-      .background(.dsSecondaryContainer, in: .rect(cornerRadius: .spacingXS))
+      Text(verbatim: "Axis")
+        .font(.headline)
+        .foregroundStyle(.dsSecondaryAccent.label)
+        .dsPadding(vertical: .spacingS, horizontal: .spacingL)
+        .background(.dsSecondaryAccent.background, in: .rect(cornerRadius: .spacingXS))
+    }
+    .dsPadding(vertical: .spacingL, horizontal: .spacingM)
+    .background(.dsGroupedBackground)
   }
-  .dsPadding(vertical: .spacingL, horizontal: .spacingM)
-  .background(.dsSurface)
 }
 #endif

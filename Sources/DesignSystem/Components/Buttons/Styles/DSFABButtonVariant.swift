@@ -12,4 +12,12 @@ public enum DSFABButtonVariant: Sendable, CaseIterable {
     case .tertiaryContainer: .tertiaryContainer
     }
   }
+
+  var glassAppearance: DSButtonAppearance {
+    switch self {
+    case .primaryContainer: .glassPrimary
+    case .secondaryContainer: .glassSecondaryAccent
+    case .tertiaryContainer: .glassTertiaryAccent
+    }
+  }
 }

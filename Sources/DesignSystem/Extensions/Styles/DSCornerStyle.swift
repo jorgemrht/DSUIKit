@@ -14,6 +14,14 @@ extension DSCornerStyle {
   ) -> DSCornerStyle {
     explicit ?? inherited ?? defaultStyle
   }
+
+  var shape: AnyShape {
+    switch self {
+    case .capsule: AnyShape(Capsule())
+    case let .fixed(radius): AnyShape(RoundedRectangle(cornerRadius: radius))
+    case let .concentric(minimum): AnyShape(ConcentricRectangle(minimumRadius: minimum))
+    }
+  }
 }
 
 public extension EnvironmentValues {

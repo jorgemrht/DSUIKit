@@ -3,6 +3,7 @@ import SwiftUI
 public struct DSIconButtonStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled
   @Environment(\.accessibilityShowBorders) private var showsBorders
+  @Environment(\.controlSize) private var controlSize
 
   private let prominence: DSIconButtonProminence
   private let size: DSButtonSize?
@@ -25,12 +26,14 @@ public struct DSIconButtonStyle: ButtonStyle {
   }
 
   public func makeBody(configuration: Configuration) -> some View {
-    let appearance = appearance ?? prominence.appearance
+    let appearance = appearance ?? prominence.appearance(isDestructive: configuration.role == .destructive)
     let visualState = appearance.visualState(
       isEnabled: isEnabled,
       isPressed: configuration.isPressed,
       showsBorders: showsBorders
     )
+
+    let size = size ?? DSButtonSize(controlSize)
 
     DSCircularButtonLabel(
       label: configuration.label,
@@ -41,6 +44,7 @@ public struct DSIconButtonStyle: ButtonStyle {
       customFont: customFont
     )
     .modifier(DSButtonSurface(visualState: visualState, shape: Circle()))
+    .modifier(DSHitTarget(minimum: customSize == nil ? size.hitTarget : 0))
   }
 }
 
@@ -113,26 +117,26 @@ private extension DSSystemSymbol {
 }
 
 #Preview("Icon plain") {
-  DSIconButton("Search", systemSymbol: .search) {}
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    DSIconButton("Search", systemSymbol: .search) {}
+  }
 }
 
 #Preview("Icon bordered") {
-  DSIconButton("Search", systemSymbol: .search, prominence: .bordered) {}
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    DSIconButton("Search", systemSymbol: .search, prominence: .bordered) {}
+  }
 }
 
 #Preview("Icon primary") {
-  DSIconButton("Search", systemSymbol: .search, prominence: .primary) {}
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    DSIconButton("Search", systemSymbol: .search, prominence: .primary) {}
+  }
 }
 
 #Preview("Icon disabled") {
-  DSIconButton("Search", systemSymbol: .search, isEnabled: false) {}
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    DSIconButton("Search", systemSymbol: .search, isEnabled: false) {}
+  }
 }
 #endif

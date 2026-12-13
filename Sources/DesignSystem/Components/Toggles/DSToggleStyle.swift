@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum DSToggleVariant: Sendable, CaseIterable {
+enum DSToggleVariant: CaseIterable {
   case `switch`
   case checkbox
 }
@@ -95,12 +95,12 @@ private struct TogglePreviewScreen: View {
         .toggleStyle(.dsCheckbox)
         .disabled(true)
     }
-    .padding(.spacingS)
-    .background(.dsBackground)
   }
 }
 
 #Preview("Toggles") {
-  TogglePreviewScreen()
+  DSThemePreview {
+    TogglePreviewScreen()
+  }
 }
 #endif

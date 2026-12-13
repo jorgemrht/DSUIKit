@@ -55,23 +55,31 @@ private extension DSSystemSymbol {
 }
 
 #Preview("Forced") {
-  DSUpdateAppView(
-    appUpdate: DSAppUpdate(force: true, url: URL(string: "https://apps.apple.com")!),
-    texts: .preview,
-    systemSymbol: .update,
-    openURLAction: {},
-    dismissAction: {}
-  )
+  DSThemePreview {
+    if let url = URL(string: "https://apps.apple.com") {
+      DSUpdateAppView(
+        appUpdate: DSAppUpdate(force: true, url: url),
+        texts: .preview,
+        systemSymbol: .update,
+        openURLAction: {},
+        dismissAction: {}
+      )
+    }
+  }
 }
 
 #Preview("Optional over content") {
-  DSUpdateAppView(
-    appUpdate: DSAppUpdate(force: false, url: URL(string: "https://apps.apple.com")!),
-    texts: .preview,
-    systemSymbol: .update,
-    openURLAction: {},
-    dismissAction: {}
-  )
+  DSThemePreview {
+    if let url = URL(string: "https://apps.apple.com") {
+      DSUpdateAppView(
+        appUpdate: DSAppUpdate(force: false, url: url),
+        texts: .preview,
+        systemSymbol: .update,
+        openURLAction: {},
+        dismissAction: {}
+      )
+    }
+  }
 }
 
 private extension DSUpdateAppTexts {

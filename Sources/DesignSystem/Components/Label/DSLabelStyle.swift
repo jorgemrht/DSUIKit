@@ -35,12 +35,13 @@ private extension DSSystemSymbol {
 }
 
 #Preview("Labels") {
-  VStack(alignment: .leading, spacing: .spacingS) {
-    Label { Text(verbatim: "Leading icon") } icon: { Image(systemSymbol: .star) }
-      .labelStyle(.dsLabel)
-    Label { Text(verbatim: "Trailing icon") } icon: { Image(systemSymbol: .chevron) }
-      .labelStyle(.dsLabel(iconEdge: .trailing))
+  DSThemePreview {
+    VStack(alignment: .leading, spacing: .spacingS) {
+      Label { Text(verbatim: "Leading icon") } icon: { Image(systemSymbol: .star) }
+        .labelStyle(.dsLabel)
+      Label { Text(verbatim: "Trailing icon") } icon: { Image(systemSymbol: .chevron) }
+        .labelStyle(.dsLabel(iconEdge: .trailing))
+    }
   }
-  .padding(.spacingS)
 }
 #endif

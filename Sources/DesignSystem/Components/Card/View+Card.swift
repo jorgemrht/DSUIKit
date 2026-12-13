@@ -2,6 +2,7 @@ import SwiftUI
 
 public extension EnvironmentValues {
   @Entry var dsCardVariant: DSCardVariant = .filled
+  @Entry var dsCardAppearance: DSCardAppearance = .standard
 }
 
 public extension View {
@@ -9,11 +10,15 @@ public extension View {
     environment(\.dsCardVariant, variant)
   }
 
+  func dsCardAppearance(_ appearance: DSCardAppearance) -> some View {
+    environment(\.dsCardAppearance, appearance)
+  }
+
   func dsCard(
     _ variant: DSCardVariant? = nil,
     cornerStyle: DSCornerStyle? = nil,
     padding: CGFloat = .spacingM,
-    appearance: DSCardAppearance = .standard
+    appearance: DSCardAppearance? = nil
   ) -> some View {
     modifier(DSCardModifier(variant: variant, cornerStyle: cornerStyle, padding: padding, appearance: appearance))
   }
@@ -22,14 +27,16 @@ public extension View {
 private struct DSCardModifier: ViewModifier {
   @Environment(\.dsCardVariant) private var inheritedVariant
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
+  @Environment(\.dsCardAppearance) private var inheritedAppearance
 
   let variant: DSCardVariant?
   let cornerStyle: DSCornerStyle?
   let padding: CGFloat
-  let appearance: DSCardAppearance
+  let appearance: DSCardAppearance?
 
   func body(content: Content) -> some View {
     let variant = variant ?? inheritedVariant
+    let appearance = appearance ?? inheritedAppearance
     let cornerStyle = DSCornerStyle.resolved(
       cornerStyle,
       inherited: inheritedCornerStyle,
@@ -52,25 +59,40 @@ private struct DSCardModifier: ViewModifier {
 
 #if DEBUG
 #Preview("Cards") {
-  VStack(spacing: .spacingM) {
-    ForEach(DSCardVariant.allCases, id: \.self) { variant in
-      Text(verbatim: "Card")
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard(variant)
+  DSThemePreview {
+    VStack(spacing: .spacingM) {
+      ForEach(DSCardVariant.allCases, id: \.self) { variant in
+        Text(verbatim: "Card")
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .dsCard(variant)
+      }
     }
   }
-  .padding(.spacingS)
-  .background(.dsBackground)
 }
 
 #Preview("Inherited variant") {
-  VStack(spacing: .spacingM) {
-    Text(verbatim: "First").frame(maxWidth: .infinity, alignment: .leading).dsCard()
-    Text(verbatim: "Second").frame(maxWidth: .infinity, alignment: .leading).dsCard()
-    Text(verbatim: "Explicit").frame(maxWidth: .infinity, alignment: .leading).dsCard(.outlined)
+  DSThemePreview {
+    VStack(spacing: .spacingM) {
+      Text(verbatim: "First").frame(maxWidth: .infinity, alignment: .leading).dsCard()
+      Text(verbatim: "Second").frame(maxWidth: .infinity, alignment: .leading).dsCard()
+      Text(verbatim: "Explicit").frame(maxWidth: .infinity, alignment: .leading).dsCard(.outlined)
+    }
+    .dsCardVariant(.elevated)
   }
-  .dsCardVariant(.elevated)
-  .padding(.spacingS)
-  .background(.dsBackground)
+}
+
+#Preview("Cards on a grouped background") {
+  DSThemePreview {
+    VStack(spacing: .spacingM) {
+      ForEach(DSCardVariant.allCases, id: \.self) { variant in
+        Text(verbatim: "Card")
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .dsCard(variant)
+      }
+    }
+    .padding(.spacingM)
+    .background(.dsGroupedBackground)
+    .dsCardAppearance(.grouped)
+  }
 }
 #endif

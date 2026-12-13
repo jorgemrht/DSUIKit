@@ -2,23 +2,13 @@ import SwiftUI
 
 struct DSCornerSurface: View {
   let cornerStyle: DSCornerStyle
-  let fill: Color
-  var outline: Color?
+  let fill: DSAppearanceColor
+  var outline: DSAppearanceColor?
   var lineWidth: CGFloat = 1
   var shadow: DSShadow?
 
   var body: some View {
-    switch cornerStyle {
-    case .capsule:
-      surface(Capsule())
-    case let .fixed(radius):
-      surface(RoundedRectangle(cornerRadius: radius))
-    case let .concentric(minimum):
-      surface(ConcentricRectangle(minimumRadius: minimum))
-    }
-  }
-
-  private func surface(_ shape: some Shape) -> some View {
+    let shape = cornerStyle.shape
     shape
       .fill(fill)
       .dsShadow(shadow)
@@ -34,13 +24,6 @@ struct DSCornerClip: ViewModifier {
   let cornerStyle: DSCornerStyle
 
   func body(content: Content) -> some View {
-    switch cornerStyle {
-    case .capsule:
-      content.clipShape(Capsule())
-    case let .fixed(radius):
-      content.clipShape(RoundedRectangle(cornerRadius: radius))
-    case let .concentric(minimum):
-      content.clipShape(ConcentricRectangle(minimumRadius: minimum))
-    }
+    content.clipShape(cornerStyle.shape)
   }
 }

@@ -29,7 +29,7 @@ public struct DSRemoteImage: View {
         if let failureSymbol {
           Image(systemSymbol: failureSymbol)
             .font(.largeTitle)
-            .foregroundStyle(.dsOnSurfaceVariant)
+            .foregroundStyle(.dsLabel.secondary)
         }
       case .empty:
         ProgressView()
@@ -39,7 +39,7 @@ public struct DSRemoteImage: View {
     }
     .accessibilityElement(children: .ignore)
     .accessibilityHidden(accessibilityLabel == nil)
-    .accessibilityLabel(accessibilityLabel.map { Text($0) } ?? Text(verbatim: ""))
+    .accessibilityLabel(accessibilityLabel ?? "", isEnabled: accessibilityLabel != nil)
     .accessibilityAddTraits(.isImage)
   }
 }
@@ -50,12 +50,16 @@ private extension DSSystemSymbol {
 }
 
 #Preview {
-  DSRemoteImage(
-    url: URL(string: "https://example.com/missing.png")!,
-    failureSymbol: .photo,
-    accessibilityLabel: "Image"
-  )
-  .frame(width: 120, height: 120)
-  .background(.dsSurfaceVariant)
+  DSThemePreview {
+    if let url = URL(string: "https://example.com/missing.png") {
+      DSRemoteImage(
+        url: url,
+        failureSymbol: .photo,
+        accessibilityLabel: "Image"
+      )
+      .frame(width: 120, height: 120)
+      .background(.dsBackground.secondary)
+    }
+  }
 }
 #endif

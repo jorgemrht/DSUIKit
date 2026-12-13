@@ -1,5 +1,5 @@
+@testable import dsUIkit
 import Foundation
-@testable import JDesignSystem
 import Testing
 
 enum TestField: CaseIterable {
@@ -8,32 +8,36 @@ enum TestField: CaseIterable {
   case password
 }
 
-struct NeighborCase: Sendable {
+struct NeighborCase {
   let field: TestField
   let order: [TestField]
   let expected: TestField?
 }
 
-struct FirstInvalidCase: Sendable {
+struct FirstInvalidCase {
   let invalid: [TestField]
   let expected: TestField?
 }
 
-struct FirstInvalidOrderCase: Sendable {
+struct FirstInvalidOrderCase {
   let invalid: [TestField]
   let order: [TestField]
   let expected: TestField?
 }
 
-struct AllRulesCase: Sendable {
+struct AllRulesCase {
   let value: String
   let expected: DSValidationResult
 }
 
-struct ResultCase: Sendable {
+struct ResultCase: CustomTestStringConvertible {
   let result: DSValidationResult
   let isValid: Bool
   let message: LocalizedStringResource?
+
+  var testDescription: String {
+    "\(isValid ? "valid" : "invalid")"
+  }
 }
 
 struct FormValidationTests {
@@ -60,6 +64,7 @@ struct FormValidationTests {
     #expect(scenario.order.element(before: scenario.field) == scenario.expected)
   }
 
+  @MainActor
   @Test(arguments: [
     FirstInvalidCase(invalid: [], expected: nil),
     FirstInvalidCase(invalid: [.password], expected: .password),
@@ -73,6 +78,7 @@ struct FormValidationTests {
     #expect(validation.hasErrors == (scenario.expected != nil))
   }
 
+  @MainActor
   @Test(arguments: [
     FirstInvalidOrderCase(invalid: [.name, .password], order: [.password, .name, .email], expected: .password),
     FirstInvalidOrderCase(invalid: [.name, .password], order: [.name, .email, .password], expected: .name),
@@ -85,6 +91,7 @@ struct FormValidationTests {
     #expect(validation.firstInvalid(in: scenario.order) == scenario.expected)
   }
 
+  @MainActor
   private static func validation(invalid: [TestField]) -> DSFormValidation<TestField> {
     var validation = DSFormValidation<TestField>()
     let invalidRule = DSValidation<String> { _ in .invalid("Invalid") }
@@ -96,6 +103,7 @@ struct FormValidationTests {
     return validation
   }
 
+  @MainActor
   @Test
   func `validating stores the result of the rule`() {
     var validation = DSFormValidation<TestField>()
@@ -108,6 +116,7 @@ struct FormValidationTests {
     #expect(validation[.name] == .valid)
   }
 
+  @MainActor
   @Test
   func `resetting clears one field or all of them`() {
     var validation = DSFormValidation<TestField>()
@@ -120,9 +129,10 @@ struct FormValidationTests {
     #expect(validation[.email] == .invalid("Invalid"))
 
     validation.reset()
-    #expect(!validation.hasErrors)
+    #expect(validation == DSFormValidation<TestField>())
   }
 
+  @MainActor
   @Test(arguments: [
     AllRulesCase(value: "", expected: .invalid("Enter a value")),
     AllRulesCase(value: "ab", expected: .invalid("Use at least 3 characters")),

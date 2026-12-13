@@ -56,11 +56,13 @@ private extension View {
 
 #if DEBUG
 #Preview("Load more") {
-  List {
-    ForEach(0 ..< 5, id: \.self) { index in
-      Text(verbatim: "Row \(index)")
+  DSThemePreview {
+    List {
+      ForEach(0 ..< 5, id: \.self) { index in
+        Text(verbatim: "Row \(index)")
+      }
+      DSLoadMoreRow(isLoading: true) {}
     }
-    DSLoadMoreRow(isLoading: true) {}
   }
 }
 #endif

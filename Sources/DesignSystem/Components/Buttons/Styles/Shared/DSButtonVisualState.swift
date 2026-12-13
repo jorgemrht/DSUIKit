@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct DSButtonVisualState {
-  let foreground: Color
-  let background: Color
-  let border: Color
+  let foreground: DSAppearanceColor
+  let background: DSAppearanceColor
+  let border: DSAppearanceColor
   let borderWidth: CGFloat
-  let overlay: Color
+  let overlay: DSAppearanceColor
 }
 
 extension DSButtonAppearance {
@@ -20,9 +20,9 @@ extension DSButtonAppearance {
     let resolvedBackground = isEnabled ? background : disabledBackground
     let stateBorder = isEnabled ? border : disabledBorder
     let needsVisibleEdge = showsBorders && background == nil && border == nil
-    let resolvedBorder = needsVisibleEdge ? Color.dsOutline : stateBorder
+    let resolvedBorder = needsVisibleEdge ? Self.visibleEdge : stateBorder
     let resolvedOverlay = isEnabled && isPressed
-      ? pressedOverlay.opacity(pressedOverlayOpacity)
+      ? DSAppearanceColor(pressedOverlay, opacity: pressedOverlayOpacity)
       : .clear
 
     return DSButtonVisualState(
@@ -33,4 +33,6 @@ extension DSButtonAppearance {
       overlay: resolvedOverlay
     )
   }
+
+  static let visibleEdge = DSAppearanceColor(.dsSeparator.opaque)
 }

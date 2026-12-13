@@ -11,17 +11,28 @@ public struct DSLabeledContentStyle: LabeledContentStyle {
     DSFormRow {
       configuration.label
     } trailing: {
-      HStack(spacing: .spacingXS) {
-        configuration.content
-          .font(.body)
-          .foregroundStyle(.dsOnSurfaceVariant)
+      DSLabeledContentValue(content: configuration.content, disclosure: disclosure)
+    }
+  }
+}
 
-        if let disclosure {
-          Image(systemSymbol: disclosure)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.dsOnSurfaceVariant)
-            .accessibilityHidden(true)
-        }
+private struct DSLabeledContentValue<Content: View>: View {
+  @Environment(\.isEnabled) private var isEnabled
+
+  let content: Content
+  let disclosure: DSSystemSymbol?
+
+  var body: some View {
+    HStack(spacing: .spacingS) {
+      content
+        .font(.body)
+        .foregroundStyle(DSFormRowColors.value(isEnabled: isEnabled))
+
+      if let disclosure {
+        Image(systemSymbol: disclosure)
+          .font(.body.weight(.semibold))
+          .foregroundStyle(.dsLabel.tertiary)
+          .accessibilityHidden(true)
       }
     }
   }

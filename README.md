@@ -1,6 +1,6 @@
-# JDesignSystem
+# dsUIkit
 
-A SwiftUI design system for Apple platforms: themed components, a Material 3 color contract, and tokens for spacing, size, shape and opacity. Every component follows Apple's own patterns (styles, modifiers and environment values), so it reads like SwiftUI.
+A SwiftUI design system for Apple platforms: themed components, a color theme built on Apple's own color hierarchy, and tokens for spacing, size, shape and opacity. Every component follows Apple's own patterns (styles, modifiers and environment values), so it reads like SwiftUI.
 
 ![Designed for Swift 6.4 and later](https://img.shields.io/badge/Swift-6.4%2B-F05138?logo=swift&logoColor=white)
 ![Designed for iOS 26 and later](https://img.shields.io/badge/iOS-26%2B-27ae60)
@@ -26,7 +26,7 @@ A SwiftUI design system for Apple platforms: themed components, a Material 3 col
 ## Features
 
 - [x] Buttons, glass buttons, text fields, toggles, progress, cards, banners, skeletons and more
-- [x] 29 Material 3 color roles resolved from the environment, with light and dark appearances
+- [x] 51 color roles named the way SwiftUI names its styles, Apple's values by default, every one of them settable
 - [x] One shape, one accent and one variant vocabulary shared by every component
 - [x] Corner style, card and text field variants and appearances that a container can set once for everything below
 - [x] Dynamic Type, Reduce Motion and VoiceOver aware
@@ -45,11 +45,11 @@ The library targets version 26 of every platform it supports. It does not need v
 
 ## Installation
 
-In Xcode choose *File > Add Package Dependencies* and enter `https://github.com/jorgemrht/DesignSystem-iOS`. In a `Package.swift`, add the dependency and the product:
+In Xcode choose *File > Add Package Dependencies* and enter `https://github.com/jorgemrht/dsUIkit-ios`. In a `Package.swift`, add the dependency and the product:
 
 ```swift
-.package(url: "https://github.com/jorgemrht/DesignSystem-iOS", from: "3.0.0")
-.product(name: "JDesignSystem", package: "DesignSystem-iOS")
+.package(url: "https://github.com/jorgemrht/dsUIkit-ios", from: "3.0.0")
+.product(name: "dsUIkit", package: "dsUIkit-ios")
 ```
 
 ## Components
@@ -61,19 +61,19 @@ Every name uses the `DS` or `ds` prefix. Styles apply with the matching SwiftUI 
 | Component | What it is | Options |
 | --- | --- | --- |
 | `dsPrimary`, `dsSecondary`, `dsBordered`, `dsTertiary` | Text buttons, one per emphasis level | size (small, medium, large), corner style, appearance; the `.destructive` role switches to the error colors |
-| `dsIcon`, `DSIconButton` | Icon-only button | prominence (plain, bordered, primary), size, custom size and font, appearance |
+| `dsIcon`, `DSIconButton` | Icon-only button | prominence (plain, bordered, primary), size, custom size and font, appearance; the `.destructive` role switches to the error colors |
 | `dsFAB` | Floating action button | variant (primary, secondary or tertiary container), size, shadow, appearance |
-| `dsGlassIcon`, `dsGlassFAB` | Liquid Glass versions of icon and FAB | prominence or variant, size, appearance |
+| `dsGlassIcon`, `dsGlassFAB` | Liquid Glass versions of icon and FAB | prominence or variant, size, appearance; the `.destructive` role switches the icon to the error colors |
 | `DSGlassButtonGroup` | Groups glass buttons so they merge and morph | spacing |
 
-Text buttons follow `controlSize` and `buttonSizing`. Glass buttons are not available on visionOS.
+Text buttons follow `controlSize` and `buttonSizing`. On iOS, buttons are drawn at the sizes of Apple's UI kit and keep a 44 × 44 pt hit target ([Details from Apple's UI kit](Documentation/Theme.md#details-from-apples-ui-kit)). Glass buttons are not available on visionOS.
 
 ### Inputs
 
 | Component | What it is | Options |
 | --- | --- | --- |
 | `dsTextField`, `dsTextFieldVariant` | Look of a `TextField` or `SecureField`, applied to the field itself | variant (plain, tinted, bordered, underlined), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
-| `DSTextFieldAccessory` | Trailing element of a field | clear button, system image, button, text |
+| `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system image, button, text |
 | `DSTextArea` | Multi-line input | minimum height, maximum length, character count, state, corner style, appearance |
 | `dsSwitch`, `dsCheckbox` | Toggle styles | appearance |
 
@@ -113,56 +113,86 @@ Validation rules come from the app. The library runs them and shows the result u
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsCard`, `dsCardVariant` | Surface that clips its content | variant (filled, elevated, outlined), corner style, padding, appearance |
+| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, outlined), corner style, padding, appearance |
 | `dsLabel` | Label style | icon edge (leading or trailing), spacing |
-| `DSDivider` | Divider in the theme separator color | color |
+| `DSDivider` | Divider in the theme separator role | color (any shape style) |
 | `DSLoadMoreRow` | Last row of a paginated list | loading state, load action |
 | `dsScreenScroll` | Makes a screen scroll only when its content is taller than the screen | none |
-| `dsPadding`, `dsListBackgroundColor`, `dsKeepsClearOfFold` | Spacing, list background and fold avoidance | tokens, color |
+| `dsPadding`, `dsListBackgroundColor`, `dsKeepsClearOfFold` | Spacing, list background and fold avoidance | tokens, shape style |
 | `DSRemoteImage` | Asynchronous image with a failure state | content mode, failure symbol, accessibility label |
 | `DSSystemSymbol` | Typed SF Symbol name | none |
 
 ## Theme and tokens
 
-The asset catalog is the source of truth for color. `DSColorTheme` is the runtime contract, and `designSystemTheme(_:)` installs a custom `DSTheme` for a whole view tree. Without one, the package assets are used.
+### Colors
+
+Components paint only with the roles of the theme. A role is named the way SwiftUI names its own styles, a group and below it a level, so `.dsFill.secondary` reads like `.fill.secondary`, and it works wherever SwiftUI takes a style:
+
+```swift
+Text("Subtitle")
+  .foregroundStyle(.dsLabel.secondary)
+
+RoundedRectangle(cornerRadius: .cornerRadiusM)
+  .fill(.dsFill.tertiary)
+```
+
+The theme has 51 roles and none is required: 37 start as Apple's own SwiftUI style or color (the soft backgrounds of the seven color families as their base at 12 % in light and 24 % in dark), and the 14 that SwiftUI has no value for start with the package's 8 color sets: the two grouped backgrounds, the opaque separator, the three inverse roles, the dimming layer, and one prominent label shared by the seven families, white except in Dark Mode with Increase Contrast, where it is black. Without a theme the app looks like the system.
+
+An app sets as much as it needs, at three levels: its brand (the app's `AccentColor`, or `accent`), its brand identity (the secondary and tertiary accents and the status colors), or a look of its own (backgrounds, labels, fills and separators). A role it leaves out keeps its default.
+
+```swift
+extension DSTheme {
+  static let brand = DSTheme(colors: DSColorTheme(
+    groupedBackground: Color("Canvas"),
+    accent: Color("Brand")
+  ))
+}
+
+ContentView()
+  .designSystemTheme(.brand)
+```
+
+Declare a theme once, as a `static let`, and never build it inside `body`: SwiftUI compares the theme in the environment field by field, and a theme built again on every update makes every view that reads it update too.
+
+A role stored as a color is also a `Color` static, for APIs that take only colors: `.tint(.dsAccent)`, `.shadow(color: .dsShadow, radius: 4)`, `Color.dsErrorProminentLabel`. The theme's values can be read back: `DSTheme.brand.colors.accent`.
+
+The full guide, with every role, what each component uses, contrast and the two example themes, is in [Documentation/Theme.md](Documentation/Theme.md).
+
+### Tokens
 
 | Token | Values |
 | --- | --- |
-| Color roles | `primary`, `secondary`, `tertiary` and `error`, each with `on…`, `…Container` and `on…Container` roles; `background`, `surface`, `surfaceVariant`, `surfaceTint`, `inverseSurface`, `inversePrimary`, `outline`, `outlineVariant`, `scrim` and their `on…` roles |
-| Apple aliases | `dsTint`, `dsLabel`, `dsSecondaryLabel`, `dsSystemBackground`, `dsGroupedBackground`, `dsSystemFill`, `dsSeparator` |
 | Spacing | `spacingXXXXS` to `spacingXXL` |
 | Size | `controlSizeS` to `controlSizeXL`, starting at each platform's default control size (44 pt on iOS, iPadOS and watchOS, 28 pt on macOS, 66 pt on tvOS, 60 pt on visionOS); `iconSizeM`, `iconSizeL` |
 | Corner radius | `cornerRadiusNone` to `cornerRadiusXXL` |
 | Corner style | `capsule`, `fixed(_:)`, `concentric(minimum:)` |
-| Opacity | disabled, disabled subtle, disabled outline, disabled fill, pressed content, pressed overlay |
-| Shadow | `raised`, `floating` |
-
-Colors are named `dsPrimary`, `dsOnSurface` and so on, and resolve the active theme. The Material 3 fixed roles and the newer surface-level roles are intentionally outside the contract.
+| Opacity | disabled, disabled subtle, disabled outline, disabled fill, disabled control, pressed content, pressed overlay |
+| Shadow | `raised`, `floating`, both in the theme's `.dsShadow` color |
 
 ## Conventions
 
 | Convention | How it works |
 | --- | --- |
-| Appearance | Toggles, progress, cards, text fields and skeletons have `.standard` and `.tinted(_:)`. Buttons have presets such as `.outlined(_:)`. Pass them with a leading dot, never by naming the type. |
+| Appearance | Toggles, progress, cards, text fields and skeletons have `.standard` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. Buttons have presets such as `.outlined(_:)`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
 | Corner style | `dsCornerStyle(_:)` on a container changes text buttons, fields, text areas and cards below it. A value passed to a component always wins. |
-| Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it. A variant passed to `dsCard` always wins. |
+| Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to `dsCard` always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
-| Texts and symbols | The package defines no text and no symbol. The app passes every `LocalizedStringResource` and `DSSystemSymbol`. |
+| Texts and symbols | The package defines no text and no symbol. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every `DSSystemSymbol`. |
 | Accessibility | Custom styles keep the behavior of the SwiftUI control they replace. Animations stop with Reduce Motion. |
 
 ## Example project
 
-`Showcase/DesignSystemShowcase.xcodeproj` is an app that depends on this package and renders every component, with a light and dark switch. Open it in Xcode and run the `DesignSystemShowcase` scheme for iOS, macOS or visionOS. The `DesignSystemShowcaseTV` and `DesignSystemShowcaseWatch` schemes build the tvOS and watchOS versions.
+`Showcase/DesignSystemShowcase.xcodeproj` is an app that depends on this package and renders every component, with a light and dark switch and a switch between the default theme and a custom example theme. Open it in Xcode and run the `DesignSystemShowcase` scheme for iOS, macOS or visionOS. The `DesignSystemShowcaseTV` and `DesignSystemShowcaseWatch` schemes build the tvOS and watchOS versions.
 
 Opening the package folder only shows the library scheme, which cannot be run.
 
 ## Tests
 
-Unit tests use Swift Testing and cover tokens, theme resolution and component models. They do not render views.
+Unit tests use Swift Testing and cover tokens, theme resolution and component models. They check which role paints each part of a component, not resolved colors, and they do not render views.
 
 ```sh
-xcodebuild test -scheme JDesignSystem -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
-xcodebuild test -scheme JDesignSystem -destination 'platform=macOS'
+xcodebuild test -scheme dsUIkit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+xcodebuild test -scheme dsUIkit -destination 'platform=macOS'
 ```
 
 ## Contributing
@@ -171,4 +201,4 @@ Contributions are welcome. Read [CONTRIBUTING](CONTRIBUTING.md) before opening a
 
 ## License
 
-JDesignSystem is released under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
+dsUIkit is released under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.

@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum DSProgressVariant: Sendable, CaseIterable {
+enum DSProgressVariant: CaseIterable {
   case circular
   case linear
 }
@@ -43,14 +43,9 @@ private struct DSProgressBody: View {
   var body: some View {
     let metrics = DSProgressMetrics(scale: scale, controlSize: controlSize)
 
-    let combined = content(metrics: metrics)
+    content(metrics: metrics)
       .accessibilityElement(children: .combine)
-
-    if let accessibilityValue {
-      combined.accessibilityValue(accessibilityValue)
-    } else {
-      combined
-    }
+      .accessibilityValue(accessibilityValue ?? Text(verbatim: ""), isEnabled: accessibilityValue != nil)
   }
 
   @ViewBuilder
@@ -83,10 +78,14 @@ private struct DSProgressBody: View {
     return Text(DSProgressMetrics.clamped(fraction), format: .percent.precision(.fractionLength(0)))
   }
 
+  private var isSpinner: Bool {
+    variant == .circular && configuration.fractionCompleted == nil
+  }
+
   @ViewBuilder
   private var label: some View {
     if let label = configuration.label {
-      label.foregroundStyle(appearance.label)
+      label.foregroundStyle(appearance.labelColor(isSpinner: isSpinner))
     }
   }
 
@@ -105,7 +104,7 @@ private struct DSProgressBody: View {
     case (.circular, nil):
       ProgressView()
         .progressViewStyle(.circular)
-        .tint(appearance.indicator)
+        .tint(appearance.spinner)
     case (.linear, nil):
       DSIndeterminateLinearIndicator(metrics: metrics, appearance: appearance)
     case let (.circular, fraction?):
@@ -129,12 +128,12 @@ private struct ProgressPreviewScreen: View {
       ProgressView()
         .progressViewStyle(.dsLinear)
     }
-    .padding(.spacingS)
-    .background(.dsBackground)
   }
 }
 
 #Preview("Progress") {
-  ProgressPreviewScreen()
+  DSThemePreview {
+    ProgressPreviewScreen()
+  }
 }
 #endif

@@ -1,12 +1,16 @@
-@testable import JDesignSystem
+@testable import dsUIkit
 import SwiftUI
 import Testing
 
-struct ContextCase: Sendable {
+struct ContextCase: CustomTestStringConvertible {
   let state: DSTextFieldState
   let isFocused: Bool
   let context: DSFieldContext?
   let expected: DSTextFieldState
+
+  var testDescription: String {
+    "\(state) focused=\(isFocused) context=\(context == nil ? "none" : "set") → \(expected)"
+  }
 }
 
 struct TextFieldModelTests {
@@ -17,104 +21,134 @@ struct TextFieldModelTests {
     #expect(DSTextFieldVariant.allCases == [.plain, .tinted, .bordered, .underlined])
   }
 
-  @Test func `label and support colors switch to error and fade when disabled`() {
-    #expect(rgba(standard.labelColor(state: .normal, isEnabled: true)) == rgba(.dsOnSurfaceVariant))
-    #expect(rgba(standard.labelColor(state: .error, isEnabled: true)) == rgba(.dsError))
-    #expect(rgba(standard.supportColor(state: .error, isEnabled: true)) == rgba(.dsError))
-    #expect(rgba(standard.supportColor(state: .focused, isEnabled: true)) == rgba(.dsOnSurfaceVariant))
-    #expect(rgba(standard.labelColor(state: .error, isEnabled: false)) == rgba(standard.disabledContent))
-    #expect(rgba(standard.supportColor(state: .normal, isEnabled: false)) == rgba(standard.disabledContent))
+  @Test(arguments: [
+    (DSTextFieldState.normal, true, "dsLabel.secondary", "dsLabel.secondary"),
+    (.focused, true, "dsLabel.secondary", "dsLabel.secondary"),
+    (.error, true, "dsError", "dsError"),
+    (.normal, false, "dsLabel.tertiary", "dsLabel.tertiary"),
+    (.error, false, "dsLabel.tertiary", "dsLabel.tertiary")
+  ])
+  func `label and support colors switch to error and turn tertiary when disabled`(
+    state: DSTextFieldState,
+    isEnabled: Bool,
+    label: String,
+    support: String
+  ) {
+    #expect(described(standard.labelColor(state: state, isEnabled: isEnabled)) == label)
+    #expect(described(standard.supportColor(state: state, isEnabled: isEnabled)) == support)
   }
 
-  @Test func `content prompt and container colors depend on enabled`() {
-    #expect(rgba(standard.contentColor(isEnabled: true)) == rgba(.dsOnSurface))
-    #expect(rgba(standard.promptColor(isEnabled: true)) == rgba(.dsOnSurfaceVariant))
-    #expect(rgba(standard.containerColor(isEnabled: true)) == rgba(.dsSurfaceVariant))
-    #expect(rgba(standard.contentColor(isEnabled: false)) == rgba(standard.disabledContent))
-    #expect(rgba(standard.promptColor(isEnabled: false)) == rgba(standard.disabledContent))
-    #expect(rgba(standard.containerColor(isEnabled: false)) == rgba(standard.disabledContainer))
+  @Test(arguments: [
+    (true, "dsLabel", "dsLabel.secondary", "dsPlaceholder", "dsFill.tertiary"),
+    (false, "dsLabel.tertiary", "dsLabel.tertiary", "dsLabel.tertiary", "dsFill.quaternary")
+  ])
+  func `content prompt placeholder and container colors depend on enabled`(
+    isEnabled: Bool,
+    content: String,
+    prompt: String,
+    placeholder: String,
+    container: String
+  ) {
+    #expect(described(standard.contentColor(isEnabled: isEnabled)) == content)
+    #expect(described(standard.promptColor(isEnabled: isEnabled)) == prompt)
+    #expect(described(standard.placeholderColor(isEnabled: isEnabled)) == placeholder)
+    #expect(described(standard.containerColor(isEnabled: isEnabled)) == container)
   }
 
   @Test(arguments: DSTextFieldVariant.allCases)
   func `outline follows the state while enabled`(variant: DSTextFieldVariant) {
-    #expect(
-      rgba(standard.outlineColor(state: .normal, isEnabled: true, variant: variant))
-        == rgba(.dsOutline)
-    )
-    #expect(
-      rgba(standard.outlineColor(state: .focused, isEnabled: true, variant: variant))
-        == rgba(.dsPrimary)
-    )
-    #expect(
-      rgba(standard.outlineColor(state: .error, isEnabled: true, variant: variant))
-        == rgba(.dsError)
-    )
+    #expect(described(standard.outlineColor(state: .normal, isEnabled: true, variant: variant)) == "dsSeparator.opaque")
+    #expect(described(standard.outlineColor(state: .focused, isEnabled: true, variant: variant)) == "dsAccent")
+    #expect(described(standard.outlineColor(state: .error, isEnabled: true, variant: variant)) == "dsError")
   }
 
-  @Test func `disabled outline depends on the variant`() {
-    func disabled(_ variant: DSTextFieldVariant) -> [Float] {
-      rgba(standard.outlineColor(state: .normal, isEnabled: false, variant: variant))
-    }
-    #expect(disabled(.plain) == rgba(.clear))
-    #expect(disabled(.tinted) == rgba(standard.disabledFilledIndicator))
-    #expect(disabled(.underlined) == rgba(standard.disabledFilledIndicator))
-    #expect(disabled(.bordered) == rgba(standard.disabledOutlinedIndicator))
+  @Test(arguments: [
+    (DSTextFieldVariant.plain, "none"),
+    (.tinted, "dsSeparator"),
+    (.underlined, "dsSeparator"),
+    (.bordered, "dsSeparator")
+  ])
+  func `disabled outline depends on the variant`(variant: DSTextFieldVariant, expected: String) {
+    #expect(described(standard.outlineColor(state: .normal, isEnabled: false, variant: variant)) == expected)
   }
 
-  @Test func `custom appearance replaces the standard colors`() {
+  @Test func `the bordered container is the grouped secondary background`() {
+    #expect(described(standard.outlinedContainer) == "dsGroupedBackground.secondary")
+  }
+
+  @Test func `custom appearance replaces the standard colors`() throws {
     let custom = DSTextFieldAppearance(
       text: .red,
       prompt: .green,
+      placeholder: .gray,
       label: .blue,
       helper: .orange,
       container: .yellow,
       indicator: .purple,
       focusedIndicator: .pink,
-      error: .brown
+      error: .brown,
+      disabledFilledIndicator: .mint,
+      disabledOutlinedIndicator: .teal
     )
-    #expect(rgba(custom.contentColor(isEnabled: true)) == rgba(.red))
-    #expect(rgba(custom.labelColor(state: .normal, isEnabled: true)) == rgba(.blue))
-    #expect(rgba(custom.supportColor(state: .normal, isEnabled: true)) == rgba(.orange))
-    #expect(rgba(custom.outlineColor(state: .focused, isEnabled: true, variant: .bordered)) == rgba(.pink))
-    #expect(rgba(custom.outlinedContainer) == rgba(.dsSurface))
+    #expect(try rgba(custom.contentColor(isEnabled: true)) == rgba(.red))
+    #expect(try rgba(custom.placeholderColor(isEnabled: true)) == rgba(.gray))
+    #expect(try rgba(custom.labelColor(state: .normal, isEnabled: true)) == rgba(.blue))
+    #expect(try rgba(custom.supportColor(state: .normal, isEnabled: true)) == rgba(.orange))
+    #expect(try rgba(custom.outlineColor(state: .focused, isEnabled: true, variant: .bordered)) == rgba(.pink))
+    #expect(try rgba(custom.outlineColor(state: .normal, isEnabled: false, variant: .tinted)) == rgba(.mint))
+    #expect(try rgba(custom.outlineColor(state: .normal, isEnabled: false, variant: .bordered)) == rgba(.teal))
+    #expect(described(custom.outlinedContainer) == "dsGroupedBackground.secondary")
   }
 
-  @Test func `clear accessory is visible only with text and empties the binding`() {
+  @Test func `clear accessory is visible only with text and empties the binding`() throws {
     final class Box { var value = "" }
     let box = Box()
     let binding = Binding(get: { box.value }, set: { box.value = $0 })
 
     box.value = ""
-    guard case let .clearButton(_, _, emptyVisible, _) = DSTextFieldAccessory.clear(
-      binding, title: "Clear", systemSymbol: .testClose
-    ) else {
-      Issue.record("clear must build a clearButton accessory")
-      return
-    }
-    #expect(emptyVisible == false)
+    let empty = try #require(DSTextFieldAccessory.clear(binding, title: "Clear", systemSymbol: .testClose).clearButton)
+    #expect(!empty.isVisible)
 
     box.value = "text"
-    guard case let .clearButton(title, symbol, isVisible, action) = DSTextFieldAccessory.clear(
-      binding, title: "Clear", systemSymbol: .testClose
-    ) else {
-      Issue.record("clear must build a clearButton accessory")
-      return
-    }
-    #expect(isVisible)
-    #expect(symbol == .testClose)
-    _ = title
-    action()
+    let filled = try #require(DSTextFieldAccessory.clear(binding, title: "Clear", systemSymbol: .testClose).clearButton)
+    #expect(filled.isVisible)
+    #expect(filled.whileEditing)
+    #expect(filled.systemSymbol == .testClose)
+    filled.action()
     #expect(box.value.isEmpty)
   }
 
+  @Test(arguments: [
+    (true, true, true, true),
+    (true, true, false, false),
+    (true, false, false, true),
+    (true, false, true, true),
+    (false, true, true, false),
+    (false, false, false, false)
+  ])
+  func `the clear button shows only while editing unless asked otherwise`(
+    isVisible: Bool,
+    whileEditing: Bool,
+    isFocused: Bool,
+    expected: Bool
+  ) {
+    #expect(
+      DSTextFieldAccessory.showsClearButton(isVisible: isVisible, whileEditing: whileEditing, isFocused: isFocused)
+        == expected
+    )
+  }
+
   #if !os(tvOS) && !os(watchOS)
-  @Test func `text area limits the text to the maximum length`() {
-    #expect(DSTextArea.limited("abcdef", to: 3) == "abc")
-    #expect(DSTextArea.limited("abc", to: 3) == "abc")
-    #expect(DSTextArea.limited("ab", to: 3) == "ab")
-    #expect(DSTextArea.limited("abcdef", to: nil) == "abcdef")
-    #expect(DSTextArea.limited("", to: 0).isEmpty)
-    #expect(DSTextArea.limited("👍🏽👍🏽👍🏽", to: 2) == "👍🏽👍🏽")
+  @Test(arguments: [
+    LimitCase(text: "abcdef", maxLength: 3, expected: "abc"),
+    LimitCase(text: "abc", maxLength: 3, expected: "abc"),
+    LimitCase(text: "ab", maxLength: 3, expected: "ab"),
+    LimitCase(text: "abcdef", maxLength: nil, expected: "abcdef"),
+    LimitCase(text: "", maxLength: 0, expected: ""),
+    LimitCase(text: "👍🏽👍🏽👍🏽", maxLength: 2, expected: "👍🏽👍🏽")
+  ])
+  func `text area limits the text to the maximum length`(scenario: LimitCase) {
+    #expect(DSTextArea.limited(scenario.text, to: scenario.maxLength) == scenario.expected)
   }
   #endif
 
@@ -160,5 +194,30 @@ struct TextFieldModelTests {
   ])
   func `the field context decides the state of a text field`(scenario: ContextCase) {
     #expect(scenario.state.resolved(isFocused: scenario.isFocused, in: scenario.context) == scenario.expected)
+  }
+}
+
+struct LimitCase {
+  let text: String
+  let maxLength: Int?
+  let expected: String
+}
+
+struct ClearButtonParts {
+  let systemSymbol: DSSystemSymbol
+  let isVisible: Bool
+  let whileEditing: Bool
+  let action: () -> Void
+}
+
+private extension DSTextFieldAccessory {
+  var clearButton: ClearButtonParts? {
+    guard case let .clearButton(_, systemSymbol, isVisible, whileEditing, action) = self else { return nil }
+    return ClearButtonParts(
+      systemSymbol: systemSymbol,
+      isVisible: isVisible,
+      whileEditing: whileEditing,
+      action: action
+    )
   }
 }

@@ -20,14 +20,15 @@ public struct DSGlassFABButtonStyle: ButtonStyle {
   }
 
   public func makeBody(configuration: Configuration) -> some View {
-    let appearance = appearance ?? variant.appearance
+    let appearance = appearance ?? variant.glassAppearance
     let visualState = appearance.visualState(isEnabled: isEnabled, isPressed: false)
 
     DSCircularButtonLabel(
       label: configuration.label,
       variant: .fab,
       size: size,
-      foreground: visualState.foreground
+      foreground: visualState.foreground,
+      fontWeight: .medium
     )
     .modifier(DSGlassButtonSurface(appearance: appearance, isEnabled: isEnabled))
   }
@@ -57,17 +58,21 @@ private extension DSSystemSymbol {
 }
 
 #Preview("Glass FAB primary") {
-  Button("Add", systemSymbol: .add) {}
-    .buttonStyle(.dsGlassFAB)
-    .padding(.spacingXL)
-    .background(.dsPrimaryContainer)
+  DSThemePreview {
+    Button("Add", systemSymbol: .add) {}
+      .buttonStyle(.dsGlassFAB)
+      .padding(.spacingXL)
+      .background(.dsAccent.background)
+  }
 }
 
 #Preview("Glass FAB secondary") {
-  Button("Add", systemSymbol: .add) {}
-    .buttonStyle(.dsGlassFAB(variant: .secondaryContainer))
-    .padding(.spacingXL)
-    .background(.dsPrimaryContainer)
+  DSThemePreview {
+    Button("Add", systemSymbol: .add) {}
+      .buttonStyle(.dsGlassFAB(variant: .secondaryContainer))
+      .padding(.spacingXL)
+      .background(.dsAccent.background)
+  }
 }
 #endif
 #endif

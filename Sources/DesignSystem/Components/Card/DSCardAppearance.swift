@@ -7,38 +7,39 @@ public enum DSCardVariant: Sendable, CaseIterable {
 }
 
 public struct DSCardAppearance: Sendable {
-  public let filledContainer: Color
-  public let container: Color
-  public let outline: Color
+  public let filledContainer: DSAppearanceColor
+  public let container: DSAppearanceColor
+  public let outline: DSAppearanceColor
   public let shadow: DSShadow
 
   public init(
-    filledContainer: Color,
-    container: Color,
-    outline: Color,
+    filledContainer: some ShapeStyle,
+    container: some ShapeStyle,
+    outline: some ShapeStyle,
     shadow: DSShadow = .raised
   ) {
-    self.filledContainer = filledContainer
-    self.container = container
-    self.outline = outline
+    self.filledContainer = DSAppearanceColor(filledContainer)
+    self.container = DSAppearanceColor(container)
+    self.outline = DSAppearanceColor(outline)
     self.shadow = shadow
   }
 
-  public static let standard = tinted(.dsSurfaceVariant)
+  public static let standard = tinted(.dsBackground.secondary)
+  public static let grouped = tinted(.dsGroupedBackground.secondary)
 
-  public static func tinted(_ color: Color) -> Self {
+  public static func tinted(_ color: some ShapeStyle) -> Self {
     Self(
       filledContainer: color,
-      container: .dsSurface,
-      outline: .dsOutlineVariant
+      container: .dsGroupedBackground.secondary,
+      outline: .dsSeparator
     )
   }
 
-  func containerColor(for variant: DSCardVariant) -> Color {
+  func containerColor(for variant: DSCardVariant) -> DSAppearanceColor {
     variant == .filled ? filledContainer : container
   }
 
-  func outlineColor(for variant: DSCardVariant) -> Color? {
+  func outlineColor(for variant: DSCardVariant) -> DSAppearanceColor? {
     variant == .outlined ? outline : nil
   }
 

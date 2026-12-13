@@ -1,4 +1,4 @@
-import JDesignSystem
+import dsUIkit
 import SwiftUI
 
 struct BannersShowcase: View {
@@ -7,19 +7,19 @@ struct BannersShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Picker("Banner", selection: $style) {
-        Text(verbatim: "None").tag(DSBannerStyle?.none)
-        Text(verbatim: "Success").tag(DSBannerStyle?.some(.success))
-        Text(verbatim: "Warning").tag(DSBannerStyle?.some(.warning))
-        Text(verbatim: "Error").tag(DSBannerStyle?.some(.error))
-        Text(verbatim: "Info").tag(DSBannerStyle?.some(.info))
+      Picker(.bannersTitleStyle, selection: $style) {
+        Text(.bannersNone).tag(DSBannerStyle?.none)
+        Text(.bannersSuccess).tag(DSBannerStyle?.some(.success))
+        Text(.bannersWarning).tag(DSBannerStyle?.some(.warning))
+        Text(.bannersError).tag(DSBannerStyle?.some(.error))
+        Text(.bannersInfo).tag(DSBannerStyle?.some(.info))
       }
       .showcaseSegmentedPicker()
 
-      Toggle(isOn: $showsClose) { Text(verbatim: "Close button (optional)") }
+      Toggle(isOn: $showsClose) { Text(.bannersCloseButton) }
 
-      Text(verbatim: "The banner stays anchored to the bottom of the screen.")
-        .foregroundStyle(.dsOnSurfaceVariant)
+      Text(.bannersAnchored)
+        .foregroundStyle(.dsLabel.secondary)
     }
     .safeAreaInset(edge: .bottom, spacing: 0) {
       if let style {
@@ -28,27 +28,21 @@ struct BannersShowcase: View {
     }
   }
 
-  @ViewBuilder
   private func banner(for style: DSBannerStyle) -> some View {
-    if showsClose {
-      DSBanner(
-        message(for: style),
-        systemSymbol: symbol(for: style),
-        style: style
-      ) {
-        self.style = nil
-      }
-    } else {
-      DSBanner(message(for: style), systemSymbol: symbol(for: style), style: style)
-    }
+    DSBanner(
+      message(for: style),
+      systemSymbol: symbol(for: style),
+      style: style,
+      onDismiss: showsClose ? { @MainActor in self.style = nil } : nil
+    )
   }
 
   private func message(for style: DSBannerStyle) -> LocalizedStringResource {
     switch style {
-    case .success: "Changes saved"
-    case .warning: "Your session is about to expire"
-    case .error: "No connection"
-    case .info: "Version 2.0 available"
+    case .success: .bannersMessageChangesSaved
+    case .warning: .bannersMessageSessionExpiring
+    case .error: .bannersMessageNoConnection
+    case .info: .bannersMessageVersionAvailable(version: ShowcaseSample.appVersion)
     }
   }
 
@@ -68,13 +62,13 @@ struct LoadingShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Toggle(isOn: $showsLoading) { Text(verbatim: "Loading") }
-      Toggle(isOn: $showsLoadingWithMessage) { Text(verbatim: "Loading with message") }
+      Toggle(isOn: $showsLoading) { Text(.loadingToggle) }
+      Toggle(isOn: $showsLoadingWithMessage) { Text(.loadingToggleWithMessage) }
 
-      Text(verbatim: "Screen content")
+      Text(.loadingScreenContent)
         .frame(maxWidth: .infinity, minHeight: 240)
-        .background(.dsSurface, in: .rect(cornerRadius: .cornerRadiusL))
-        .dsLoading(showsLoading || showsLoadingWithMessage, message: showsLoadingWithMessage ? "Loading…" : nil)
+        .background(.dsGroupedBackground.secondary, in: .rect(cornerRadius: .cornerRadiusL))
+        .dsLoading(showsLoading || showsLoadingWithMessage, message: showsLoadingWithMessage ? .loadingMessage : nil)
     }
   }
 }
@@ -84,27 +78,29 @@ struct ProgressShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: "Linear") {
-        ProgressView(value: fraction) { Text(verbatim: "Uploading") } currentValueLabel: {
+      ShowcaseGroup(title: .progressGroupLinear) {
+        ProgressView(value: fraction) { Text(.progressUploading) } currentValueLabel: {
           Text(fraction, format: .percent.precision(.fractionLength(0)))
         }
         .progressViewStyle(.dsLinear)
       }
 
-      ShowcaseGroup(title: "Circular") {
-        ProgressView(value: fraction) { Text(verbatim: "Syncing") }
+      ShowcaseGroup(title: .progressGroupCircular) {
+        ProgressView(value: fraction) { Text(.progressSyncing) }
           .progressViewStyle(.dsCircular)
       }
 
-      ShowcaseGroup(title: "Indeterminate") {
-        ProgressView { Text(verbatim: "Loading") }
+      ShowcaseGroup(title: .progressGroupIndeterminate) {
+        ProgressView { Text(.progressLoading) }
           .progressViewStyle(.dsCircular)
         ProgressView()
           .progressViewStyle(.dsLinear)
       }
 
       #if !os(tvOS)
-      Slider(value: $fraction, in: 0 ... 1) { Text(verbatim: "Progress") }
+      Slider(value: $fraction, in: 0 ... 1) {
+        Text(.progressSlider)
+      }
       #endif
     }
   }
@@ -114,24 +110,24 @@ struct AppUpdateShowcase: View {
   @State private var update: DSAppUpdate?
 
   private let texts = DSUpdateAppTexts(
-    title: "Update available",
-    message: "Update the app to get the latest improvements.",
-    updateButtonTitle: "Update",
-    dismissButtonTitle: "Not now"
+    title: .appUpdateTitle,
+    message: .appUpdateMessage,
+    updateButtonTitle: .appUpdateUpdate,
+    dismissButtonTitle: .appUpdateNotNow
   )
 
-  private static let storeURL = URL(string: "https://apps.apple.com")!
+  private static let storeURL = URL(string: "https://apps.apple.com")
 
   var body: some View {
     ShowcasePage {
-      Button("Show optional") {
-        update = DSAppUpdate(force: false, url: Self.storeURL)
+      Button(.appUpdateShowOptional) {
+        update = Self.storeURL.map { DSAppUpdate(force: false, url: $0) }
       }
       .buttonStyle(.dsBordered)
       .buttonSizing(.flexible)
 
-      Button("Show forced") {
-        update = DSAppUpdate(force: true, url: Self.storeURL)
+      Button(.appUpdateShowForced) {
+        update = Self.storeURL.map { DSAppUpdate(force: true, url: $0) }
       }
       .buttonStyle(.dsPrimary)
       .buttonSizing(.flexible)

@@ -18,7 +18,8 @@ private struct DSLoadingModifier: ViewModifier {
         ZStack {
           if isLoading {
             ZStack {
-              Color.dsScrim.opacity(0.12)
+              Rectangle()
+                .fill(.dsDimming)
                 .contentShape(.rect)
 
               indicator
@@ -32,7 +33,7 @@ private struct DSLoadingModifier: ViewModifier {
 
   private var indicator: some View {
     progress
-      .progressViewStyle(.dsCircular(appearance: .tinted(.dsOnSurfaceVariant)))
+      .progressViewStyle(.dsCircular(appearance: .tinted(.dsLabel.secondary)))
       .dsCard(.elevated)
   }
 
@@ -50,14 +51,18 @@ private struct DSLoadingModifier: ViewModifier {
 
 #if DEBUG
 #Preview("Loading with message") {
-  Text(verbatim: "Screen content")
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .dsLoading(true, message: "Loading…")
+  DSThemePreview {
+    Text(verbatim: "Screen content")
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .dsLoading(true, message: "Loading…")
+  }
 }
 
 #Preview("Loading") {
-  Text(verbatim: "Screen content")
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .dsLoading(true)
+  DSThemePreview {
+    Text(verbatim: "Screen content")
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .dsLoading(true)
+  }
 }
 #endif

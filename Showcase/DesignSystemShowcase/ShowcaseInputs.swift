@@ -1,46 +1,46 @@
-import JDesignSystem
+import dsUIkit
 import SwiftUI
 
 struct TextFieldsShowcase: View {
   @State private var plain = ""
-  @State private var tinted = "example@example.com"
+  @State private var tinted = ShowcaseSample.email
   @State private var bordered = ""
   @State private var underlined = ""
 
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: "Plain") {
-        TextField("Name", text: $plain)
-          .dsTextField(.plain, title: "Name", message: "Helper text")
+      ShowcaseGroup(title: .textFieldsGroupPlain) {
+        TextField(.textFieldsName, text: $plain)
+          .dsTextField(.plain, title: .textFieldsName, message: .textFieldsHelperText)
       }
 
-      ShowcaseGroup(title: "Tinted · icon and clear button") {
-        TextField("Email", text: $tinted)
+      ShowcaseGroup(title: .textFieldsGroupTinted) {
+        TextField(.textFieldsEmail, text: $tinted)
           .dsTextField(
             .tinted,
-            title: "Email",
+            title: .textFieldsEmail,
             systemSymbol: .envelope,
             accessory: .clear(
               $tinted,
-              title: "Clear",
+              title: .textFieldsClear,
               systemSymbol: .clearText
             )
           )
       }
 
-      ShowcaseGroup(title: "Bordered · error") {
-        TextField("Password", text: $bordered)
+      ShowcaseGroup(title: .textFieldsGroupBorderedError) {
+        TextField(.textFieldsPassword, text: $bordered)
           .dsTextField(
             .bordered,
-            title: "Password",
-            message: "At least 8 characters",
+            title: .textFieldsPassword,
+            message: .textFieldsPasswordHint(count: SignUpModel.minimumPasswordLength),
             state: .error
           )
       }
 
-      ShowcaseGroup(title: "Underlined · disabled") {
-        TextField("Username", text: $underlined)
-          .dsTextField(.underlined, title: "Username")
+      ShowcaseGroup(title: .textFieldsGroupUnderlinedDisabled) {
+        TextField(.textFieldsUsername, text: $underlined)
+          .dsTextField(.underlined, title: .textFieldsUsername)
           .disabled(true)
       }
     }
@@ -48,24 +48,25 @@ struct TextFieldsShowcase: View {
 }
 
 struct TextAreaShowcase: View {
+  private let maxLength = 120
   @State private var notes = ""
   @State private var invalid = ""
 
   var body: some View {
     ShowcasePage {
       #if os(tvOS) || os(watchOS)
-      Text(verbatim: "TextEditor is not available on this platform")
+      Text(.textAreaUnavailable)
       #else
       DSTextArea(
-        "Notes",
+        .textAreaNotes,
         text: $notes,
-        placeholder: "Write here",
-        message: "Maximum 120 characters",
-        maxLength: 120,
+        placeholder: .textAreaPlaceholder,
+        message: .textAreaMaxLength(count: maxLength),
+        maxLength: maxLength,
         showsCharacterCount: true
       )
 
-      DSTextArea("Comment", text: $invalid, message: "Required field", state: .error)
+      DSTextArea(.textAreaComment, text: $invalid, message: .textAreaRequired, state: .error)
       #endif
     }
   }
@@ -79,34 +80,34 @@ struct TogglesShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: "Switch") {
-        Toggle(isOn: $notifications) { Text(verbatim: "Notifications") }
+      ShowcaseGroup(title: .togglesGroupSwitch) {
+        Toggle(isOn: $notifications) { Text(.togglesNotifications) }
           .toggleStyle(.dsSwitch)
-        Toggle(isOn: $airplane) { Text(verbatim: "Airplane mode") }
+        Toggle(isOn: $airplane) { Text(.togglesAirplaneMode) }
           .toggleStyle(.dsSwitch)
       }
 
-      ShowcaseGroup(title: "Switch · disabled") {
-        Toggle(isOn: .constant(true)) { Text(verbatim: "On") }
+      ShowcaseGroup(title: .togglesGroupSwitchDisabled) {
+        Toggle(isOn: .constant(true)) { Text(.togglesOn) }
           .toggleStyle(.dsSwitch)
           .disabled(true)
-        Toggle(isOn: .constant(false)) { Text(verbatim: "Off") }
+        Toggle(isOn: .constant(false)) { Text(.togglesOff) }
           .toggleStyle(.dsSwitch)
           .disabled(true)
       }
 
-      ShowcaseGroup(title: "Checkbox") {
-        Toggle(isOn: $terms) { Text(verbatim: "Accept the terms") }
+      ShowcaseGroup(title: .togglesGroupCheckbox) {
+        Toggle(isOn: $terms) { Text(.togglesAcceptTerms) }
           .toggleStyle(.dsCheckbox)
-        Toggle(isOn: $newsletter) { Text(verbatim: "Subscribe to the newsletter") }
+        Toggle(isOn: $newsletter) { Text(.togglesNewsletter) }
           .toggleStyle(.dsCheckbox)
       }
 
-      ShowcaseGroup(title: "Checkbox · disabled") {
-        Toggle(isOn: .constant(true)) { Text(verbatim: "On") }
+      ShowcaseGroup(title: .togglesGroupCheckboxDisabled) {
+        Toggle(isOn: .constant(true)) { Text(.togglesOn) }
           .toggleStyle(.dsCheckbox)
           .disabled(true)
-        Toggle(isOn: .constant(false)) { Text(verbatim: "Off") }
+        Toggle(isOn: .constant(false)) { Text(.togglesOff) }
           .toggleStyle(.dsCheckbox)
           .disabled(true)
       }

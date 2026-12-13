@@ -1,7 +1,7 @@
 import SwiftUI
 
 public extension View {
-  func dsListBackgroundColor(_ color: Color) -> some View {
+  func dsListBackgroundColor(_ color: some ShapeStyle) -> some View {
     #if os(tvOS)
     background(color)
     #else
@@ -13,15 +13,17 @@ public extension View {
 
 #if DEBUG
 #Preview {
-  Form {
-    Section {
-      Text(verbatim: "Primary surface")
-        .foregroundStyle(.dsOnSurface)
+  DSThemePreview {
+    Form {
+      Section {
+        Text(verbatim: "Primary surface")
+          .foregroundStyle(.dsLabel)
 
-      Text(verbatim: "Secondary surface")
-        .foregroundStyle(.dsOnSurfaceVariant)
+        Text(verbatim: "Secondary surface")
+          .foregroundStyle(.dsLabel.secondary)
+      }
     }
+    .dsListBackgroundColor(.dsGroupedBackground)
   }
-  .dsListBackgroundColor(.dsSurface)
 }
 #endif

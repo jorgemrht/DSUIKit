@@ -1,4 +1,4 @@
-import JDesignSystem
+import dsUIkit
 import Observation
 import SwiftUI
 
@@ -7,22 +7,42 @@ enum PreferencesField: Hashable, CaseIterable {
   case birthday
 }
 
+enum PreferencesPlan: CaseIterable, Identifiable {
+  case free
+  case pro
+  case team
+
+  var id: Self {
+    self
+  }
+
+  var title: LocalizedStringResource {
+    switch self {
+    case .free: .formControlsPlanFree
+    case .pro: .formControlsPlanPro
+    case .team: .formControlsPlanTeam
+    }
+  }
+}
+
 @Observable
 @MainActor
 final class PreferencesModel {
-  static let countries = ["Spain", "Mexico", "Argentina"]
-  static let plans = ["Free", "Pro", "Team"]
+  static let countries = ["ES", "MX", "AR"]
+  static let minimumAge = 18
 
   var country = ""
   var birthday = Calendar.current.date(byAdding: .year, value: -10, to: .now) ?? .now
-  var plan = "Free"
+  var plan = PreferencesPlan.free
   var validation = DSFormValidation<PreferencesField>()
 
-  let countryRule = DSValidation<String> { $0.isEmpty ? .invalid("Choose a country") : .valid }
+  let countryRule = DSValidation<String> { $0.isEmpty ? .invalid(.formControlsChooseCountry) : .valid }
 
   let birthdayRule = DSValidation<Date> { birthday in
     let years = Calendar.current.dateComponents([.year], from: birthday, to: .now).year ?? 0
-    return years >= 18 ? .valid : .invalid("You must be at least 18")
+    return years >= PreferencesModel.minimumAge
+      ? .valid
+      : .invalid(.formControlsMinimumAge(age: PreferencesModel.minimumAge))
   }
 
   func submit() {
@@ -33,17 +53,18 @@ final class PreferencesModel {
 
 struct FormControlsShowcase: View {
   @State private var model = PreferencesModel()
+  @Environment(\.locale) private var locale
 
   var body: some View {
     @Bindable var model = model
 
     Form {
       Section {
-        LabeledContent("Country") {
-          Picker("Country", selection: $model.country) {
-            Text(verbatim: "Select").tag("")
+        LabeledContent(.formControlsCountry) {
+          Picker(.formControlsCountry, selection: $model.country) {
+            Text(.formControlsSelect).tag("")
             ForEach(PreferencesModel.countries, id: \.self) { country in
-              Text(verbatim: country).tag(country)
+              Text(locale.localizedString(forRegionCode: country) ?? country).tag(country)
             }
           }
           .labelsHidden()
@@ -55,7 +76,7 @@ struct FormControlsShowcase: View {
 
         #if !os(tvOS) && !os(watchOS)
         DatePicker(
-          "Birthday",
+          .formControlsBirthday,
           selection: $model.birthday,
           in: ...Date.now,
           displayedComponents: .date
@@ -65,41 +86,44 @@ struct FormControlsShowcase: View {
         .dsValidated(PreferencesField.birthday, value: model.birthday, validator: model.birthdayRule)
         #endif
       } header: {
-        Text(verbatim: "Pickers")
+        Text(.formControlsSectionPickers)
       } footer: {
-        Text(verbatim: "Errors show after you change a value or tap Check")
+        Text(.formControlsErrorsHint)
       }
 
       #if os(iOS)
       Section {
-        Picker("Plan", selection: $model.plan) {
-          ForEach(PreferencesModel.plans, id: \.self) { plan in
-            Text(verbatim: plan).tag(plan)
+        Picker(.formControlsPlan, selection: $model.plan) {
+          ForEach(PreferencesPlan.allCases) { plan in
+            Text(plan.title).tag(plan)
           }
         }
         .pickerStyle(.wheel)
-        .frame(height: 120)
       } header: {
-        Text(verbatim: "Wheel picker")
+        Text(.formControlsSectionWheelPicker)
       }
       #endif
 
       Section {
-        LabeledContent("Plan", value: model.plan)
-          .labeledContentStyle(.ds)
+        LabeledContent(.formControlsPlan) {
+          Text(model.plan.title)
+        }
+        .labeledContentStyle(.ds)
 
-        LabeledContent("Notifications", value: "On")
-          .labeledContentStyle(.ds(disclosure: DSSystemSymbol("chevron.right")))
+        LabeledContent(.formControlsNotifications) {
+          Text(.formControlsNotificationsOn)
+        }
+        .labeledContentStyle(.ds(disclosure: .chevron))
       } header: {
-        Text(verbatim: "Rows")
+        Text(.formControlsSectionRows)
       }
 
       Section {
-        Button("Check", action: model.submit)
+        Button(.formControlsCheck, action: model.submit)
           .buttonStyle(.dsPrimary)
           .buttonSizing(.flexible)
 
-        Button("Delete account", role: .destructive) {}
+        Button(.formControlsDeleteAccount, role: .destructive) {}
           .buttonStyle(.dsTertiary)
       }
     }

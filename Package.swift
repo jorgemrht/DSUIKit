@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-  name: "JDesignSystem",
+  name: "dsUIkit",
   platforms: [
     .iOS(.v26),
     .macOS(.v26),
@@ -13,21 +13,20 @@ let package = Package(
   ],
   products: [
     .library(
-      name: "JDesignSystem",
-      targets: ["JDesignSystem"]
+      name: "dsUIkit",
+      targets: ["dsUIkit"]
     )
   ],
   targets: [
     .target(
-      name: "JDesignSystem",
+      name: "dsUIkit",
       path: "Sources/DesignSystem",
       resources: [.process("Theme/Resources")]
     ),
     .testTarget(
       name: "DesignSystemTests",
-      dependencies: ["JDesignSystem"],
-      exclude: ["References"],
-      swiftSettings: [.defaultIsolation(MainActor.self)]
+      dependencies: ["dsUIkit"],
+      exclude: ["References"]
     )
   ]
 )

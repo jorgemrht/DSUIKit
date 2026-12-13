@@ -6,6 +6,7 @@ public struct DSButtonStyle: ButtonStyle {
   @Environment(\.controlSize) private var controlSize
   @Environment(\.buttonSizing) private var buttonSizing
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
+  @Environment(\.labelIconToTitleSpacing) private var labelIconToTitleSpacing
 
   let hierarchy: DSButtonHierarchy
   let size: DSButtonSize?
@@ -23,6 +24,7 @@ public struct DSButtonStyle: ButtonStyle {
     )
 
     let label = configuration.label
+      .labelIconToTitleSpacing(labelIconToTitleSpacing ?? Self.iconToTitleSpacing)
       .font(size.labelFont)
       .multilineTextAlignment(.center)
       .foregroundStyle(visualState.foreground)
@@ -30,20 +32,17 @@ public struct DSButtonStyle: ButtonStyle {
       .frame(maxWidth: fillsWidth ? .infinity : nil)
       .frame(minHeight: size.minHeight)
 
-    switch DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .capsule) {
-    case .capsule:
-      label.modifier(DSButtonSurface(visualState: visualState, shape: Capsule()))
-    case let .fixed(radius):
-      label.modifier(DSButtonSurface(visualState: visualState, shape: RoundedRectangle(cornerRadius: radius)))
-    case let .concentric(minimum):
-      label.modifier(
+    label
+      .modifier(
         DSButtonSurface(
           visualState: visualState,
-          shape: ConcentricRectangle(minimumRadius: minimum)
+          shape: DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .capsule).shape
         )
       )
-    }
+      .modifier(DSHitTarget(minimum: size.hitTarget))
   }
+
+  static let iconToTitleSpacing: CGFloat = .spacingXXXS
 }
 
 enum DSButtonHierarchy {
@@ -138,38 +137,38 @@ public extension ButtonStyle where Self == DSButtonStyle {
 
 #if DEBUG
 #Preview("Primary") {
-  Button("Primary") {}
-    .buttonStyle(.dsPrimary)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Primary") {}
+      .buttonStyle(.dsPrimary)
+  }
 }
 
 #Preview("Secondary") {
-  Button("Secondary") {}
-    .buttonStyle(.dsSecondary)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Secondary") {}
+      .buttonStyle(.dsSecondary)
+  }
 }
 
 #Preview("Bordered") {
-  Button("Bordered") {}
-    .buttonStyle(.dsBordered)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Bordered") {}
+      .buttonStyle(.dsBordered)
+  }
 }
 
 #Preview("Tertiary") {
-  Button("Tertiary") {}
-    .buttonStyle(.dsTertiary)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Tertiary") {}
+      .buttonStyle(.dsTertiary)
+  }
 }
 
 #Preview("Disabled") {
-  Button("Disabled") {}
-    .buttonStyle(.dsPrimary)
-    .disabled(true)
-    .padding(.spacingS)
-    .background(.dsBackground)
+  DSThemePreview {
+    Button("Disabled") {}
+      .buttonStyle(.dsPrimary)
+      .disabled(true)
+  }
 }
 #endif

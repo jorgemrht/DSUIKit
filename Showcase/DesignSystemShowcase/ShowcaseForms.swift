@@ -1,4 +1,4 @@
-import JDesignSystem
+import dsUIkit
 import Observation
 import SwiftUI
 
@@ -11,6 +11,8 @@ enum SignUpField: Hashable, CaseIterable {
 @Observable
 @MainActor
 final class SignUpModel {
+  static let minimumPasswordLength = 8
+
   var name = ""
   var email = ""
   var password = ""
@@ -18,16 +20,18 @@ final class SignUpModel {
   var isSubmitted = false
 
   let nameRule = DSValidation<String> { name in
-    name.trimmingCharacters(in: .whitespaces).isEmpty ? .invalid("Enter your name") : .valid
+    name.trimmingCharacters(in: .whitespaces).isEmpty ? .invalid(.formsEnterName) : .valid
   }
 
   let emailRule = DSValidation<String>.all([
-    DSValidation<String> { $0.isEmpty ? .invalid("Enter your email") : .valid },
-    DSValidation<String> { $0.contains("@") && $0.contains(".") ? .valid : .invalid("This is not a valid email") }
+    DSValidation<String> { $0.isEmpty ? .invalid(.formsEnterEmail) : .valid },
+    DSValidation<String> { $0.contains("@") && $0.contains(".") ? .valid : .invalid(.formsInvalidEmail) }
   ])
 
   let passwordRule = DSValidation<String> { password in
-    password.count >= 8 ? .valid : .invalid("Use at least 8 characters")
+    password.count >= SignUpModel.minimumPasswordLength
+      ? .valid
+      : .invalid(.formsPasswordLength(count: SignUpModel.minimumPasswordLength))
   }
 
   func submit() -> SignUpField? {
@@ -48,16 +52,16 @@ struct FormsShowcase: View {
 
     Form {
       Section {
-        TextField("Name", text: $model.name)
-          .dsTextField(.bordered, title: "Name")
+        TextField(.formsName, text: $model.name)
+          .dsTextField(.bordered, title: .formsName)
           .dsField(SignUpField.name, value: model.name, validator: model.nameRule)
 
-        TextField("Email", text: $model.email)
-          .dsTextField(.bordered, title: "Email")
+        TextField(.formsEmail, text: $model.email)
+          .dsTextField(.bordered, title: .formsEmail)
           .dsField(SignUpField.email, value: model.email, validator: model.emailRule)
 
-        SecureField("Password", text: $model.password)
-          .dsTextField(.bordered, title: "Password")
+        SecureField(.formsPassword, text: $model.password)
+          .dsTextField(.bordered, title: .formsPassword)
           .dsField(
             SignUpField.password,
             value: model.password,
@@ -65,13 +69,13 @@ struct FormsShowcase: View {
             onSubmit: submit
           )
       } header: {
-        Text(verbatim: "Create account")
+        Text(.formsCreateAccount)
       } footer: {
-        Text(verbatim: model.isSubmitted ? "Account created" : "Return moves to the next field")
+        Text(model.isSubmitted ? .formsAccountCreated : .formsReturnHint)
       }
 
       Section {
-        Button("Sign up", action: submit)
+        Button(.formsSignUp, action: submit)
           .buttonStyle(.dsPrimary)
           .buttonSizing(.flexible)
       }
@@ -80,7 +84,11 @@ struct FormsShowcase: View {
     .dsForm(
       validation: $model.validation,
       focus: $focus,
-      keyboardToolbar: DSFormKeyboardToolbar(previous: "Previous", next: "Next", done: "Done")
+      keyboardToolbar: DSFormKeyboardToolbar(
+        previous: .formsToolbarPrevious,
+        next: .formsToolbarNext,
+        done: .formsToolbarDone
+      )
     )
   }
 

@@ -1,28 +1,34 @@
-@testable import JDesignSystem
+@testable import dsUIkit
 import SwiftUI
 import Testing
 
 struct AppearanceTintTests {
-  nonisolated private static let tints: [Color] = [.dsTertiary, .dsPrimaryContainer, .dsError]
+  private static let tints: [Color] = [.mint, .purple, .orange]
 
   @Test(arguments: tints)
-  func `a tinted toggle uses the color for its on track`(tint: Color) {
-    #expect(rgba(DSToggleAppearance.tinted(tint).onTrack) == rgba(tint))
+  func `a tinted toggle uses the color for its on track`(tint: Color) throws {
+    #expect(try rgba(DSToggleAppearance.tinted(tint).onTrack) == rgba(tint))
+  }
+
+  @Test func `a toggle tinted with a role keeps the role on and when disabled`() {
+    let appearance = DSToggleAppearance.tinted(.dsSuccess)
+    #expect(described(appearance.onTrack) == "dsSuccess")
+    #expect(described(appearance.disabledOnTrack) == "dsSuccess")
   }
 
   @Test(arguments: tints)
-  func `a tinted progress uses the color for its indicator`(tint: Color) {
-    #expect(rgba(DSProgressAppearance.tinted(tint).indicator) == rgba(tint))
+  func `a tinted progress uses the color for its indicator`(tint: Color) throws {
+    #expect(try rgba(DSProgressAppearance.tinted(tint).indicator) == rgba(tint))
   }
 
   @Test(arguments: tints)
-  func `a tinted card uses the color for its filled container`(tint: Color) {
-    #expect(rgba(DSCardAppearance.tinted(tint).filledContainer) == rgba(tint))
+  func `a tinted card uses the color for its filled container`(tint: Color) throws {
+    #expect(try rgba(DSCardAppearance.tinted(tint).filledContainer) == rgba(tint))
   }
 
   @Test(arguments: tints)
-  func `a tinted text field uses the color for its focus indicator`(tint: Color) {
-    #expect(rgba(DSTextFieldAppearance.tinted(tint).focusedIndicator) == rgba(tint))
+  func `a tinted text field uses the color for its focus indicator`(tint: Color) throws {
+    #expect(try rgba(DSTextFieldAppearance.tinted(tint).focusedIndicator) == rgba(tint))
   }
 
   @Test(arguments: tints)
@@ -31,10 +37,10 @@ struct AppearanceTintTests {
   }
 
   @Test func `the standard appearances keep the original colors`() {
-    #expect(rgba(DSToggleAppearance.standard.onTrack) == rgba(.dsPrimary))
-    #expect(rgba(DSProgressAppearance.standard.indicator) == rgba(.dsPrimary))
-    #expect(rgba(DSCardAppearance.standard.filledContainer) == rgba(.dsSurfaceVariant))
-    #expect(rgba(DSTextFieldAppearance.standard.focusedIndicator) == rgba(.dsPrimary))
+    #expect(described(DSToggleAppearance.standard.onTrack) == "dsAccent")
+    #expect(described(DSProgressAppearance.standard.indicator) == "dsAccent")
+    #expect(described(DSCardAppearance.standard.filledContainer) == "dsBackground.secondary")
+    #expect(described(DSTextFieldAppearance.standard.focusedIndicator) == "dsAccent")
     #expect(DSSkeletonAppearance.standard.tint == nil)
   }
 }

@@ -1,61 +1,75 @@
 import SwiftUI
 
 public struct DSToggleAppearance: Sendable {
-  public let onTrack: Color
-  public let onThumb: Color
-  public let offTrack: Color
-  public let offThumb: Color
-  public let offOutline: Color
-  public let label: Color
-  public let disabledOnTrack: Color
-  public let disabledOnThumb: Color
-  public let disabledOffTrack: Color
-  public let disabledOffThumb: Color
-  public let disabledOffOutline: Color
-  public let disabledLabel: Color
+  public let onTrack: DSAppearanceColor
+  public let onThumb: DSAppearanceColor
+  public let offTrack: DSAppearanceColor
+  public let offThumb: DSAppearanceColor
+  public let offOutline: DSAppearanceColor
+  public let label: DSAppearanceColor
+  public let disabledOnTrack: DSAppearanceColor
+  public let disabledOnThumb: DSAppearanceColor
+  public let disabledOffTrack: DSAppearanceColor
+  public let disabledOffThumb: DSAppearanceColor
+  public let disabledOffOutline: DSAppearanceColor
+  public let disabledLabel: DSAppearanceColor
+  public let checkmark: DSAppearanceColor
+  let disabledCheckmark: DSAppearanceColor
+  let disabledControlOpacity: Double
 
   public init(
-    onTrack: Color,
-    onThumb: Color,
-    offTrack: Color,
-    offThumb: Color,
-    offOutline: Color,
-    label: Color,
-    disabledOnTrack: Color = .dsOnSurface.opacity(.opacityDisabled),
-    disabledOnThumb: Color = .dsSurface,
-    disabledOffTrack: Color = .dsSurfaceVariant.opacity(.opacityDisabledSubtle),
-    disabledOffThumb: Color = .dsOnSurface.opacity(.opacityDisabled),
-    disabledOffOutline: Color = .dsOnSurface.opacity(.opacityDisabledSubtle),
-    disabledLabel: Color = .dsOnSurface.opacity(.opacityDisabled)
+    onTrack: some ShapeStyle,
+    onThumb: some ShapeStyle,
+    offTrack: some ShapeStyle,
+    offThumb: some ShapeStyle,
+    offOutline: some ShapeStyle,
+    label: some ShapeStyle,
+    disabledOnTrack: any ShapeStyle? = nil,
+    disabledOnThumb: any ShapeStyle? = nil,
+    disabledOffTrack: any ShapeStyle? = nil,
+    disabledOffThumb: any ShapeStyle? = nil,
+    disabledOffOutline: any ShapeStyle? = nil,
+    disabledLabel: some ShapeStyle = .dsLabel.tertiary,
+    checkmark: some ShapeStyle = .dsAccent.prominentLabel
   ) {
-    self.onTrack = onTrack
-    self.onThumb = onThumb
-    self.offTrack = offTrack
-    self.offThumb = offThumb
-    self.offOutline = offOutline
-    self.label = label
-    self.disabledOnTrack = disabledOnTrack
-    self.disabledOnThumb = disabledOnThumb
-    self.disabledOffTrack = disabledOffTrack
-    self.disabledOffThumb = disabledOffThumb
-    self.disabledOffOutline = disabledOffOutline
-    self.disabledLabel = disabledLabel
+    self.onTrack = DSAppearanceColor(onTrack)
+    self.onThumb = DSAppearanceColor(onThumb)
+    self.offTrack = DSAppearanceColor(offTrack)
+    self.offThumb = DSAppearanceColor(offThumb)
+    self.offOutline = DSAppearanceColor(offOutline)
+    self.label = DSAppearanceColor(label)
+    self.checkmark = DSAppearanceColor(checkmark)
+    let disabledColors = [disabledOnTrack, disabledOnThumb, disabledOffTrack, disabledOffThumb, disabledOffOutline]
+    let dimsControl = disabledColors.allSatisfy { $0 == nil }
+    let controlOpacity = dimsControl ? Double.opacityDisabledControl : 1
+    let partOpacity = dimsControl ? 1 : Double.opacityDisabledControl
+    func disabled(_ explicit: any ShapeStyle?, enabled: DSAppearanceColor) -> DSAppearanceColor {
+      explicit.map { DSAppearanceColor($0) } ?? DSAppearanceColor(enabled, opacity: partOpacity)
+    }
+    self.disabledOnTrack = disabled(disabledOnTrack, enabled: self.onTrack)
+    self.disabledOnThumb = disabled(disabledOnThumb, enabled: self.onThumb)
+    self.disabledOffTrack = disabled(disabledOffTrack, enabled: self.offTrack)
+    self.disabledOffThumb = disabled(disabledOffThumb, enabled: self.offThumb)
+    self.disabledOffOutline = disabled(disabledOffOutline, enabled: self.offOutline)
+    disabledCheckmark = DSAppearanceColor(self.checkmark, opacity: partOpacity)
+    disabledControlOpacity = controlOpacity
+    self.disabledLabel = DSAppearanceColor(disabledLabel)
   }
 
-  public static let standard = tinted(.dsPrimary)
+  public static let standard = tinted(.dsAccent)
 
-  public static func tinted(_ color: Color) -> Self {
+  public static func tinted(_ color: some ShapeStyle) -> Self {
     Self(
       onTrack: color,
-      onThumb: .dsOnPrimary,
-      offTrack: .dsSurfaceVariant,
-      offThumb: .dsOutline,
-      offOutline: .dsOutline,
-      label: .dsOnSurface
+      onThumb: .dsAccent.prominentLabel,
+      offTrack: .dsLabel.tertiary,
+      offThumb: .dsAccent.prominentLabel,
+      offOutline: .clear,
+      label: .dsLabel
     )
   }
 
-  func trackColor(isOn: Bool, isEnabled: Bool) -> Color {
+  func trackColor(isOn: Bool, isEnabled: Bool) -> DSAppearanceColor {
     switch (isOn, isEnabled) {
     case (true, true): onTrack
     case (true, false): disabledOnTrack
@@ -64,7 +78,7 @@ public struct DSToggleAppearance: Sendable {
     }
   }
 
-  func thumbColor(isOn: Bool, isEnabled: Bool) -> Color {
+  func thumbColor(isOn: Bool, isEnabled: Bool) -> DSAppearanceColor {
     switch (isOn, isEnabled) {
     case (true, true): onThumb
     case (true, false): disabledOnThumb
@@ -73,12 +87,16 @@ public struct DSToggleAppearance: Sendable {
     }
   }
 
-  func outlineColor(isOn: Bool, isEnabled: Bool) -> Color {
+  func outlineColor(isOn: Bool, isEnabled: Bool) -> DSAppearanceColor {
     guard !isOn else { return .clear }
     return isEnabled ? offOutline : disabledOffOutline
   }
 
-  func labelColor(isEnabled: Bool) -> Color {
+  func checkmarkColor(isEnabled: Bool) -> DSAppearanceColor {
+    isEnabled ? checkmark : disabledCheckmark
+  }
+
+  func labelColor(isEnabled: Bool) -> DSAppearanceColor {
     isEnabled ? label : disabledLabel
   }
 }

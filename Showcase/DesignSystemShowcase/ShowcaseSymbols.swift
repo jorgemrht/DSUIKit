@@ -1,10 +1,9 @@
-import JDesignSystem
+import dsUIkit
 
 extension DSSystemSymbol {
   static let add = Self("plus")
   static let search = Self("magnifyingglass")
   static let checkmark = Self("checkmark")
-  static let close = Self("xmark")
   static let clearText = Self("xmark.circle.fill")
   static let envelope = Self("envelope")
   static let update = Self("arrow.down.app")
@@ -13,4 +12,7 @@ extension DSSystemSymbol {
   static let warning = Self("exclamationmark.triangle")
   static let offline = Self("wifi.slash")
   static let info = Self("info.circle")
+  static let star = Self("star")
+  static let chevron = Self("chevron.right")
+  static let share = Self("square.and.arrow.up")
 }

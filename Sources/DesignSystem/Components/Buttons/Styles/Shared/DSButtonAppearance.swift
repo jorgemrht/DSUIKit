@@ -1,39 +1,39 @@
 import SwiftUI
 
 public struct DSButtonAppearance: Sendable {
-  public static let disabledForeground = Color.dsOnSurface.opacity(.opacityDisabled)
-  public static let disabledBackground = Color.dsOnSurface.opacity(.opacityDisabledSubtle)
-  public static let disabledBorder = Color.dsOnSurface.opacity(.opacityDisabledSubtle)
+  public static let disabledForeground = DSAppearanceColor(.dsLabel.tertiary)
+  public static let disabledBackground = DSAppearanceColor(.dsFill.quaternary)
+  public static let disabledBorder = DSAppearanceColor(.dsSeparator)
 
-  public let foreground: Color
-  public let pressedForeground: Color?
-  public let background: Color?
-  public let border: Color?
-  public let pressedOverlay: Color
+  public let foreground: DSAppearanceColor
+  public let pressedForeground: DSAppearanceColor?
+  public let background: DSAppearanceColor?
+  public let border: DSAppearanceColor?
+  public let pressedOverlay: DSAppearanceColor
   public let pressedOverlayOpacity: Double
-  public let disabledForeground: Color
-  public let disabledBackground: Color?
-  public let disabledBorder: Color?
+  public let disabledForeground: DSAppearanceColor
+  public let disabledBackground: DSAppearanceColor?
+  public let disabledBorder: DSAppearanceColor?
 
   public init(
-    foreground: Color,
-    pressedForeground: Color? = nil,
-    background: Color?,
-    border: Color? = nil,
-    pressedOverlay: Color,
+    foreground: some ShapeStyle,
+    pressedForeground: any ShapeStyle? = nil,
+    background: any ShapeStyle?,
+    border: any ShapeStyle? = nil,
+    pressedOverlay: some ShapeStyle,
     pressedOverlayOpacity: Double = .opacityPressedOverlay,
-    disabledForeground: Color = Self.disabledForeground,
-    disabledBackground: Color? = Self.disabledBackground,
-    disabledBorder: Color? = nil
+    disabledForeground: some ShapeStyle = Self.disabledForeground,
+    disabledBackground: any ShapeStyle? = Self.disabledBackground,
+    disabledBorder: any ShapeStyle? = nil
   ) {
-    self.foreground = foreground
-    self.pressedForeground = pressedForeground
-    self.background = background
-    self.border = border
-    self.pressedOverlay = pressedOverlay
+    self.foreground = DSAppearanceColor(foreground)
+    self.pressedForeground = pressedForeground.map { DSAppearanceColor($0) }
+    self.background = background.map { DSAppearanceColor($0) }
+    self.border = border.map { DSAppearanceColor($0) }
+    self.pressedOverlay = DSAppearanceColor(pressedOverlay)
     self.pressedOverlayOpacity = pressedOverlayOpacity
-    self.disabledForeground = disabledForeground
-    self.disabledBackground = disabledBackground
-    self.disabledBorder = disabledBorder
+    self.disabledForeground = DSAppearanceColor(disabledForeground)
+    self.disabledBackground = disabledBackground.map { DSAppearanceColor($0) }
+    self.disabledBorder = disabledBorder.map { DSAppearanceColor($0) }
   }
 }

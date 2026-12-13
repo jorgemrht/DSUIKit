@@ -22,25 +22,25 @@ private struct DSBannerStyleModifier: ViewModifier {
       .font(.body.weight(.semibold))
       .foregroundStyle(style.foreground)
       .background(style.background, ignoresSafeAreaEdges: [.bottom, .horizontal])
+      .background(.dsBackground, ignoresSafeAreaEdges: [.bottom, .horizontal])
   }
 }
 
 extension DSBannerStyle {
-  var foreground: Color {
+  var symbol: DSColorFamilyShapeStyle {
     switch self {
-    case .success: .dsOnTertiaryContainer
-    case .warning: .dsOnSecondaryContainer
-    case .error: .dsOnError
-    case .info: .dsOnPrimaryContainer
+    case .success: .dsSuccess
+    case .warning: .dsWarning
+    case .error: .dsError
+    case .info: .dsInfo
     }
   }
 
-  var background: Color {
-    switch self {
-    case .success: .dsTertiaryContainer
-    case .warning: .dsSecondaryContainer
-    case .error: .dsError
-    case .info: .dsPrimaryContainer
-    }
+  var foreground: DSColorFamilyShapeStyle {
+    symbol.label
+  }
+
+  var background: DSColorFamilyShapeStyle {
+    symbol.background
   }
 }

@@ -1,4 +1,4 @@
-@testable import JDesignSystem
+@testable import dsUIkit
 import SwiftUI
 import Testing
 
@@ -43,11 +43,26 @@ struct ProgressModelTests {
     #expect(DSProgressMetrics(scale: 1, controlSize: controlSize).circularDiameter == diameter)
   }
 
-  @Test func `standard appearance uses the primary indicator on a secondary container track`() {
+  @Test func `standard appearance uses the accent indicator on a fill track`() {
     let standard = DSProgressAppearance.standard
-    #expect(rgba(standard.indicator) == rgba(.dsPrimary))
-    #expect(rgba(standard.track) == rgba(.dsSecondaryContainer))
-    #expect(rgba(standard.label) == rgba(.dsOnSurface))
-    #expect(rgba(standard.value) == rgba(.dsOnSurfaceVariant))
+    #expect(described(standard.indicator) == "dsAccent")
+    #expect(described(standard.track) == "dsFill")
+    #expect(described(standard.label) == "dsLabel")
+    #expect(described(standard.value) == "dsLabel.secondary")
+    #expect(described(standard.spinner) == "dsLabel.secondary")
+  }
+
+  @Test func `a progress tinted with a role keeps the role`() {
+    let tinted = DSProgressAppearance.tinted(.dsSuccess)
+    #expect(described(tinted.indicator) == "dsSuccess")
+    #expect(described(tinted.spinner) == "dsSuccess")
+  }
+
+  @Test(arguments: [
+    (true, "dsLabel.secondary"),
+    (false, "dsLabel")
+  ])
+  func `the spinner label takes the spinner color`(isSpinner: Bool, expected: String) {
+    #expect(described(DSProgressAppearance.standard.labelColor(isSpinner: isSpinner)) == expected)
   }
 }

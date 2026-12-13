@@ -1,50 +1,50 @@
-import JDesignSystem
+import dsUIkit
 import SwiftUI
 
 struct CardsShowcase: View {
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: "Filled") {
-        card("Filled card").dsCard(.filled)
+      ShowcaseGroup(title: .cardsGroupFilled) {
+        card(.cardsTitleFilled).dsCard(.filled)
       }
 
-      ShowcaseGroup(title: "Elevated") {
-        card("Elevated card").dsCard(.elevated)
+      ShowcaseGroup(title: .cardsGroupElevated) {
+        card(.cardsTitleElevated).dsCard(.elevated)
       }
 
-      ShowcaseGroup(title: "Outlined") {
-        card("Outlined card").dsCard(.outlined)
+      ShowcaseGroup(title: .cardsGroupOutlined) {
+        card(.cardsTitleOutlined).dsCard(.outlined)
       }
 
-      ShowcaseGroup(title: "Inherited variant") {
+      ShowcaseGroup(title: .cardsGroupInheritedVariant) {
         VStack(spacing: .spacingS) {
-          card("First card").dsCard()
-          card("Second card").dsCard()
-          card("Explicit outlined").dsCard(.outlined)
+          card(.cardsTitleFirst).dsCard()
+          card(.cardsTitleSecond).dsCard()
+          card(.cardsTitleExplicitOutlined).dsCard(.outlined)
         }
         .dsCardVariant(.elevated)
       }
 
-      ShowcaseGroup(title: "Concentric corners") {
-        card("Concentric card")
+      ShowcaseGroup(title: .cardsGroupConcentricCorners) {
+        card(.cardsTitleConcentric)
           .dsCard(.outlined, cornerStyle: .concentric())
           .padding(.spacingS)
-          .background(.dsSurfaceVariant, in: .rect(cornerRadius: .cornerRadiusXXL))
+          .background(.dsBackground.secondary, in: .rect(cornerRadius: .cornerRadiusXXL))
           .containerShape(.rect(cornerRadius: .cornerRadiusXXL))
       }
 
-      ShowcaseGroup(title: "Capsule corners") {
-        card("Capsule card").dsCard(.outlined, cornerStyle: .capsule)
+      ShowcaseGroup(title: .cardsGroupCapsuleCorners) {
+        card(.cardsTitleCapsule).dsCard(.outlined, cornerStyle: .capsule)
       }
     }
   }
 
-  private func card(_ title: String) -> some View {
+  private func card(_ title: LocalizedStringResource) -> some View {
     VStack(alignment: .leading, spacing: .spacingXXS) {
-      Text(verbatim: title)
+      Text(title)
         .font(.headline)
-      Text(verbatim: "Content clipped to the card shape.")
-        .foregroundStyle(.dsOnSurfaceVariant)
+      Text(.cardsClippedContent)
+        .foregroundStyle(.dsLabel.secondary)
     }
     .frame(maxWidth: .infinity, alignment: .leading)
   }
@@ -53,18 +53,18 @@ struct CardsShowcase: View {
 struct LabelsShowcase: View {
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: "Leading icon") {
-        Label { Text(verbatim: "Favorites") } icon: { Image(systemSymbol: .star) }
+      ShowcaseGroup(title: .labelsGroupLeadingIcon) {
+        Label { Text(.labelsFavorites) } icon: { Image(systemSymbol: .star) }
           .labelStyle(.dsLabel)
       }
 
-      ShowcaseGroup(title: "Trailing icon") {
-        Label { Text(verbatim: "Continue") } icon: { Image(systemSymbol: .chevron) }
+      ShowcaseGroup(title: .labelsGroupTrailingIcon) {
+        Label { Text(.labelsContinue) } icon: { Image(systemSymbol: .chevron) }
           .labelStyle(.dsLabel(iconEdge: .trailing))
       }
 
-      ShowcaseGroup(title: "Custom spacing") {
-        Label { Text(verbatim: "Share") } icon: { Image(systemSymbol: .share) }
+      ShowcaseGroup(title: .labelsGroupCustomSpacing) {
+        Label { Text(.labelsShare) } icon: { Image(systemSymbol: .share) }
           .labelStyle(.dsLabel(iconEdge: .trailing, spacing: .spacingS))
       }
     }
@@ -76,14 +76,13 @@ struct SkeletonShowcase: View {
   @State private var isTinted = false
   @State private var notifications = true
   @State private var terms = true
-  @State private var name = "Ada Lovelace"
 
   var body: some View {
     VStack(alignment: .leading, spacing: .spacingM) {
-      Toggle(isOn: $isLoading) { Text(verbatim: "Loading") }
+      Toggle(isOn: $isLoading) { Text(.skeletonLoading) }
         .toggleStyle(.dsSwitch)
 
-      Toggle(isOn: $isTinted) { Text(verbatim: "Tinted skeleton") }
+      Toggle(isOn: $isTinted) { Text(.skeletonTinted) }
         .toggleStyle(.dsSwitch)
 
       DSDivider()
@@ -94,30 +93,29 @@ struct SkeletonShowcase: View {
             .dsCard(SkeletonItem.variants[index % SkeletonItem.variants.count])
         }
 
-        TextField("Name", text: $name)
-          .dsTextField(.bordered, title: "Full name", message: "Shown on your profile")
+        SkeletonNameField()
 
-        Toggle(isOn: $notifications) { Text(verbatim: "Notifications") }
+        Toggle(isOn: $notifications) { Text(.skeletonNotifications) }
           .toggleStyle(.dsSwitch)
 
-        Toggle(isOn: $terms) { Text(verbatim: "Accept the terms") }
+        Toggle(isOn: $terms) { Text(.skeletonAcceptTerms) }
           .toggleStyle(.dsCheckbox)
 
-        ProgressView(value: 0.6) { Text(verbatim: "Uploading") } currentValueLabel: { Text(verbatim: "60%") }
+        ProgressView(value: 0.6) { Text(.skeletonUploading) } currentValueLabel: { Text(0.6, format: .percent) }
           .progressViewStyle(.dsLinear)
 
-        Label { Text(verbatim: "Continue") } icon: { Image(systemSymbol: .chevron) }
+        Label { Text(.skeletonContinue) } icon: { Image(systemSymbol: .chevron) }
           .labelStyle(.dsLabel(iconEdge: .trailing))
 
-        Button("Save changes") {}
+        Button(.skeletonSaveChanges) {}
           .buttonStyle(.dsPrimary)
           .buttonSizing(.flexible)
 
-        Button("Cancel") {}
+        Button(role: .cancel) {}
           .buttonStyle(.dsBordered)
           .buttonSizing(.flexible)
       }
-      .dsSkeleton(isLoading, appearance: isTinted ? .tinted(.dsPrimaryContainer) : .standard)
+      .dsSkeleton(isLoading, appearance: isTinted ? .tinted(.dsAccent) : .standard)
 
       Spacer(minLength: .spacingS)
     }
@@ -131,10 +129,10 @@ struct SkeletonShowcase: View {
       Image(systemSymbol: .star)
         .font(.title2)
       VStack(alignment: .leading, spacing: .spacingXXS) {
-        Text(verbatim: item.title)
+        Text(item.title)
           .font(.headline)
-        Text(verbatim: item.subtitle)
-          .foregroundStyle(.dsOnSurfaceVariant)
+        Text(item.subtitle)
+          .foregroundStyle(.dsLabel.secondary)
       }
       Spacer(minLength: 0)
     }
@@ -142,10 +140,19 @@ struct SkeletonShowcase: View {
   }
 }
 
+private struct SkeletonNameField: View {
+  @State private var name = ShowcaseSample.name
+
+  var body: some View {
+    TextField(.skeletonName, text: $name)
+      .dsTextField(.bordered, title: .skeletonFullName, message: .skeletonProfileHint)
+  }
+}
+
 private struct SkeletonItem: Identifiable {
   let id: Int
-  let title: String
-  let subtitle: String
+  let title: LocalizedStringResource
+  let subtitle: LocalizedStringResource
 
   static let variants: [DSCardVariant] = [.filled, .elevated, .outlined]
 
@@ -154,46 +161,40 @@ private struct SkeletonItem: Identifiable {
   }
 
   static let placeholders = (1 ... 7).map {
-    Self(id: $0, title: "Placeholder title", subtitle: "Placeholder subtitle for the row")
+    Self(id: $0, title: .skeletonPlaceholderTitle, subtitle: .skeletonPlaceholderSubtitle)
   }
 
   static let loaded = [
-    Self(id: 1, title: "Inbox", subtitle: "12 unread messages"),
-    Self(id: 2, title: "Drafts", subtitle: "3 saved drafts"),
-    Self(id: 3, title: "Sent", subtitle: "Last sent today"),
-    Self(id: 4, title: "Archive", subtitle: "248 conversations"),
-    Self(id: 5, title: "Starred", subtitle: "9 conversations"),
-    Self(id: 6, title: "Spam", subtitle: "Nothing new"),
-    Self(id: 7, title: "Trash", subtitle: "Emptied 3 days ago")
+    Self(id: 1, title: .skeletonMailboxInbox, subtitle: .skeletonMailboxInboxDetail(count: 12)),
+    Self(id: 2, title: .skeletonMailboxDrafts, subtitle: .skeletonMailboxDraftsDetail(count: 3)),
+    Self(id: 3, title: .skeletonMailboxSent, subtitle: .skeletonMailboxSentDetail),
+    Self(id: 4, title: .skeletonMailboxArchive, subtitle: .skeletonMailboxArchiveDetail(count: 248)),
+    Self(id: 5, title: .skeletonMailboxStarred, subtitle: .skeletonMailboxStarredDetail(count: 9)),
+    Self(id: 6, title: .skeletonMailboxSpam, subtitle: .skeletonMailboxSpamDetail),
+    Self(id: 7, title: .skeletonMailboxTrash, subtitle: .skeletonMailboxTrashDetail(days: 3))
   ]
-}
-
-private extension DSSystemSymbol {
-  static let star = Self("star")
-  static let chevron = Self("chevron.right")
-  static let share = Self("square.and.arrow.up")
 }
 
 struct DividersShowcase: View {
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: "Horizontal") {
-        Text(verbatim: "Above")
+      ShowcaseGroup(title: .dividersGroupHorizontal) {
+        Text(.dividersAbove)
         DSDivider()
-        Text(verbatim: "Below")
+        Text(.dividersBelow)
       }
 
-      ShowcaseGroup(title: "Vertical") {
+      ShowcaseGroup(title: .dividersGroupVertical) {
         HStack(spacing: .spacingS) {
-          Text(verbatim: "Leading")
+          Text(.dividersLeading)
           DSDivider()
-          Text(verbatim: "Trailing")
+          Text(.dividersTrailing)
         }
         .fixedSize(horizontal: false, vertical: true)
       }
 
-      ShowcaseGroup(title: "Custom color") {
-        DSDivider(color: .dsPrimary)
+      ShowcaseGroup(title: .dividersGroupCustomColor) {
+        DSDivider(color: .dsAccent)
       }
     }
   }
@@ -209,7 +210,7 @@ struct LoadMoreShowcase: View {
   var body: some View {
     List {
       ForEach(0 ..< count, id: \.self) { index in
-        Text(verbatim: "Row \(index + 1)")
+        Text(.loadMoreRow(number: index + 1))
       }
 
       if count < limit {
@@ -238,22 +239,22 @@ struct CornerStyleShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Picker("Corner style", selection: $selection) {
+      Picker(.cornerStyleTitleStyle, selection: $selection) {
         ForEach(CornerStyleOption.allCases) { option in
-          Text(verbatim: option.title).tag(option)
+          Text(option.title).tag(option)
         }
       }
       .showcaseSegmentedPicker()
 
       VStack(alignment: .leading, spacing: .spacingS) {
-        Button("Primary") {}
+        Button(.cornerStylePrimary) {}
           .buttonStyle(.dsPrimary)
-        TextField("Name", text: $text)
-          .dsTextField(.bordered, title: "Bordered")
+        TextField(.cornerStyleName, text: $text)
+          .dsTextField(.bordered, title: .cornerStyleBordered)
         #if !os(tvOS) && !os(watchOS)
-        DSTextArea("Notes", text: $area)
+        DSTextArea(.cornerStyleNotes, text: $area)
         #endif
-        Text(verbatim: "Card")
+        Text(.cornerStyleCard)
           .frame(maxWidth: .infinity, alignment: .leading)
           .dsCard(.outlined)
       }
@@ -272,12 +273,12 @@ private enum CornerStyleOption: CaseIterable, Identifiable {
     self
   }
 
-  var title: String {
+  var title: LocalizedStringResource {
     switch self {
-    case .inherited: "Default"
-    case .capsule: "Capsule"
-    case .rounded: "Rounded"
-    case .square: "Square"
+    case .inherited: .cornerStyleDefault
+    case .capsule: .cornerStyleCapsule
+    case .rounded: .cornerStyleRounded
+    case .square: .cornerStyleSquare
     }
   }
 
@@ -297,23 +298,27 @@ struct ScreenScrollShowcase: View {
   var body: some View {
     VStack(spacing: .spacingS) {
       HStack(spacing: .spacingS) {
-        Button("Fewer") { rows = max(1, rows - 1) }
-          .buttonStyle(.dsBordered)
-        Button("More") { rows = min(30, rows + 1) }
-          .buttonStyle(.dsBordered)
-        Text(verbatim: "Rows: \(rows)")
+        Button(.screenScrollFewer) {
+          rows = max(1, rows - 1)
+        }
+        .buttonStyle(.dsBordered)
+        Button(.screenScrollMore) {
+          rows = min(30, rows + 1)
+        }
+        .buttonStyle(.dsBordered)
+        Text(.screenScrollRowCount(count: rows))
         Spacer(minLength: 0)
       }
 
       ForEach(0 ..< rows, id: \.self) { index in
-        Text(verbatim: "Row \(index + 1)")
+        Text(.screenScrollRow(number: index + 1))
           .frame(maxWidth: .infinity, alignment: .leading)
           .dsCard()
       }
 
       Spacer(minLength: .spacingS)
 
-      Button("Pinned to the bottom when short") {}
+      Button(.screenScrollPinned) {}
         .buttonStyle(.dsPrimary)
         .buttonSizing(.flexible)
     }

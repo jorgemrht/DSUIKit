@@ -1,4 +1,4 @@
-# Contributing to JDesignSystem
+# Contributing to dsUIkit
 
 Contributions are welcome: bug reports, fixes, accessibility improvements and new components. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -13,7 +13,7 @@ Open an issue before writing a new component or changing the public API, so the 
 1. Fork the repository and create a branch from `main`.
 2. Make the change and add or update the tests.
 3. Format and lint with the configuration in the repository: `swiftformat Sources Tests` and `swiftlint lint --quiet`. Change the configuration, with a reason, instead of adding exceptions.
-4. Run the tests: `xcodebuild test -scheme JDesignSystem -destination 'platform=macOS'`.
+4. Run the tests: `xcodebuild test -scheme dsUIkit -destination 'platform=macOS'`.
 5. Open a pull request that says what changed and why.
 
 ## What a change has to respect

@@ -1,5 +1,6 @@
-import JDesignSystem
+@testable import dsUIkit
 import SwiftUI
+import Testing
 
 func rgba(_ color: Color, in colorScheme: ColorScheme = .light, theme: DSTheme = .default) -> [Float] {
   var environment = EnvironmentValues()
@@ -9,86 +10,129 @@ func rgba(_ color: Color, in colorScheme: ColorScheme = .light, theme: DSTheme =
   return [resolved.red, resolved.green, resolved.blue, resolved.opacity]
 }
 
+func rgba(
+  _ color: DSAppearanceColor,
+  in colorScheme: ColorScheme = .light,
+  theme: DSTheme = .default
+) throws -> [Float] {
+  try rgba(#require(color.color), in: colorScheme, theme: theme)
+}
+
 func isClose(_ lhs: [Float], _ rhs: [Float], tolerance: Float = 0.004) -> Bool {
   lhs.count == rhs.count && zip(lhs, rhs).allSatisfy { abs($0 - $1) <= tolerance }
 }
 
-extension DSColorTheme {
-  static func uniform(_ color: Color, primary: Color? = nil) -> DSColorTheme {
-    DSColorTheme(
-      primary: primary ?? color,
-      onPrimary: color,
-      primaryContainer: color,
-      onPrimaryContainer: color,
-      inversePrimary: color,
-      secondary: color,
-      onSecondary: color,
-      secondaryContainer: color,
-      onSecondaryContainer: color,
-      tertiary: color,
-      onTertiary: color,
-      tertiaryContainer: color,
-      onTertiaryContainer: color,
-      background: color,
-      onBackground: color,
-      surface: color,
-      onSurface: color,
-      surfaceVariant: color,
-      onSurfaceVariant: color,
-      surfaceTint: color,
-      inverseSurface: color,
-      inverseOnSurface: color,
-      error: color,
-      onError: color,
-      errorContainer: color,
-      onErrorContainer: color,
-      outline: color,
-      outlineVariant: color,
-      scrim: color
-    )
-  }
-}
-
 extension DSButtonAppearance {
-  nonisolated static let testTertiaryContainer = DSButtonAppearance(
-    foreground: .dsOnTertiaryContainer,
-    background: .dsTertiaryContainer,
-    pressedOverlay: .dsOnTertiaryContainer,
-    disabledForeground: .dsOnTertiaryContainer.opacity(0.55),
-    disabledBackground: .dsTertiaryContainer.opacity(0.38)
+  static let testTertiaryContainer = DSButtonAppearance(
+    foreground: .dsTertiaryAccent.label,
+    background: .dsTertiaryAccent.background,
+    pressedOverlay: .dsTertiaryAccent.label
   )
 
-  nonisolated static let testPrimaryContainer = DSButtonAppearance(
-    foreground: .dsOnPrimaryContainer,
-    background: .dsPrimaryContainer,
-    pressedOverlay: .dsOnPrimaryContainer,
-    disabledForeground: .dsOnPrimaryContainer.opacity(0.55),
-    disabledBackground: .dsPrimaryContainer.opacity(0.38)
+  static let testPrimaryContainer = DSButtonAppearance(
+    foreground: .dsAccent.label,
+    background: .dsAccent.background,
+    pressedOverlay: .dsAccent.label
   )
 
-  nonisolated static let testErrorOutline = DSButtonAppearance(
+  static let testErrorOutline = DSButtonAppearance(
     foreground: .dsError,
     background: nil,
     border: .dsError,
     pressedOverlay: .dsError,
-    disabledForeground: .dsError.opacity(0.38),
     disabledBackground: nil,
-    disabledBorder: .dsError.opacity(0.24)
+    disabledBorder: .dsSeparator
   )
 
-  nonisolated static let testErrorText = DSButtonAppearance(
+  static let testErrorText = DSButtonAppearance(
     foreground: .dsError,
     background: nil,
     pressedOverlay: .dsError,
-    disabledForeground: .dsError.opacity(0.38),
+    disabledBackground: nil
+  )
+
+  static let testCustomColor = DSButtonAppearance(
+    foreground: .white,
+    background: Color(red: 0.5, green: 0.25, blue: 1),
+    pressedOverlay: .white,
+    disabledForeground: .gray,
     disabledBackground: nil
   )
 }
 
+func described(_ color: DSAppearanceColor) -> String {
+  let name = switch color.value {
+  case let .role(role): path(role)
+  case .style(.color(.clear)): "none"
+  case let .style(style): described(style)
+  }
+  guard name != "none" else { return name }
+  return color.opacity == 1 ? name : name + String(format: "@%.2f", color.opacity)
+}
+
+func described(_ style: DSThemeStyle) -> String {
+  switch style {
+  case let .system(system): "system(\(system))"
+  case let .color(color): "color(\(color))"
+  case let .role(role): "role(\(path(role)))"
+  case .custom: "custom"
+  }
+}
+
+func path(_ role: DSColorRole) -> String {
+  switch role {
+  case .label: "dsLabel"
+  case .labelSecondary: "dsLabel.secondary"
+  case .labelTertiary: "dsLabel.tertiary"
+  case .labelQuaternary: "dsLabel.quaternary"
+  case .placeholder: "dsPlaceholder"
+  case .link: "dsLink"
+  case .background: "dsBackground"
+  case .backgroundSecondary: "dsBackground.secondary"
+  case .backgroundTertiary: "dsBackground.tertiary"
+  case .groupedBackground: "dsGroupedBackground"
+  case .groupedBackgroundSecondary: "dsGroupedBackground.secondary"
+  case .fill: "dsFill"
+  case .fillSecondary: "dsFill.secondary"
+  case .fillTertiary: "dsFill.tertiary"
+  case .fillQuaternary: "dsFill.quaternary"
+  case .fillQuinary: "dsFill.quinary"
+  case .separator: "dsSeparator"
+  case .separatorOpaque: "dsSeparator.opaque"
+  case let .family(family, member): path(family) + path(member)
+  case .inverseBackground: "dsInverseBackground"
+  case .inverseLabel: "dsInverseLabel"
+  case .inverseAccent: "dsInverseAccent"
+  case .dimming: "dsDimming"
+  case .shadow: "dsShadow"
+  }
+}
+
+private func path(_ family: DSColorFamily) -> String {
+  switch family {
+  case .accent: "dsAccent"
+  case .secondaryAccent: "dsSecondaryAccent"
+  case .tertiaryAccent: "dsTertiaryAccent"
+  case .error: "dsError"
+  case .success: "dsSuccess"
+  case .warning: "dsWarning"
+  case .info: "dsInfo"
+  }
+}
+
+private func path(_ member: DSColorFamily.Member) -> String {
+  switch member {
+  case .base: ""
+  case .background: ".background"
+  case .label: ".label"
+  case .prominentLabel: ".prominentLabel"
+  }
+}
+
 extension DSSystemSymbol {
-  nonisolated static let testSearch = Self("magnifyingglass")
-  nonisolated static let testClose = Self("xmark")
-  nonisolated static let testStar = Self("star")
-  nonisolated static let testMoon = Self("moon")
-  nonisolated static let testUpdate = Self("arrow.down.app")
+  static let testSearch = Self("magnifyingglass")
+  static let testClose = Self("xmark")
+  static let testStar = Self("star")
+  static let testMoon = Self("moon")
+  static let testUpdate = Self("arrow.down.app")
 }

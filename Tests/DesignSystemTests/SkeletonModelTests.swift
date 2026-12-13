@@ -1,12 +1,16 @@
-@testable import JDesignSystem
+@testable import dsUIkit
 import SwiftUI
 import Testing
 
-struct SkeletonStateCase: Sendable {
+struct SkeletonStateCase: CustomTestStringConvertible {
   let appearance: DSSkeletonAppearance
   let isLoading: Bool
   let reduceMotion: Bool
   let expected: DSSkeletonVisualState
+
+  var testDescription: String {
+    "\(appearance.tint == nil ? "standard" : "tinted") loading=\(isLoading) reduceMotion=\(reduceMotion)"
+  }
 }
 
 struct SkeletonModelTests {

@@ -1,43 +1,17 @@
-import JDesignSystem
+import dsUIkit
 import SwiftUI
 
 struct ShowcaseRootView: View {
   @Binding var appearance: ShowcaseAppearance
+  @Binding var theme: ShowcaseTheme
+  @Binding var language: ShowcaseLanguage
   @State private var selection: ShowcaseSection?
 
   var body: some View {
     NavigationSplitView {
-      List(selection: $selection) {
-        Section {
-          Picker("Appearance", selection: $appearance) {
-            ForEach(ShowcaseAppearance.allCases) { appearance in
-              Text(verbatim: appearance.rawValue).tag(appearance)
-            }
-          }
-          .showcaseSegmentedPicker()
-        }
-
-        Section("Components") {
-          ForEach(ShowcaseSection.allCases) { section in
-            NavigationLink(value: section) {
-              Text(verbatim: section.title)
-            }
-          }
-        }
-      }
-      .dsListBackgroundColor(.dsBackground)
-      .navigationTitle(Text(verbatim: "JDesignSystem"))
+      ShowcaseSidebar(appearance: $appearance, theme: $theme, language: $language, selection: $selection)
     } detail: {
-      if let selection {
-        selection.destination
-          .navigationTitle(Text(verbatim: selection.title))
-      } else {
-        ContentUnavailableView {
-          Text(verbatim: "Pick a component")
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.dsBackground)
-      }
+      ShowcaseDetail(selection: selection)
     }
   }
 }
@@ -69,29 +43,29 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     self
   }
 
-  var title: String {
+  var title: LocalizedStringResource {
     switch self {
-    case .colors: "Colors"
-    case .buttons: "Buttons"
-    case .iconAndFAB: "Icon & FAB"
-    case .glass: "Glass"
-    case .textFields: "Text fields"
-    case .textArea: "Text area"
-    case .forms: "Forms"
-    case .formControls: "Form controls"
-    case .toggles: "Toggles"
-    case .cards: "Cards"
-    case .cornerStyle: "Corner style"
-    case .screenScroll: "Screen scroll"
-    case .skeleton: "Skeleton"
-    case .labels: "Labels"
-    case .dividers: "Dividers"
-    case .loadMore: "Load more"
-    case .banners: "Banners"
-    case .loading: "Loading"
-    case .progress: "Progress"
-    case .appUpdate: "App update"
-    case .remoteImage: "Remote image"
+    case .colors: .rootSectionColors
+    case .buttons: .rootSectionButtons
+    case .iconAndFAB: .rootSectionIconAndFAB
+    case .glass: .rootSectionGlass
+    case .textFields: .rootSectionTextFields
+    case .textArea: .rootSectionTextArea
+    case .forms: .rootSectionForms
+    case .formControls: .rootSectionFormControls
+    case .toggles: .rootSectionToggles
+    case .cards: .rootSectionCards
+    case .cornerStyle: .rootSectionCornerStyle
+    case .screenScroll: .rootSectionScreenScroll
+    case .skeleton: .rootSectionSkeleton
+    case .labels: .rootSectionLabels
+    case .dividers: .rootSectionDividers
+    case .loadMore: .rootSectionLoadMore
+    case .banners: .rootSectionBanners
+    case .loading: .rootSectionLoading
+    case .progress: .rootSectionProgress
+    case .appUpdate: .rootSectionAppUpdate
+    case .remoteImage: .rootSectionRemoteImage
     }
   }
 
@@ -123,7 +97,8 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
   }
 }
 
-struct ShowcasePage<Content: View>: View {
+struct ShowcasePage<Content: View, Background: ShapeStyle>: View {
+  let background: Background
   @ViewBuilder let content: Content
 
   var body: some View {
@@ -142,25 +117,39 @@ struct ShowcasePage<Content: View>: View {
       .padding(.spacingS)
       .frame(maxWidth: .infinity, alignment: .leading)
     }
-    .background(.dsBackground)
+    .background(background)
+  }
+}
+
+extension ShowcasePage where Background == DSBackgroundShapeStyle {
+  init(@ViewBuilder content: () -> Content) {
+    self.init(background: .dsBackground, content: content)
   }
 }
 
 struct ShowcaseGroup<Content: View>: View {
-  let title: String
+  let title: LocalizedStringResource
   @ViewBuilder let content: Content
 
   var body: some View {
     VStack(alignment: .leading, spacing: .spacingXXS) {
-      Text(verbatim: title)
+      Text(title)
         .font(.headline)
-        .foregroundStyle(.dsOnSurfaceVariant)
+        .foregroundStyle(.dsLabel.secondary)
       content
     }
   }
 }
 
 extension View {
+  func showcaseRowBackground() -> some View {
+    #if os(iOS)
+    listRowBackground(Color.dsGroupedBackgroundSecondary)
+    #else
+    self
+    #endif
+  }
+
   func showcaseSegmentedPicker() -> some View {
     #if os(watchOS)
     pickerStyle(.automatic)

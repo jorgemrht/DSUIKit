@@ -19,13 +19,13 @@ public struct DSShadow: Sendable {
   }
 
   public static let raised = Self(
-    color: .dsScrim.opacity(0.2),
+    color: .dsShadow,
     radius: 5,
     y: 5
   )
 
   public static let floating = Self(
-    color: .dsScrim.opacity(0.22),
+    color: .dsShadow,
     radius: 10,
     y: 4
   )

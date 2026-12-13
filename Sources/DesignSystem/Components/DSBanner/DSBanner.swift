@@ -9,19 +9,8 @@ public struct DSBanner: View {
   public init(
     _ message: LocalizedStringResource,
     systemSymbol: DSSystemSymbol? = nil,
-    style: DSBannerStyle
-  ) {
-    self.message = message
-    self.systemSymbol = systemSymbol
-    self.style = style
-    onDismiss = nil
-  }
-
-  public init(
-    _ message: LocalizedStringResource,
-    systemSymbol: DSSystemSymbol? = nil,
     style: DSBannerStyle,
-    onDismiss: @escaping @MainActor () -> Void
+    onDismiss: (@MainActor () -> Void)? = nil
   ) {
     self.message = message
     self.systemSymbol = systemSymbol
@@ -33,6 +22,7 @@ public struct DSBanner: View {
     HStack(spacing: .spacingXXS) {
       if let systemSymbol {
         Image(systemSymbol: systemSymbol)
+          .foregroundStyle(style.symbol)
           .accessibilityHidden(true)
       }
       Text(message)
@@ -85,30 +75,38 @@ private struct BannerPreviewScreen<Banner: View>: View {
 }
 
 #Preview("Success") {
-  BannerPreviewScreen {
-    DSBanner("Changes saved", systemSymbol: .success, style: .success)
+  DSThemePreview {
+    BannerPreviewScreen {
+      DSBanner("Changes saved", systemSymbol: .success, style: .success)
+    }
   }
 }
 
 #Preview("Warning") {
-  BannerPreviewScreen {
-    DSBanner("Session about to expire", systemSymbol: .warning, style: .warning)
+  DSThemePreview {
+    BannerPreviewScreen {
+      DSBanner("Session about to expire", systemSymbol: .warning, style: .warning)
+    }
   }
 }
 
 #Preview("Error") {
-  BannerPreviewScreen {
-    DSBanner(
-      "No connection",
-      systemSymbol: .offline,
-      style: .error
-    ) {}
+  DSThemePreview {
+    BannerPreviewScreen {
+      DSBanner(
+        "No connection",
+        systemSymbol: .offline,
+        style: .error
+      ) {}
+    }
   }
 }
 
 #Preview("Info") {
-  BannerPreviewScreen {
-    DSBanner("Version 2.0 available", systemSymbol: .info, style: .info)
+  DSThemePreview {
+    BannerPreviewScreen {
+      DSBanner("Version 2.0 available", systemSymbol: .info, style: .info)
+    }
   }
 }
 #endif

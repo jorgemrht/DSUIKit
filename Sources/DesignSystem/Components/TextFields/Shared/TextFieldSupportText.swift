@@ -13,14 +13,12 @@ struct TextFieldSupportText: View {
       Text(message)
         .font(.caption)
         .foregroundStyle(appearance.supportColor(state: state, isEnabled: isEnabled))
-        .accessibilityValue(announcement)
+        .accessibilityValue(errorAnnouncement ?? "", isEnabled: announcesError)
     }
   }
 
-  private var announcement: Text {
-    guard state == .error, let errorAnnouncement else {
-      return Text(verbatim: "")
-    }
-    return Text(errorAnnouncement)
+  private var announcesError: Bool {
+    guard state == .error, let errorAnnouncement else { return false }
+    return errorAnnouncement != message
   }
 }
