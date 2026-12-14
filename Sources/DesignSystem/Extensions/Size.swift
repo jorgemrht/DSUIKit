@@ -11,8 +11,6 @@ public extension CGFloat {
 }
 
 extension CGFloat {
-  static let fieldHeight: CGFloat = .controlSizeS + .spacingXXS
-
   static var platformControlSize: CGFloat {
     #if os(macOS)
     28

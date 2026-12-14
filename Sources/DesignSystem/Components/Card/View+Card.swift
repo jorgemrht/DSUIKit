@@ -18,9 +18,20 @@ public extension View {
     _ variant: DSCardVariant? = nil,
     cornerStyle: DSCornerStyle? = nil,
     padding: CGFloat = .spacingM,
-    appearance: DSCardAppearance? = nil
+    appearance: DSCardAppearance? = nil,
+    showsBorder: Bool = false,
+    isInteractive: Bool = false
   ) -> some View {
-    modifier(DSCardModifier(variant: variant, cornerStyle: cornerStyle, padding: padding, appearance: appearance))
+    modifier(
+      DSCardModifier(
+        variant: variant,
+        cornerStyle: cornerStyle,
+        padding: padding,
+        appearance: appearance,
+        showsBorder: showsBorder,
+        isInteractive: isInteractive
+      )
+    )
   }
 }
 
@@ -33,7 +44,10 @@ private struct DSCardModifier: ViewModifier {
   let cornerStyle: DSCornerStyle?
   let padding: CGFloat
   let appearance: DSCardAppearance?
+  let showsBorder: Bool
+  let isInteractive: Bool
 
+  @ViewBuilder
   func body(content: Content) -> some View {
     let variant = variant ?? inheritedVariant
     let appearance = appearance ?? inheritedAppearance ?? .default
@@ -43,17 +57,49 @@ private struct DSCardModifier: ViewModifier {
       default: .fixed(.cornerRadiusL)
     )
 
-    content
-      .padding(padding)
-      .modifier(DSCornerClip(cornerStyle: cornerStyle))
-      .background {
-        DSCornerSurface(
-          cornerStyle: cornerStyle,
-          fill: appearance.containerColor(for: variant),
-          outline: appearance.borderColor(for: variant),
-          shadow: appearance.shadow(for: variant)
-        )
-      }
+    let border = appearance.borderColor(for: variant, showsBorder: showsBorder)
+
+    if variant == .glass {
+      content
+        .padding(padding)
+        .modifier(DSCornerClip(cornerStyle: cornerStyle))
+        .dsGlassSurface(cornerStyle, isInteractive: isInteractive)
+        .overlay {
+          if let border {
+            cornerStyle.shape.stroke(border, lineWidth: 1)
+          }
+        }
+    } else {
+      content
+        .padding(padding)
+        .modifier(DSCornerClip(cornerStyle: cornerStyle))
+        .background {
+          DSCornerSurface(
+            cornerStyle: cornerStyle,
+            fill: appearance.containerColor(for: variant),
+            outline: border,
+            shadow: appearance.shadow(for: variant)
+          )
+        }
+    }
+  }
+}
+
+private extension View {
+  @ViewBuilder
+  func dsGlassSurface(_ cornerStyle: DSCornerStyle, isInteractive: Bool) -> some View {
+    #if os(visionOS)
+    switch cornerStyle {
+    case .capsule:
+      glassBackgroundEffect(in: Capsule())
+    case let .fixed(radius):
+      glassBackgroundEffect(in: RoundedRectangle(cornerRadius: radius))
+    case let .concentric(minimum):
+      glassBackgroundEffect(in: RoundedRectangle(cornerRadius: minimum))
+    }
+    #else
+    glassEffect(.regular.interactive(isInteractive), in: cornerStyle.shape)
+    #endif
   }
 }
 

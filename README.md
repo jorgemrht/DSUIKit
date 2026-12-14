@@ -72,9 +72,9 @@ Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, foc
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsTextField`, `dsTextFieldVariant` | Look of a `TextField` or `SecureField`, applied to the field itself | variant (plain, tinted, bordered, underlined), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
+| `dsTextField`, `dsTextFieldVariant` | Apple's `.automatic`, `.plain` or `.bordered` text field style on a `TextField` or `SecureField`, with a title, a message and accessories around it | variant (automatic, plain, bordered), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
 | `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system symbol, button, text |
-| `DSTextArea` | Multi-line input | prompt, minimum height, maximum length, character count, state, corner style, appearance |
+| `DSTextArea` | Multi-line input: a vertical `TextField` in Apple's `.bordered` style | prompt, minimum lines, maximum length, character count, state, corner style, appearance |
 | `dsSwitch`, `dsCheckbox` | Apple's `.switch`, and `.checkbox` on macOS, with the theme's tint; the other platforms have no checkbox, so the package draws one | tint |
 
 Field state is `normal`, `focused` or `error`.
@@ -83,7 +83,7 @@ Field state is `normal`, `focused` or `error`.
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `DSFormStyle` (`.ds`) | Apple's grouped form on the theme's grouped background | none |
+| `DSFormStyle` (`.ds`) | Apple's grouped form, with the system background unless the theme sets a grouped background | none |
 | `dsForm` | Gives the fields below it the validation and, when it receives a focus binding, the focus and an optional keyboard toolbar (iOS only) | validation, focus, focus order, keyboard toolbar texts |
 | `dsField` | Moves the focus to the next field on Return and validates when the field changes or loses focus; needs a `dsForm` with a focus binding | field, value, validator, submit action |
 | `dsValidated`, `dsFieldMessage` | Validation and message for controls without focus, such as a picker; a form made only of these uses `dsForm(validation:)` | field, value, validator, result |
@@ -111,14 +111,17 @@ Validation rules come from the app. The library runs them and shows the result u
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered), corner style, padding, appearance |
-| `dsLabel` | Label style | icon edge (leading or trailing), spacing |
+| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered, glass on Apple's Liquid Glass), corner style, padding, appearance, 1 pt border, interactive glass |
+| `ds` (`labelStyle`) | Label style | icon edge (leading or trailing), spacing |
 | `DSDivider` | Divider in the theme separator role | color (any shape style) |
 | `DSLoadMoreRow` | Last row of a paginated list | loading state, load action |
 | `dsScreenScroll` | Makes a screen scroll only when its content is taller than the screen | none |
 | `dsPadding`, `dsListBackgroundColor`, `dsKeepsClearOfFold` | Spacing, list background and fold avoidance | tokens, shape style |
 | `DSRemoteImage` | Asynchronous image with a failure state | content mode, failure symbol, accessibility label |
 | `DSSystemSymbol` | Typed SF Symbol name | none |
+| `dsAnimation` | `animation(_:value:)` that does not animate, or animates gently, while Reduce Motion is on | an Apple animation, such as `.snappy` or `.smooth`; an optional `reduced` animation; the value to watch |
+
+`dsAnimation(_:reduced:value:)` reads `accessibilityReduceMotion`. While it is on, it passes `reduced` to `animation(_:value:)`: `nil` by default, so the view changes without moving, or a gentle Apple animation such as `.easeInOut` for a change that should still be seen, such as an opacity fade. The Accessibility guidelines ask to reduce motion, not every change: tighter springs and fades instead of movement. A movement stays a movement with any animation, so use `reduced` for changes that do not move, and change the transition itself to turn movement into a fade. The package adds no durations or curves of its own. It covers only that modifier: `withAnimation { }` is a function, not a view, and cannot read the environment, so code that animates with it reads `accessibilityReduceMotion` itself.
 
 ## Theme and tokens
 

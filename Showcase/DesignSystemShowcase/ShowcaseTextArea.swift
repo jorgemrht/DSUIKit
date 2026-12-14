@@ -64,7 +64,7 @@ struct TextAreaShowcase: View {
   @ViewBuilder
   private var styles: some View {
     ShowcaseGroup(title: .textAreaGroupCornerStyle) {
-      DSTextArea(.textAreaCornerCapsule, text: text(.capsule), minHeight: .controlSizeXL, cornerStyle: .capsule)
+      DSTextArea(.textAreaCornerCapsule, text: text(.capsule), minLines: 2, cornerStyle: .capsule)
       DSTextArea(.textAreaCornerFixed, text: text(.fixed), cornerStyle: .fixed(.cornerRadiusXS))
       DSTextArea(.textAreaCornerConcentric, text: text(.concentric), cornerStyle: .concentric())
         .showcaseConcentricContainer()

@@ -8,7 +8,7 @@ public struct DSTextArea: View {
   private let message: LocalizedStringResource?
   private let state: DSTextFieldState
   private let errorAnnouncement: LocalizedStringResource?
-  private let minHeight: CGFloat
+  private let minLines: Int
   private let maxLength: Int?
   private let showsCharacterCount: Bool
   private let characterCount: ((_ count: Int, _ maxLength: Int) -> LocalizedStringResource)?
@@ -20,7 +20,6 @@ public struct DSTextArea: View {
   @Environment(\.locale) private var locale
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
-  @ScaledMetric(relativeTo: .body) private var singleLineHeight: CGFloat = .fieldHeight
 
   public init(
     _ title: LocalizedStringResource? = nil,
@@ -29,7 +28,7 @@ public struct DSTextArea: View {
     message: LocalizedStringResource? = nil,
     state: DSTextFieldState = .normal,
     errorAnnouncement: LocalizedStringResource? = nil,
-    minHeight: CGFloat = 120,
+    minLines: Int = 5,
     maxLength: Int? = nil,
     showsCharacterCount: Bool = false,
     characterCount: ((_ count: Int, _ maxLength: Int) -> LocalizedStringResource)? = nil,
@@ -42,7 +41,7 @@ public struct DSTextArea: View {
     self.message = message
     self.state = state
     self.errorAnnouncement = errorAnnouncement
-    self.minHeight = minHeight
+    self.minLines = minLines
     self.maxLength = maxLength
     self.showsCharacterCount = showsCharacterCount
     self.characterCount = characterCount
@@ -54,40 +53,30 @@ public struct DSTextArea: View {
     let resolvedState = resolvedState
     let validationMessage = fieldContext.validationMessage
 
-    DSFieldLayout(
-      title: title,
-      variant: .bordered,
-      state: resolvedState,
-      cornerStyle: cornerStyle,
-      capsuleRadius: singleLineHeight / 2,
-      appearance: appearance
-    ) {
-      ZStack(alignment: .topLeading) {
-        if text.isEmpty {
-          Text(prompt)
-            .font(.body)
-            .foregroundStyle(appearance.placeholderColor(isEnabled: isEnabled))
-            .padding(.top, .spacingXS)
-            .padding(.horizontal, .spacingS)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
+    DSFieldLayout(title: title, state: resolvedState, appearance: appearance) {
+      TextField(
+        text: $text,
+        prompt: Text(prompt).foregroundStyle(appearance.placeholderColor(isEnabled: isEnabled)),
+        axis: .vertical
+      ) {
+        Text(title ?? prompt)
+      }
+      .labelsHidden()
+      .lineLimit(minLines...)
+      .modifier(
+        DSNativeTextFieldStyle(
+          variant: .bordered,
+          cornerStyle: cornerStyle,
+          tint: appearance.tintColor(state: resolvedState)
+        )
+      )
+      .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
+      .focused($isFocused)
+      .onChange(of: text) { _, newValue in
+        let limited = Self.limited(newValue, to: maxLength)
+        if limited != newValue {
+          text = limited
         }
-
-        TextEditor(text: $text)
-          .font(.body)
-          .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
-          .scrollContentBackground(.hidden)
-          .padding(.horizontal, .spacingXXS)
-          .padding(.vertical, .spacingXXXS)
-          .frame(minHeight: minHeight)
-          .focused($isFocused)
-          .accessibilityLabel(title ?? prompt, isEnabled: title != nil || !prompt.key.isEmpty)
-          .onChange(of: text) { _, newValue in
-            let limited = Self.limited(newValue, to: maxLength)
-            if limited != newValue {
-              text = limited
-            }
-          }
       }
     } support: {
       HStack(alignment: .firstTextBaseline, spacing: .spacingXXS) {

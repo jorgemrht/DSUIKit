@@ -13,7 +13,7 @@ struct CardModelTests {
   private let defaultAppearance = DSCardAppearance.default
 
   @Test func `variants list every case`() {
-    #expect(DSCardVariant.allCases == [.filled, .elevated, .bordered])
+    #expect(DSCardVariant.allCases == [.filled, .elevated, .bordered, .glass])
   }
 
   @Test(arguments: [
@@ -28,8 +28,17 @@ struct CardModelTests {
   ])
   func `default appearance paints each variant with its roles`(scenario: CardVariantCase) {
     #expect(described(defaultAppearance.containerColor(for: scenario.variant)) == scenario.container)
-    #expect(defaultAppearance.borderColor(for: scenario.variant).map(described) == scenario.border)
+    #expect(defaultAppearance.borderColor(for: scenario.variant, showsBorder: false).map(described) == scenario.border)
     #expect((defaultAppearance.shadow(for: scenario.variant) != nil) == scenario.hasShadow)
+  }
+
+  @Test(arguments: DSCardVariant.allCases)
+  func `a card shows the border when asked`(variant: DSCardVariant) {
+    #expect(defaultAppearance.borderColor(for: variant, showsBorder: true).map(described) == "dsSeparator")
+  }
+
+  @Test func `a glass card has no shadow`() {
+    #expect(defaultAppearance.shadow(for: .glass) == nil)
   }
 
   @Test func `the raised shadow is the loading card shadow`() {

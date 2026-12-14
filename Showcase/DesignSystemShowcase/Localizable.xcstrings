@@ -937,6 +937,24 @@
         }
       }
     },
+    "cards.group.glass" : {
+      "comment" : "Header of the glass card samples.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glass"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal"
+          }
+        }
+      }
+    },
     "cards.group.groupedAppearance" : {
       "comment" : "Header of a group of samples on the Cards page.",
       "extractionState" : "manual",
@@ -1149,6 +1167,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarjeta de esquinas fijas"
+          }
+        }
+      }
+    },
+    "cards.title.glass" : {
+      "comment" : "Title of the glass card sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glass card"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjeta de cristal"
+          }
+        }
+      }
+    },
+    "cards.title.glassBorder" : {
+      "comment" : "Title of the glass card with a border.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glass with border"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal con borde"
+          }
+        }
+      }
+    },
+    "cards.title.glassInteractive" : {
+      "comment" : "Title of the interactive glass card sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interactive glass (a button)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal interactivo (un botón)"
           }
         }
       }
@@ -5876,13 +5948,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinted with symbol"
+            "value" : "Automatic · symbol"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con tinte y símbolo"
+            "value" : "Automático · símbolo"
           }
         }
       }
@@ -5955,6 +6027,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apariencia con tinte"
+          }
+        }
+      }
+    },
+    "textFields.group.automatic" : {
+      "comment" : "Header of the automatic text field sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
           }
         }
       }
@@ -6049,38 +6139,20 @@
         }
       }
     },
-    "textFields.group.tinted" : {
-      "comment" : "Header of the tinted text field sample with an icon and a clear button.",
+    "textFields.group.plainDisabled" : {
+      "comment" : "Header of the disabled plain text field sample.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinted · icon and clear button"
+            "value" : "Plain · disabled"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con tinte · icono y botón de borrar"
-          }
-        }
-      }
-    },
-    "textFields.group.underlinedDisabled" : {
-      "comment" : "Header of the underlined text field sample, disabled.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Underlined · disabled"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subrayado · desactivado"
+            "value" : "Sencillo · desactivado"
           }
         }
       }
@@ -6379,6 +6451,24 @@
         }
       }
     },
+    "textFields.variant.automatic" : {
+      "comment" : "Name of the automatic text field variant.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
+        }
+      }
+    },
     "textFields.variant.bordered" : {
       "comment" : "Title of the bordered sample text field.",
       "extractionState" : "manual",
@@ -6411,42 +6501,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simple"
-          }
-        }
-      }
-    },
-    "textFields.variant.tinted" : {
-      "comment" : "Title of the tinted sample text field.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tinted"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con tinte"
-          }
-        }
-      }
-    },
-    "textFields.variant.underlined" : {
-      "comment" : "Title of the underlined sample text field.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Underlined"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subrayado"
           }
         }
       }
@@ -7045,6 +7099,42 @@
         }
       }
     },
+    "toggles.animationCaption" : {
+      "comment" : "Explains the dsAnimation sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bar moves with an Apple animation, and without one when Reduce Motion is on. The circle fades, gently when Reduce Motion is on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra se mueve con una animación de Apple, y sin ella cuando Reducir movimiento está activado. El círculo aparece con un fundido, suave cuando Reducir movimiento está activado."
+          }
+        }
+      }
+    },
+    "toggles.group.animation" : {
+      "comment" : "Header of the dsAnimation sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animación"
+          }
+        }
+      }
+    },
     "toggles.group.checkbox" : {
       "comment" : "Header of the checkbox samples.",
       "extractionState" : "manual",
@@ -7131,6 +7221,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinte"
+          }
+        }
+      }
+    },
+    "toggles.move" : {
+      "comment" : "Toggle that moves the dsAnimation sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover"
           }
         }
       }

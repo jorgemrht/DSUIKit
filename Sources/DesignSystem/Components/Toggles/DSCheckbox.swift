@@ -3,7 +3,6 @@ import SwiftUI
 #if !os(macOS)
 struct DSCheckboxButtonStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @ScaledMetric(relativeTo: .body) private var side: CGFloat = 22
 
   let isOn: Bool
@@ -21,7 +20,7 @@ struct DSCheckboxButtonStyle: ButtonStyle {
     .frame(minHeight: .controlSizeS)
     .contentShape(.rect)
     .dsFocusEffect(.rect(cornerRadius: .cornerRadiusS))
-    .animation(reduceMotion ? nil : .snappy, value: isOn)
+    .dsAnimation(.snappy, value: isOn)
   }
 
   private var box: some View {

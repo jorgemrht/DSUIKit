@@ -19,7 +19,7 @@ struct TextFieldModelTests {
 
   @Test func `states and variants list every case`() {
     #expect(DSTextFieldState.allCases == [.normal, .focused, .error])
-    #expect(DSTextFieldVariant.allCases == [.plain, .tinted, .bordered, .underlined])
+    #expect(DSTextFieldVariant.allCases == [.automatic, .plain, .bordered])
   }
 
   @Test(arguments: [
@@ -40,42 +40,36 @@ struct TextFieldModelTests {
   }
 
   @Test(arguments: [
-    (true, "dsLabel", "dsLabel.secondary", "dsPlaceholder", "dsFill.tertiary"),
-    (false, "dsLabel.tertiary", "dsLabel.tertiary", "dsLabel.tertiary", "dsFill.quaternary")
+    (true, "dsLabel", "dsLabel.secondary", "dsPlaceholder"),
+    (false, "dsLabel.tertiary", "dsLabel.tertiary", "dsLabel.tertiary")
   ])
-  func `content prompt placeholder and container colors depend on enabled`(
+  func `content accessory and placeholder colors depend on enabled`(
     isEnabled: Bool,
     content: String,
-    prompt: String,
-    placeholder: String,
-    container: String
+    accessory: String,
+    placeholder: String
   ) {
     #expect(described(defaultAppearance.contentColor(isEnabled: isEnabled)) == content)
-    #expect(described(defaultAppearance.accessoryColor(isEnabled: isEnabled)) == prompt)
+    #expect(described(defaultAppearance.accessoryColor(isEnabled: isEnabled)) == accessory)
     #expect(described(defaultAppearance.placeholderColor(isEnabled: isEnabled)) == placeholder)
-    #expect(described(defaultAppearance.containerColor(isEnabled: isEnabled)) == container)
-  }
-
-  @Test(arguments: DSTextFieldVariant.allCases)
-  func `outline follows the state while enabled`(variant: DSTextFieldVariant) {
-    #expect(described(defaultAppearance.outlineColor(state: .normal, isEnabled: true, variant: variant)) ==
-      "dsSeparator.opaque")
-    #expect(described(defaultAppearance.outlineColor(state: .focused, isEnabled: true, variant: variant)) == "dsAccent")
-    #expect(described(defaultAppearance.outlineColor(state: .error, isEnabled: true, variant: variant)) == "dsError")
   }
 
   @Test(arguments: [
-    (DSTextFieldVariant.plain, "none"),
-    (.tinted, "dsSeparator"),
-    (.underlined, "dsSeparator"),
-    (.bordered, "dsSeparator")
+    (DSTextFieldState.normal, "dsAccent"),
+    (.focused, "dsAccent"),
+    (.error, "dsError")
   ])
-  func `disabled outline depends on the variant`(variant: DSTextFieldVariant, expected: String) {
-    #expect(described(defaultAppearance.outlineColor(state: .normal, isEnabled: false, variant: variant)) == expected)
+  func `the field is tinted with the accent and with the error color on error`(state: DSTextFieldState, tint: String) {
+    #expect(described(defaultAppearance.tintColor(state: state)) == tint)
   }
 
-  @Test func `the bordered container is the grouped secondary background`() {
-    #expect(described(defaultAppearance.borderedContainer) == "dsGroupedBackground.secondary")
+  @Test(arguments: [
+    (DSCornerStyle.capsule, TextInputBorderShape.capsule),
+    (.fixed(.cornerRadiusS), .roundedRectangle),
+    (.concentric(), .roundedRectangle)
+  ])
+  func `a corner style picks Apple's text input border shape`(style: DSCornerStyle, shape: TextInputBorderShape) {
+    #expect(style.textInputBorderShape == shape)
   }
 
   @Test func `custom appearance replaces the default colors`() throws {
@@ -85,21 +79,16 @@ struct TextFieldModelTests {
       placeholder: .gray,
       label: .blue,
       helper: .orange,
-      container: .yellow,
-      indicator: .purple,
-      focusedIndicator: .pink,
       error: .brown,
-      disabledTintedIndicator: .mint,
-      disabledBorderedIndicator: .teal
+      tint: .pink
     )
     #expect(try rgba(custom.contentColor(isEnabled: true)) == rgba(.red))
+    #expect(try rgba(custom.accessoryColor(isEnabled: true)) == rgba(.green))
     #expect(try rgba(custom.placeholderColor(isEnabled: true)) == rgba(.gray))
     #expect(try rgba(custom.labelColor(state: .normal, isEnabled: true)) == rgba(.blue))
     #expect(try rgba(custom.supportColor(state: .normal, isEnabled: true)) == rgba(.orange))
-    #expect(try rgba(custom.outlineColor(state: .focused, isEnabled: true, variant: .bordered)) == rgba(.pink))
-    #expect(try rgba(custom.outlineColor(state: .normal, isEnabled: false, variant: .tinted)) == rgba(.mint))
-    #expect(try rgba(custom.outlineColor(state: .normal, isEnabled: false, variant: .bordered)) == rgba(.teal))
-    #expect(described(custom.borderedContainer) == "dsGroupedBackground.secondary")
+    #expect(try rgba(custom.tintColor(state: .focused)) == rgba(.pink))
+    #expect(try rgba(custom.tintColor(state: .error)) == rgba(.brown))
   }
 
   @Test func `clear accessory is visible only with text and empties the binding`() throws {

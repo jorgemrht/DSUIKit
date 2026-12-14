@@ -1,14 +1,13 @@
 import SwiftUI
 
 public enum DSTextFieldVariant: Sendable, CaseIterable {
+  case automatic
   case plain
-  case tinted
   case bordered
-  case underlined
 }
 
 public extension EnvironmentValues {
-  @Entry var dsTextFieldVariant: DSTextFieldVariant = .plain
+  @Entry var dsTextFieldVariant: DSTextFieldVariant = .automatic
 }
 
 public extension View {
@@ -48,8 +47,6 @@ private struct DSTextFieldModifier: ViewModifier {
   @Environment(\.dsTextFieldVariant) private var inheritedVariant
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
-  @ScaledMetric(relativeTo: .body) private var compactHeight: CGFloat = .controlSizeS
-  @ScaledMetric(relativeTo: .body) private var regularHeight: CGFloat = .fieldHeight
 
   let variant: DSTextFieldVariant?
   let title: LocalizedStringResource?
@@ -67,13 +64,7 @@ private struct DSTextFieldModifier: ViewModifier {
     let isEditing = fieldContext.isFocused(local: isFocused)
     let validationMessage = fieldContext.validationMessage
 
-    DSFieldLayout(
-      title: title,
-      variant: variant,
-      state: resolvedState,
-      cornerStyle: cornerStyle,
-      appearance: appearance
-    ) {
+    DSFieldLayout(title: title, state: resolvedState, appearance: appearance) {
       HStack(spacing: .spacingXXS) {
         if let systemSymbol {
           Image(systemSymbol: systemSymbol)
@@ -81,14 +72,12 @@ private struct DSTextFieldModifier: ViewModifier {
             .accessibilityHidden(true)
         }
 
-        field(content)
+        field(content, variant: variant, state: resolvedState)
 
         if let accessory {
           DSTextFieldAccessoryView(accessory: accessory, appearance: appearance, isFocused: isEditing)
         }
       }
-      .padding(.horizontal, horizontalPadding(variant))
-      .frame(maxWidth: .infinity, minHeight: minHeight(variant), alignment: .leading)
     } support: {
       TextFieldSupportText(
         message: validationMessage ?? message,
@@ -100,33 +89,16 @@ private struct DSTextFieldModifier: ViewModifier {
     .frame(maxWidth: .infinity, alignment: .leading)
   }
 
-  private func field(_ content: Content) -> some View {
-    let field = content
-      .textFieldStyle(.plain)
-      .font(.body)
+  private func field(_ content: Content, variant: DSTextFieldVariant, state: DSTextFieldState) -> some View {
+    content
+      .modifier(DSNativeTextFieldStyle(
+        variant: variant,
+        cornerStyle: cornerStyle,
+        tint: appearance.tintColor(state: state)
+      ))
       .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
-
-    return field
       .accessibilityLabel(title.map { Text($0) } ?? Text(verbatim: ""), isEnabled: title != nil)
       .focused($isFocused)
-  }
-
-  private func horizontalPadding(_ variant: DSTextFieldVariant) -> CGFloat {
-    switch variant {
-    case .plain, .underlined:
-      0
-    case .tinted, .bordered:
-      .spacingS
-    }
-  }
-
-  private func minHeight(_ variant: DSTextFieldVariant) -> CGFloat {
-    switch variant {
-    case .plain, .underlined:
-      compactHeight
-    case .tinted, .bordered:
-      regularHeight
-    }
   }
 }
 
@@ -135,40 +107,21 @@ private extension DSSystemSymbol {
   static let envelope = Self("envelope")
 }
 
-#Preview("Text input plain") {
+#Preview("Text fields") {
   @Previewable @State var text = ""
 
   DSThemePreview {
-    TextField("Email", text: $text)
-      .dsTextField(.plain, title: "Email", message: "Help")
-  }
-}
-
-#Preview("Text input tinted") {
-  @Previewable @State var text = "dev@example.com"
-
-  DSThemePreview {
-    TextField("Email", text: $text)
-      .dsTextField(.tinted, title: "Tinted", systemSymbol: .envelope)
-  }
-}
-
-#Preview("Text input bordered error") {
-  @Previewable @State var text = "dev@example.com"
-
-  DSThemePreview {
-    TextField("Email", text: $text)
-      .dsTextField(.bordered, title: "Bordered", message: "Error", state: .error)
-  }
-}
-
-#Preview("Text input underlined disabled") {
-  @Previewable @State var text = "dev@example.com"
-
-  DSThemePreview {
-    TextField("Email", text: $text)
-      .dsTextField(.underlined, title: "Underlined")
-      .disabled(true)
+    VStack(spacing: .spacingM) {
+      TextField(text: $text) { Text(verbatim: "Email") }
+        .dsTextField(.automatic, title: "Automatic", message: "Help")
+      TextField(text: $text) { Text(verbatim: "Email") }
+        .dsTextField(.bordered, title: "Bordered", systemSymbol: .envelope)
+      TextField(text: $text) { Text(verbatim: "Email") }
+        .dsTextField(.bordered, title: "Error", message: "Error", state: .error)
+      TextField(text: $text) { Text(verbatim: "Email") }
+        .dsTextField(.plain, title: "Plain")
+        .disabled(true)
+    }
   }
 }
 #endif

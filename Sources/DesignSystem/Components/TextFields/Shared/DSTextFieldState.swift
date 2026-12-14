@@ -19,8 +19,4 @@ extension DSTextFieldState {
     let state = self == .normal ? DSTextFieldState(context?.result) : self
     return state.resolved(isFocused: context.isFocused(local: isFocused))
   }
-
-  var lineWidth: CGFloat {
-    self == .focused ? 2 : 1
-  }
 }

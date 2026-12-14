@@ -4,6 +4,7 @@ public enum DSCardVariant: Sendable, CaseIterable {
   case filled
   case elevated
   case bordered
+  case glass
 }
 
 public struct DSCardAppearance: Sendable {
@@ -39,8 +40,8 @@ public struct DSCardAppearance: Sendable {
     variant == .filled ? filledContainer : container
   }
 
-  func borderColor(for variant: DSCardVariant) -> DSAppearanceColor? {
-    variant == .bordered ? border : nil
+  func borderColor(for variant: DSCardVariant, showsBorder: Bool) -> DSAppearanceColor? {
+    variant == .bordered || showsBorder ? border : nil
   }
 
   func shadow(for variant: DSCardVariant) -> DSShadow? {

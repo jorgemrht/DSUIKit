@@ -11,8 +11,8 @@ struct AppearanceTintTests {
   }
 
   @Test(arguments: tints)
-  func `a tinted text field uses the color for its focus indicator`(tint: Color) throws {
-    #expect(try rgba(DSTextFieldAppearance.tinted(tint).focusedIndicator) == rgba(tint))
+  func `a tinted text field uses the color for its tint`(tint: Color) throws {
+    #expect(try rgba(DSTextFieldAppearance.tinted(tint).tint) == rgba(tint))
   }
 
   @Test(arguments: tints)
@@ -22,7 +22,7 @@ struct AppearanceTintTests {
 
   @Test func `the default appearances keep the original colors`() {
     #expect(described(DSCardAppearance.default.filledContainer) == "dsBackground.secondary")
-    #expect(described(DSTextFieldAppearance.default.focusedIndicator) == "dsAccent")
+    #expect(described(DSTextFieldAppearance.default.tint) == "dsAccent")
     #expect(DSSkeletonAppearance.default.tint == nil)
   }
 }

@@ -4,22 +4,42 @@ public struct DSFormStyle: FormStyle {
   public init() {}
 
   public func makeBody(configuration: Configuration) -> some View {
+    DSForm(configuration: configuration)
+  }
+}
+
+private struct DSForm: View {
+  @Environment(\.dsTheme) private var theme
+
+  let configuration: FormStyleConfiguration
+
+  var body: some View {
     Form(configuration)
       .formStyle(.grouped)
-      .dsGroupedBackground()
+      .dsGroupedBackground(isSet: theme.colors.setsGroupedBackground)
       .tint(.dsAccent)
   }
 }
 
 private extension View {
   @ViewBuilder
-  func dsGroupedBackground() -> some View {
+  func dsGroupedBackground(isSet: Bool) -> some View {
     #if os(tvOS)
     self
     #else
-    scrollContentBackground(.hidden)
-      .background(.dsGroupedBackground)
+    if isSet {
+      scrollContentBackground(.hidden)
+        .background(.dsGroupedBackground)
+    } else {
+      self
+    }
     #endif
+  }
+}
+
+extension DSColorTheme {
+  var setsGroupedBackground: Bool {
+    groupedBackground != DSLibraryColor.groupedBackground
   }
 }
 

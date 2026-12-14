@@ -8,6 +8,7 @@ struct TogglesShowcase: View {
   @State private var newsletter = false
   @State private var tintedSwitch = true
   @State private var tintedCheckbox = true
+  @State private var isMoved = false
 
   var body: some View {
     ShowcasePage {
@@ -48,6 +49,24 @@ struct TogglesShowcase: View {
           .toggleStyle(.dsSwitch(tint: .dsSuccess))
         Toggle(isOn: $tintedCheckbox) { Text(.togglesTintedCheckbox) }
           .toggleStyle(.dsCheckbox(tint: .dsSuccess))
+      }
+
+      ShowcaseGroup(title: .togglesGroupAnimation) {
+        ShowcaseCaption(.togglesAnimationCaption)
+        Toggle(isOn: $isMoved) { Text(.togglesMove) }
+          .toggleStyle(.dsSwitch)
+        Capsule()
+          .fill(.dsAccent)
+          .frame(width: .controlSizeS, height: .spacingS)
+          .frame(maxWidth: .infinity, alignment: isMoved ? .trailing : .leading)
+          .dsAnimation(.snappy, value: isMoved)
+          .accessibilityHidden(true)
+        Circle()
+          .fill(.dsAccent)
+          .frame(width: .controlSizeS, height: .controlSizeS)
+          .opacity(isMoved ? 1 : .opacityDisabled)
+          .dsAnimation(.smooth, reduced: .easeInOut, value: isMoved)
+          .accessibilityHidden(true)
       }
     }
   }

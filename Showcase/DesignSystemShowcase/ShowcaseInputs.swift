@@ -3,9 +3,9 @@ import SwiftUI
 
 struct TextFieldsShowcase: View {
   @State private var plain = ""
-  @State private var tinted = ShowcaseSample.email
+  @State private var automatic = ShowcaseSample.email
   @State private var bordered = ""
-  @State private var underlined = ""
+  @State private var disabled = ""
   @State private var state = TextFieldStateOption.normal
   @State private var texts: [TextFieldSample: String] = [.clearAlways: ShowcaseSample.email]
 
@@ -16,14 +16,14 @@ struct TextFieldsShowcase: View {
           .dsTextField(.plain, title: .textFieldsName, message: .textFieldsHelperText)
       }
 
-      ShowcaseGroup(title: .textFieldsGroupTinted) {
-        TextField(.textFieldsEmail, text: $tinted)
+      ShowcaseGroup(title: .textFieldsGroupAutomatic) {
+        TextField(.textFieldsEmail, text: $automatic)
           .dsTextField(
-            .tinted,
+            .automatic,
             title: .textFieldsEmail,
             systemSymbol: .envelope,
             accessory: .clear(
-              $tinted,
+              $automatic,
               title: .textFieldsClear,
               systemSymbol: .clearText
             )
@@ -41,9 +41,9 @@ struct TextFieldsShowcase: View {
           )
       }
 
-      ShowcaseGroup(title: .textFieldsGroupUnderlinedDisabled) {
-        TextField(.textFieldsUsername, text: $underlined)
-          .dsTextField(.underlined, title: .textFieldsUsername)
+      ShowcaseGroup(title: .textFieldsGroupPlainDisabled) {
+        TextField(.textFieldsUsername, text: $disabled)
+          .dsTextField(.plain, title: .textFieldsUsername)
           .disabled(true)
       }
 
@@ -60,7 +60,7 @@ struct TextFieldsShowcase: View {
           TextField(.textFieldsEmail, text: text(.inheritedEmail))
             .dsTextField(title: .textFieldsEmail)
         }
-        .dsTextFieldVariant(.underlined)
+        .dsTextFieldVariant(.bordered)
       }
     }
   }
@@ -80,7 +80,7 @@ struct TextFieldsShowcase: View {
     ShowcaseGroup(title: .textFieldsGroupCustomAppearance) {
       TextField(.textFieldsPlaceholder, text: text(.customTinted))
         .dsTextField(
-          .tinted,
+          .automatic,
           title: .textFieldsCustomTinted,
           message: .textFieldsHelperText,
           systemSymbol: .search,
@@ -97,7 +97,7 @@ struct TextFieldsShowcase: View {
           appearance: .showcaseCustom
         )
       TextField(.textFieldsPlaceholder, text: text(.customDisabled))
-        .dsTextField(.tinted, title: .textFieldsCustomDisabled, appearance: .showcaseCustom)
+        .dsTextField(.bordered, title: .textFieldsCustomDisabled, appearance: .showcaseCustom)
         .disabled(true)
     }
   }
@@ -153,7 +153,7 @@ struct TextFieldsShowcase: View {
   private var cornerStyles: some View {
     ShowcaseGroup(title: .textFieldsGroupCornerStyle) {
       TextField(.textFieldsPlaceholder, text: text(.capsule))
-        .dsTextField(.tinted, title: .textFieldsCornerCapsule, cornerStyle: .capsule)
+        .dsTextField(.bordered, title: .textFieldsCornerCapsule, cornerStyle: .capsule)
 
       TextField(.textFieldsPlaceholder, text: text(.fixed))
         .dsTextField(.bordered, title: .textFieldsCornerFixed, cornerStyle: .fixed(.cornerRadiusXS))
@@ -218,10 +218,9 @@ private enum TextFieldStateOption: CaseIterable, Identifiable {
 private extension DSTextFieldVariant {
   var title: LocalizedStringResource {
     switch self {
+    case .automatic: .textFieldsVariantAutomatic
     case .plain: .textFieldsVariantPlain
-    case .tinted: .textFieldsVariantTinted
     case .bordered: .textFieldsVariantBordered
-    case .underlined: .textFieldsVariantUnderlined
     }
   }
 }
@@ -233,15 +232,9 @@ extension DSTextFieldAppearance {
     placeholder: .dsLabel.tertiary,
     label: .dsInfo,
     helper: .dsLabel.secondary,
-    container: .dsInfo.background,
-    borderedContainer: .dsBackground,
-    indicator: .dsInfo,
-    focusedIndicator: .dsTertiaryAccent,
     error: .dsWarning,
     disabledContent: .dsLabel.quaternary,
-    disabledContainer: .dsFill.secondary,
-    disabledTintedIndicator: .dsInfo.background,
-    disabledBorderedIndicator: .dsInfo.background
+    tint: .dsTertiaryAccent
   )
 }
 

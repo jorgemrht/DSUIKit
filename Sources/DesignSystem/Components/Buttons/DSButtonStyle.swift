@@ -30,6 +30,7 @@ enum DSButtonKind: CaseIterable {
   case glass
   case glassProminent
 
+  @MainActor
   @ViewBuilder
   func styled(_ button: Button<PrimitiveButtonStyleConfiguration.Label>) -> some View {
     switch self {
