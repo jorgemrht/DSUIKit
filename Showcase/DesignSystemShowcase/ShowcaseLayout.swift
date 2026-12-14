@@ -38,7 +38,7 @@ struct LabelsShowcase: View {
           Image(systemSymbol: .star)
             .font(.title)
         }
-        .labelStyle(.ds(spacing: .spacingS, iconTint: .dsAccent))
+        .labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
       }
     }
   }

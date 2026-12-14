@@ -112,7 +112,7 @@ Validation rules come from the app. The library runs them and shows the result u
 | Component | What it is | Options |
 | --- | --- | --- |
 | `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered, glass on Apple's Liquid Glass), corner style, padding, appearance, 1 pt border, interactive glass |
-| `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, icon tint |
+| `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, vertical alignment (centered by default), icon tint |
 | `DSDivider` | Divider in the theme separator role | color (any shape style) |
 | `DSLoadMoreRow` | Last row of a paginated list | loading state, load action |
 | `dsScreenScroll` | Makes a screen scroll only when its content is taller than the screen | none |
@@ -132,8 +132,10 @@ Label {
 } icon: {
   Image(systemSymbol: symbol).font(.title)
 }
-.labelStyle(.ds(spacing: .spacingS, iconTint: .dsAccent))
+.labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
 ```
+
+`alignment: .top` keeps the symbol beside the title when the description runs to several lines; by default the icon is centered.
 
 `dsAnimation(_:reduced:value:)` reads `accessibilityReduceMotion`. While it is on, it passes `reduced` to `animation(_:value:)`: `nil` by default, so the view changes without moving, or a gentle Apple animation such as `.easeInOut` for a change that should still be seen, such as an opacity fade. The Accessibility guidelines ask to reduce motion, not every change: tighter springs and fades instead of movement. A movement stays a movement with any animation, so use `reduced` for changes that do not move, and change the transition itself to turn movement into a fade. The package adds no durations or curves of its own. It covers only that modifier: `withAnimation { }` is a function, not a view, and cannot read the environment, so code that animates with it reads `accessibilityReduceMotion` itself.
 

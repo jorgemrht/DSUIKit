@@ -3,10 +3,11 @@ import SwiftUI
 public struct DSLabelStyle: LabelStyle {
   let iconEdge: HorizontalEdge
   let spacing: CGFloat
+  var alignment = VerticalAlignment.center
   var iconTint: AnyShapeStyle?
 
   public func makeBody(configuration: Configuration) -> some View {
-    HStack(spacing: spacing) {
+    HStack(alignment: alignment, spacing: spacing) {
       switch iconEdge {
       case .leading:
         icon(configuration)
@@ -33,16 +34,21 @@ public extension LabelStyle where Self == DSLabelStyle {
     .init(iconEdge: .leading, spacing: .spacingXXS)
   }
 
-  static func ds(iconEdge: HorizontalEdge = .leading, spacing: CGFloat = .spacingXXS) -> Self {
-    .init(iconEdge: iconEdge, spacing: spacing)
+  static func ds(
+    iconEdge: HorizontalEdge = .leading,
+    spacing: CGFloat = .spacingXXS,
+    alignment: VerticalAlignment = .center
+  ) -> Self {
+    .init(iconEdge: iconEdge, spacing: spacing, alignment: alignment)
   }
 
   static func ds(
     iconEdge: HorizontalEdge = .leading,
     spacing: CGFloat = .spacingXXS,
+    alignment: VerticalAlignment = .center,
     iconTint: some ShapeStyle
   ) -> Self {
-    .init(iconEdge: iconEdge, spacing: spacing, iconTint: AnyShapeStyle(iconTint))
+    .init(iconEdge: iconEdge, spacing: spacing, alignment: alignment, iconTint: AnyShapeStyle(iconTint))
   }
 }
 
@@ -72,7 +78,7 @@ private extension DSSystemSymbol {
         Image(systemSymbol: .star)
           .font(.title)
       }
-      .labelStyle(.ds(spacing: .spacingS, iconTint: .dsAccent))
+      .labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
     }
   }
 }
