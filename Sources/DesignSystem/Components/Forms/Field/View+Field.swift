@@ -39,7 +39,7 @@ public extension View {
     dsResolved(field) { content, form in
       content
         .onChange(of: value) {
-          form.validation.wrappedValue.validate(field, value, using: validator)
+          form.validation.wrappedValue.validate(field, value: value, using: validator)
         }
         .dsFieldContext(result: form.validation.wrappedValue[field], focus: .local)
     }
@@ -160,6 +160,6 @@ private struct DSFieldModifier<Field: Hashable & CaseIterable, Validator: DSVali
 
   @discardableResult
   private func validate() -> DSValidationResult {
-    form.validation.wrappedValue.validate(field, value, using: validator)
+    form.validation.wrappedValue.validate(field, value: value, using: validator)
   }
 }

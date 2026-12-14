@@ -21,7 +21,7 @@ public struct DSToggleStyle: ToggleStyle {
 
 public extension ToggleStyle where Self == DSToggleStyle {
   static var dsSwitch: Self {
-    .init(variant: .switch, appearance: .standard)
+    .init(variant: .switch, appearance: .default)
   }
 
   static func dsSwitch(appearance: DSToggleAppearance) -> Self {
@@ -29,7 +29,7 @@ public extension ToggleStyle where Self == DSToggleStyle {
   }
 
   static var dsCheckbox: Self {
-    .init(variant: .checkbox, appearance: .standard)
+    .init(variant: .checkbox, appearance: .default)
   }
 
   static func dsCheckbox(appearance: DSToggleAppearance) -> Self {
@@ -70,6 +70,7 @@ private struct DSToggleButtonStyle: ButtonStyle {
     }
     .frame(minHeight: .controlSizeS)
     .contentShape(.rect)
+    .dsFocusEffect(.rect(cornerRadius: .cornerRadiusS))
     .animation(reduceMotion ? nil : .snappy, value: isOn)
     .animation(reduceMotion ? nil : .snappy, value: configuration.isPressed)
   }

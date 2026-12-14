@@ -6,22 +6,25 @@ public struct DSProgressAppearance: Sendable {
   public let label: DSAppearanceColor
   public let value: DSAppearanceColor
   public let spinner: DSAppearanceColor
+  public let spinnerLabel: DSAppearanceColor
 
   public init(
     indicator: some ShapeStyle,
     track: some ShapeStyle,
     label: some ShapeStyle,
     value: some ShapeStyle,
-    spinner: some ShapeStyle = .dsLabel.secondary
+    spinner: some ShapeStyle = .dsLabel.secondary,
+    spinnerLabel: some ShapeStyle = .dsLabel.secondary
   ) {
     self.indicator = DSAppearanceColor(indicator)
     self.track = DSAppearanceColor(track)
     self.label = DSAppearanceColor(label)
     self.value = DSAppearanceColor(value)
     self.spinner = DSAppearanceColor(spinner)
+    self.spinnerLabel = DSAppearanceColor(spinnerLabel)
   }
 
-  public static let standard = Self(
+  public static let `default` = Self(
     indicator: .dsAccent,
     track: .dsFill,
     label: .dsLabel,
@@ -39,6 +42,6 @@ public struct DSProgressAppearance: Sendable {
   }
 
   func labelColor(isSpinner: Bool) -> DSAppearanceColor {
-    isSpinner ? spinner : label
+    isSpinner ? spinnerLabel : label
   }
 }

@@ -19,7 +19,7 @@ struct SwitchThumbCase {
 }
 
 struct ToggleModelTests {
-  private let standard = DSToggleAppearance.standard
+  private let defaultAppearance = DSToggleAppearance.default
 
   @Test func `variants list every case`() {
     #expect(DSToggleVariant.allCases == [.switch, .checkbox])
@@ -55,10 +55,13 @@ struct ToggleModelTests {
       outline: "none"
     )
   ])
-  func `standard appearance paints every state with its roles`(scenario: ToggleStateCase) {
-    #expect(described(standard.trackColor(isOn: scenario.isOn, isEnabled: scenario.isEnabled)) == scenario.track)
-    #expect(described(standard.thumbColor(isOn: scenario.isOn, isEnabled: scenario.isEnabled)) == scenario.thumb)
-    #expect(described(standard.outlineColor(isOn: scenario.isOn, isEnabled: scenario.isEnabled)) == scenario.outline)
+  func `default appearance paints every state with its roles`(scenario: ToggleStateCase) {
+    #expect(described(defaultAppearance.trackColor(isOn: scenario.isOn, isEnabled: scenario.isEnabled)) == scenario
+      .track)
+    #expect(described(defaultAppearance.thumbColor(isOn: scenario.isOn, isEnabled: scenario.isEnabled)) == scenario
+      .thumb)
+    #expect(described(defaultAppearance.outlineColor(isOn: scenario.isOn, isEnabled: scenario.isEnabled)) == scenario
+      .outline)
   }
 
   @Test(arguments: [
@@ -66,7 +69,7 @@ struct ToggleModelTests {
     (false, "dsLabel.tertiary")
   ])
   func `label turns tertiary when disabled`(isEnabled: Bool, expected: String) {
-    #expect(described(standard.labelColor(isEnabled: isEnabled)) == expected)
+    #expect(described(defaultAppearance.labelColor(isEnabled: isEnabled)) == expected)
   }
 
   @Test func `the initializer keeps every disabled color it is given`() throws {
@@ -75,14 +78,15 @@ struct ToggleModelTests {
       onThumb: .white,
       offTrack: .gray,
       offThumb: .white,
-      offOutline: .black,
+      offBorder: .black,
       label: .primary,
       disabledOnTrack: .pink,
       disabledOnThumb: .mint,
       disabledOffTrack: .teal,
       disabledOffThumb: .cyan,
-      disabledOffOutline: .indigo,
-      disabledLabel: .brown
+      disabledOffBorder: .indigo,
+      disabledLabel: .brown,
+      disabledCheckmark: .orange
     )
     #expect(try rgba(custom.trackColor(isOn: true, isEnabled: false)) == rgba(.pink))
     #expect(try rgba(custom.thumbColor(isOn: true, isEnabled: false)) == rgba(.mint))
@@ -91,6 +95,7 @@ struct ToggleModelTests {
     #expect(try rgba(custom.outlineColor(isOn: false, isEnabled: false)) == rgba(.indigo))
     #expect(try rgba(custom.outlineColor(isOn: false, isEnabled: true)) == rgba(.black))
     #expect(try rgba(custom.labelColor(isEnabled: false)) == rgba(.brown))
+    #expect(try rgba(custom.checkmarkColor(isEnabled: false)) == rgba(.orange))
     #expect(DSToggleControlState(isOn: true, isPressed: false, isEnabled: false, appearance: custom, scale: 1)
       .opacity == 1)
   }
@@ -101,7 +106,7 @@ struct ToggleModelTests {
       onThumb: .dsInverseLabel,
       offTrack: .dsFill,
       offThumb: literalColor,
-      offOutline: .dsSeparator.opaque,
+      offBorder: .dsSeparator.opaque,
       label: .dsLabel,
       disabledOnTrack: .dsError
     )
@@ -120,7 +125,7 @@ struct ToggleModelTests {
       onThumb: .dsInverseLabel,
       offTrack: .dsFill,
       offThumb: literalColor,
-      offOutline: .dsSeparator.opaque,
+      offBorder: .dsSeparator.opaque,
       label: .dsLabel.secondary
     )
     #expect(described(custom.trackColor(isOn: true, isEnabled: false)) == "dsSuccess")
@@ -136,8 +141,22 @@ struct ToggleModelTests {
     (false, 0.5)
   ])
   func `an unavailable control is drawn at half opacity`(isEnabled: Bool, expected: Double) {
-    let state = DSToggleControlState(isOn: true, isPressed: false, isEnabled: isEnabled, appearance: standard, scale: 1)
+    let state = DSToggleControlState(
+      isOn: true,
+      isPressed: false,
+      isEnabled: isEnabled,
+      appearance: defaultAppearance,
+      scale: 1
+    )
     #expect(state.opacity == expected)
+  }
+
+  @Test(arguments: [(CGFloat(1), CGFloat(22), CGFloat(2)), (2, 44, 4)])
+  func `the checkbox is a 22 point square with a 1.5 point border`(scale: CGFloat, side: CGFloat, checkmark: CGFloat) {
+    let metrics = DSCheckboxMetrics(scale: scale)
+    #expect(metrics.side == side)
+    #expect(metrics.checkmarkWidth == checkmark)
+    #expect(DSCheckboxMetrics.borderWidth == 1.5)
   }
 
   @Test(arguments: [
@@ -163,7 +182,7 @@ struct ToggleModelTests {
       isOn: true,
       isPressed: isPressed,
       isEnabled: isEnabled,
-      appearance: standard,
+      appearance: defaultAppearance,
       scale: 1
     )
     #if os(visionOS)
@@ -178,7 +197,7 @@ struct ToggleModelTests {
     (false, "dsAccent.prominentLabel")
   ])
   func `the check mark keeps the prominent label`(isEnabled: Bool, expected: String) {
-    #expect(described(standard.checkmarkColor(isEnabled: isEnabled)) == expected)
+    #expect(described(defaultAppearance.checkmarkColor(isEnabled: isEnabled)) == expected)
   }
 
   @Test func `a custom check mark is dimmed only when the caller sets a disabled color`() {
@@ -187,7 +206,7 @@ struct ToggleModelTests {
       onThumb: .dsInverseLabel,
       offTrack: .dsFill,
       offThumb: .dsInverseLabel,
-      offOutline: .clear,
+      offBorder: .clear,
       label: .dsLabel,
       disabledOnTrack: .dsError,
       checkmark: .dsInverseLabel

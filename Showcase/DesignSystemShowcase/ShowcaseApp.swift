@@ -12,7 +12,7 @@ struct ShowcaseApp: App {
       ShowcaseRootView(appearance: $appearance, theme: $theme, language: $language)
         .preferredColorScheme(appearance.colorScheme)
         .tint(.dsAccent)
-        .designSystemTheme(theme.theme)
+        .dsTheme(theme.theme)
         .environment(\.showcaseTheme, theme)
         .environment(\.locale, language.locale)
     }

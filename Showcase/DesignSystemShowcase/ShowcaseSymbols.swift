@@ -15,4 +15,6 @@ extension DSSystemSymbol {
   static let star = Self("star")
   static let chevron = Self("chevron.right")
   static let share = Self("square.and.arrow.up")
+  static let trash = Self("trash")
+  static let heart = Self("heart")
 }

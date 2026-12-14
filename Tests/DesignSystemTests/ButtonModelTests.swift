@@ -65,9 +65,7 @@ struct ButtonModelTests {
     #expect(size.labelFont == font)
     #expect(size.iconButtonFont == font)
   }
-  #endif
 
-  #if os(iOS)
   @Test(arguments: [
     (DSButtonSize.small, CGFloat(34), Font.subheadline),
     (DSButtonSize.medium, CGFloat(44), Font.body),
@@ -102,7 +100,7 @@ struct ButtonModelTests {
 
   @Test(arguments: [
     (DSIconButtonProminence.plain, DSButtonAppearance.destructivePlain),
-    (DSIconButtonProminence.bordered, DSButtonAppearance.destructiveSecondary),
+    (DSIconButtonProminence.secondary, DSButtonAppearance.destructiveSecondary),
     (DSIconButtonProminence.primary, DSButtonAppearance.destructivePrimary)
   ])
   func `a destructive icon button paints with the error family`(
@@ -117,7 +115,7 @@ struct ButtonModelTests {
 
   @Test(arguments: [
     (DSIconButtonProminence.plain, "dsError", "none"),
-    (DSIconButtonProminence.bordered, "dsError", "none"),
+    (DSIconButtonProminence.secondary, "dsError", "none"),
     (DSIconButtonProminence.primary, "dsError.prominentLabel", "dsError")
   ])
   func `a destructive glass icon button paints with the error family`(
@@ -156,9 +154,9 @@ struct ButtonModelTests {
     (DSButtonHierarchy.bordered, DSButtonAppearance.bordered),
     (DSButtonHierarchy.tertiary, DSButtonAppearance.tertiary)
   ])
-  func `hierarchies resolve their own appearance`(hierarchy: DSButtonHierarchy, expected: DSButtonAppearance) {
+  func `hierarchies resolve their own appearance`(prominence: DSButtonHierarchy, expected: DSButtonAppearance) {
     #expect(
-      ButtonStateColorReport.lines(for: hierarchy.appearance(isDestructive: false))
+      ButtonStateColorReport.lines(for: prominence.appearance(isDestructive: false))
         == ButtonStateColorReport.lines(for: expected)
     )
   }
@@ -170,12 +168,12 @@ struct ButtonModelTests {
     (DSButtonHierarchy.tertiary, DSButtonAppearance.destructiveTertiary)
   ])
   func `destructive hierarchies resolve their own appearance and differ from the regular ones`(
-    hierarchy: DSButtonHierarchy,
+    prominence: DSButtonHierarchy,
     expected: DSButtonAppearance
   ) {
-    let resolved = ButtonStateColorReport.lines(for: hierarchy.appearance(isDestructive: true))
+    let resolved = ButtonStateColorReport.lines(for: prominence.appearance(isDestructive: true))
     #expect(resolved == ButtonStateColorReport.lines(for: expected))
-    #expect(resolved != ButtonStateColorReport.lines(for: hierarchy.appearance(isDestructive: false)))
+    #expect(resolved != ButtonStateColorReport.lines(for: prominence.appearance(isDestructive: false)))
   }
 
   @Test(arguments: [
@@ -191,19 +189,19 @@ struct ButtonModelTests {
   }
 
   @Test func `icon prominence and fab variants cover every case`() {
-    #expect(DSIconButtonProminence.allCases == [.plain, .bordered, .primary])
-    #expect(DSFABButtonVariant.allCases == [.primaryContainer, .secondaryContainer, .tertiaryContainer])
+    #expect(DSIconButtonProminence.allCases == [.plain, .secondary, .primary])
+    #expect(DSFABVariant.allCases == [.primaryContainer, .secondaryContainer, .tertiaryContainer])
   }
 
   @Test func `only the bordered and primary icon buttons have a background`() {
     #expect(DSIconButtonProminence.plain.appearance(isDestructive: false).background == nil)
-    #expect(DSIconButtonProminence.bordered.appearance(isDestructive: false).background != nil)
-    #expect(DSIconButtonProminence.bordered.appearance(isDestructive: false).border == nil)
+    #expect(DSIconButtonProminence.secondary.appearance(isDestructive: false).background != nil)
+    #expect(DSIconButtonProminence.secondary.appearance(isDestructive: false).border == nil)
     #expect(DSIconButtonProminence.primary.appearance(isDestructive: false).background != nil)
   }
 
-  @Test(arguments: DSFABButtonVariant.allCases)
-  func `every fab variant has a background`(variant: DSFABButtonVariant) {
+  @Test(arguments: DSFABVariant.allCases)
+  func `every fab variant has a background`(variant: DSFABVariant) {
     #expect(variant.appearance.background != nil)
   }
 
@@ -215,7 +213,7 @@ struct ButtonModelTests {
     let disabledPressed = appearance.visualState(isEnabled: false, isPressed: true)
 
     #expect(described(enabled.overlay) == "none")
-    #expect(described(pressed.overlay) == "dsAccent.prominentLabel@0.10")
+    #expect(described(pressed.overlay) == "dsLabel@0.08")
     #expect(described(disabled.overlay) == "none")
     #expect(described(disabledPressed.overlay) == "none")
     #expect(described(disabled.foreground) == "dsLabel.tertiary")
@@ -245,7 +243,7 @@ struct ButtonModelTests {
     #expect(appearance.disabledBorder == nil)
     #expect(described(appearance.disabledForeground) == "dsLabel.tertiary")
     #expect(appearance.disabledBackground.map(described) == "dsFill.quaternary")
-    #expect(described(DSButtonAppearance.disabledBorder) == "dsSeparator")
+    #expect(described(DSButtonAppearance.defaultDisabledBorder) == "dsSeparator")
   }
 
   @Test func `floating shadow is offset below the button`() {

@@ -14,11 +14,12 @@ public struct DSFormStyle: FormStyle {
       }
       .padding(.spacingS)
     }
+    .dsSwipeActionsContainer()
     .tint(.dsAccent)
     .background(.dsGroupedBackground)
   }
 
-  static let section = DSCardAppearance.grouped
+  static let sectionAppearance = DSCardAppearance.grouped
   static let sectionSpacing: CGFloat = 20
   static let sectionCornerStyle = DSCornerStyle.fixed(26)
   static let rowInset: CGFloat = .spacingS
@@ -41,16 +42,19 @@ public struct DSFormStyle: FormStyle {
 private struct DSFormSection: View {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.headerProminence) private var headerProminence
-  @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = .controlSizeS + .spacingXXS
+  @Environment(\.dsCardAppearance) private var inheritedAppearance
+  @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = .fieldHeight
 
   let section: SectionConfiguration
 
   var body: some View {
+    let prominence = section.containerValues.dsHeaderProminence ?? headerProminence
+
     VStack(alignment: .leading, spacing: .spacingXXS) {
       ForEach(subviews: section.header) { header in
         header
-          .font(DSFormStyle.headerFont(headerProminence))
-          .foregroundStyle(DSFormStyle.headerColor(headerProminence))
+          .font(DSFormStyle.headerFont(prominence))
+          .foregroundStyle(DSFormStyle.headerColor(prominence))
           .accessibilityAddTraits(.isHeader)
           .padding(.horizontal, DSFormStyle.rowInset)
       }
@@ -61,10 +65,11 @@ private struct DSFormSection: View {
         ForEach(section.content) { row in
           if row.id != firstRowID {
             DSDivider()
-              .padding(.leading, DSFormStyle.rowInset)
+              .padding(.horizontal, DSFormStyle.rowInset)
           }
 
           row
+            .environment(\.dsIsInFormRow, true)
             .padding(.horizontal, DSFormStyle.rowInset)
             .padding(.vertical, .spacingXXXS)
             .frame(maxWidth: .infinity, minHeight: rowHeight, alignment: .leading)
@@ -77,7 +82,7 @@ private struct DSFormSection: View {
           default: DSFormStyle.sectionCornerStyle
         ),
         padding: 0,
-        appearance: DSFormStyle.section
+        appearance: inheritedAppearance ?? DSFormStyle.sectionAppearance
       )
 
       section.footer
@@ -91,5 +96,30 @@ private struct DSFormSection: View {
 public extension FormStyle where Self == DSFormStyle {
   static var ds: DSFormStyle {
     DSFormStyle()
+  }
+}
+
+private extension View {
+  @ViewBuilder
+  func dsSwipeActionsContainer() -> some View {
+    #if os(tvOS)
+    self
+    #else
+    swipeActionsContainer()
+    #endif
+  }
+}
+
+extension EnvironmentValues {
+  @Entry var dsIsInFormRow = false
+}
+
+extension ContainerValues {
+  @Entry var dsHeaderProminence: Prominence?
+}
+
+public extension View {
+  func dsHeaderProminence(_ prominence: Prominence) -> some View {
+    containerValue(\.dsHeaderProminence, prominence)
   }
 }

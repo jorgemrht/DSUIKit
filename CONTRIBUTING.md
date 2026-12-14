@@ -12,13 +12,13 @@ Open an issue before writing a new component or changing the public API, so the 
 
 1. Fork the repository and create a branch from `main`.
 2. Make the change and add or update the tests.
-3. Format and lint with the configuration in the repository: `swiftformat Sources Tests` and `swiftlint lint --quiet`. Change the configuration, with a reason, instead of adding exceptions.
+3. Follow the style of the code around your change: 2 spaces and 120 columns. The SwiftFormat and SwiftLint configurations are kept outside the repository, and the maintainer formats and lints every change before merging.
 4. Run the tests: `xcodebuild test -scheme dsUIkit -destination 'platform=macOS'`.
 5. Open a pull request that says what changed and why.
 
 ## What a change has to respect
 
-- Swift 6.4 and iOS 26 or later, on every platform the package supports. An API newer than 26 needs an `#available` guard.
+- Swift 6.4 and iOS 27 or later, on every platform the package supports. An API newer than 27 needs an `#available` guard.
 - No third-party dependencies.
 - Reuse before creating: a new look is a variant of an existing base (an enum case or a parameter), not a new type with copied code.
 - Keep the public API small. Names follow Apple's terms, with one term per concept across the whole API.

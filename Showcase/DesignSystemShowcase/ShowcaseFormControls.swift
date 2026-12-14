@@ -46,8 +46,8 @@ final class PreferencesModel {
   }
 
   func submit() {
-    validation.validate(.country, country, using: countryRule)
-    validation.validate(.birthday, birthday, using: birthdayRule)
+    validation.validate(.country, value: country, using: countryRule)
+    validation.validate(.birthday, value: birthday, using: birthdayRule)
   }
 }
 
@@ -82,7 +82,7 @@ struct FormControlsShowcase: View {
           displayedComponents: .date
         )
         .datePickerStyle(.ds)
-        .dsFieldMessage(model.validation[.birthday])
+        .dsFieldMessage(model.validation[.birthday], appearance: .showcaseCustom)
         .dsValidated(PreferencesField.birthday, value: model.birthday, validator: model.birthdayRule)
         #endif
       } header: {
@@ -114,30 +114,51 @@ struct FormControlsShowcase: View {
           Text(.formControlsNotificationsOn)
         }
         .labeledContentStyle(.ds(disclosure: .chevron))
+
+        LabeledContent(.formControlsSync) {
+          Text(.formControlsSyncUnavailable)
+        }
+        .labeledContentStyle(DSLabeledContentStyle(disclosure: .chevron))
+        .disabled(true)
       } header: {
         Text(.formControlsSectionRows)
       }
 
       Section {
-        Button(.formControlsCheck, action: model.submit)
-          .buttonStyle(.dsPrimary)
-          .buttonSizing(.flexible)
-
         Button(.formControlsDeleteAccount, role: .destructive) {}
           .buttonStyle(.dsTertiary)
       }
     }
     .formStyle(.ds)
+    .showcasePrimaryAction(.formControlsCheck, action: model.submit)
     .dsForm(validation: $model.validation)
   }
 }
 
 extension View {
   func showcaseMenuPicker() -> some View {
-    #if os(watchOS) || os(tvOS)
+    #if os(watchOS)
     pickerStyle(.automatic)
     #else
     pickerStyle(.menu)
     #endif
+  }
+}
+
+struct ShowcaseMenuPicker<Value: Hashable, Options: View>: View {
+  let title: LocalizedStringResource
+  @Binding var selection: Value
+  @ViewBuilder let options: Options
+
+  var body: some View {
+    LabeledContent {
+      Picker(title, selection: $selection) {
+        options
+      }
+      .showcaseMenuPicker()
+      .labelsHidden()
+    } label: {
+      Text(title)
+    }
   }
 }

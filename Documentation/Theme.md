@@ -87,7 +87,7 @@ Seven families, each with four pieces:
 The theme's types follow the kit's structure: one type for each group, and a level is a property of its group, as in SwiftUI.
 
 ```
-DSTheme                          what designSystemTheme(_:) puts in the environment
+DSTheme                          what dsTheme(_:) puts in the environment
 └── colors: DSColorTheme         the 51 roles and the value of each
     │
     │  Neutrals, by hierarchy (a group and its levels)
@@ -108,9 +108,9 @@ DSTheme                          what designSystemTheme(_:) puts in the environm
 
 | Piece | What it is | What it implies |
 | --- | --- | --- |
-| `DSTheme` | The whole theme. Today it holds the colors. | One value an app declares once, as a `static let`, and installs with `designSystemTheme(_:)`. |
+| `DSTheme` | The whole theme. Today it holds the colors. | One value an app declares once, as a `static let`, and installs with `dsTheme(_:)`. |
 | `DSColorTheme` | The value of each of the 51 roles. Every role is optional in its initializer. | A role the app leaves out keeps its default (see [Defaults](#defaults)). Its values can be read back by name. |
-| `designSystemTheme(_:)` and `dsTheme` | A modifier, and the environment value it sets. | The theme reaches every view below it. A screen or a single view can use its own theme. |
+| `dsTheme(_:)` and `dsTheme` | A modifier, and the environment value it sets. | The theme reaches every view below it. A screen or a single view can use its own theme. |
 | The role styles (`DSLabelShapeStyle`…) | Shape styles, written like SwiftUI's: `.dsFill.secondary` reads like `.fill.secondary`. | A role holds no color. When SwiftUI draws it, it reads the theme from the environment and draws that theme's value for the role. A change of theme, appearance or contrast redraws it with no code. |
 | A role's value | One of three kinds: an Apple style such as `.primary` or `.fill`, a `Color`, or any other shape style the app passes. | An Apple style adapts on its own: hierarchy, vibrancy over materials, sheets in Dark Mode. A `Color` is fixed for each appearance and works in APIs that take only colors. |
 | Style roles (15) | The labels, the placeholder, the link, the backgrounds, the fills and `.dsSeparator`. They start as Apple's SwiftUI styles. | They take a `Color` or any shape style, such as a gradient. They have no `Color` static, because an Apple style is not a color. |
@@ -158,7 +158,7 @@ The accent starts as `Color.accentColor`, the AccentColor of the app's asset cat
 
 ## Setting roles
 
-`DSColorTheme` takes any of the 51 roles as an optional `Color`; a role left out keeps its default. `designSystemTheme(_:)` installs the theme for the view tree below, so a whole app, one screen or one view can use its own theme.
+`DSColorTheme` takes any of the 51 roles as an optional `Color`; a role left out keeps its default. `dsTheme(_:)` installs the theme for the view tree below, so a whole app, one screen or one view can use its own theme.
 
 ```swift
 extension DSTheme {
@@ -171,10 +171,10 @@ extension DSTheme {
 }
 
 ContentView()
-  .designSystemTheme(.brand)
+  .dsTheme(.brand)
 ```
 
-Declare each theme once, as a `static let` or another stored value, and pass that value to `designSystemTheme(_:)`. Do not build a theme inside `body`. SwiftUI compares a value in the environment field by field, and a color made again, such as `Color("Brand")`, or a style passed to a chained method, is a new reference every time, so a theme built on each update looks changed to every view that reads it, and they all update with it. The same theme value compares equal on every update.
+Declare each theme once, as a `static let` or another stored value, and pass that value to `dsTheme(_:)`. Do not build a theme inside `body`. SwiftUI compares a value in the environment field by field, and a color made again, such as `Color("Brand")`, or a style passed to a chained method, is a new reference every time, so a theme built on each update looks changed to every view that reads it, and they all update with it. The same theme value compares equal on every update.
 
 A role can take another role, such as `.fill(.dsError)` or `accentBackground: .dsInfo`. A role that leads back to itself, directly, as `accent: .dsAccent`, or through another role, takes its default instead of looping.
 
@@ -236,21 +236,21 @@ Some of Apple's defaults sit below those figures in some appearances, and the pa
 | `dsBordered` | `.dsAccent` with a `.dsSeparator.opaque` border; destructive: `.dsError` with a `.dsError` border |
 | `dsTertiary` | `.dsAccent`; destructive: `.dsError` |
 | Unavailable text, icon and FAB buttons | `.dsLabel.tertiary` on `.dsFill.quaternary`; borders in `.dsSeparator` |
-| Pressed buttons | The label color at 10 % over the button; text buttons dim their label to 70 % |
+| Pressed buttons | Filled buttons: `.dsLabel` at 8 % over the fill; bordered and plain buttons: the label color at 10 %; text buttons dim their label to 70 % |
 | Show Borders (accessibility) | `.dsSeparator.opaque` on buttons without a background or a border |
 | `dsIcon`, `DSIconButton` | plain: `.dsLabel.secondary`; bordered: `.dsAccent` on `.dsFill.tertiary`; primary: `.dsAccent` with `.dsAccent.prominentLabel`; destructive: plain `.dsError`, bordered `.dsError` on `.dsError.background`, primary `.dsError` with `.dsError.prominentLabel` |
 | `dsFAB` | `.background` with `.label` of `.dsAccent`, `.dsSecondaryAccent` or `.dsTertiaryAccent`, on `.dsBackground`; shadow in `.dsShadow` |
 | `dsGlassIcon`, `dsGlassFAB` | plain: `.dsLabel`; bordered: `.dsAccent` on untinted glass; primary and FAB: glass tinted with `.dsAccent`, `.dsSecondaryAccent` or `.dsTertiaryAccent` and their `.prominentLabel`; destructive: plain and bordered `.dsError` on untinted glass, primary glass tinted with `.dsError` and `.dsError.prominentLabel`; unavailable: `.dsLabel.tertiary` on untinted glass |
 | `dsSwitch`, `dsCheckbox` | on: `.dsAccent`; off: `.dsLabel.tertiary` (the checkbox draws its off frame in it); the switch's thumb and the checkbox's check mark `.dsAccent.prominentLabel`; label `.dsLabel`; unavailable: the whole control at 50 % in its enabled colors, or the unavailable colors the app sets drawn as given, and the label in `.dsLabel.tertiary` |
 | `dsTextField`, `DSTextArea`, `dsFieldMessage` | text `.dsLabel`; placeholder of the text area `.dsPlaceholder`; title, message, symbol and accessories `.dsLabel.secondary`; tinted `.dsFill.tertiary`; bordered `.dsGroupedBackground.secondary`; line and border `.dsSeparator.opaque`; focus `.dsAccent`; error `.dsError`; unavailable `.dsLabel.tertiary`, `.dsFill.quaternary` and `.dsSeparator` |
-| `DSBanner`, `dsBannerStyle` | `.dsSuccess`, `.dsWarning`, `.dsError` or `.dsInfo`: `.background` on `.dsBackground`, the symbol in the color itself, text and close button in `.label` |
-| `dsCard` | filled: `.dsBackground.secondary`, or `.dsGroupedBackground.secondary` with the `grouped` appearance; elevated: `.dsGroupedBackground.secondary` with `.dsShadow`; outlined: `.dsGroupedBackground.secondary` with `.dsSeparator` |
+| `DSBanner`, `dsBanner` | `.dsSuccess`, `.dsWarning`, `.dsError` or `.dsInfo`: `.background` on `.dsBackground`, the symbol in the color itself, text and close button in `.label` |
+| `dsCard` | filled: `.dsBackground.secondary`, or `.dsGroupedBackground.secondary` with the `grouped` appearance; elevated: `.dsGroupedBackground.secondary` with `.dsShadow`; bordered: `.dsGroupedBackground.secondary` with `.dsSeparator` |
 | `dsCircular`, `dsLinear` | indicator `.dsAccent`; track `.dsFill`; label `.dsLabel`; value `.dsLabel.secondary`; the indeterminate circular indicator (the spinner) and its label `.dsLabel.secondary` |
 | `DSFormStyle`, `DSLabeledContentStyle` | `.dsGroupedBackground`; sections `.dsGroupedBackground.secondary` with rows divided by `.dsSeparator`; header, footer and value `.dsLabel.secondary` (a header with increased prominence `.dsLabel`); row label `.dsLabel`; disclosure symbol `.dsLabel.tertiary`; an unavailable row's label and value `.dsLabel.tertiary`; controls tinted with `.dsAccent` |
 | `dsLoading` | `.dsDimming`; indicator `.dsLabel.secondary` on an elevated card |
 | `DSDivider` | `.dsSeparator`, or the style you pass |
 | `DSRemoteImage` | failure symbol `.dsLabel.secondary` |
-| `DSUpdateAppView` | `.dsBackground`; its buttons as `dsPrimary` and `dsTertiary` |
+| `DSAppUpdateView` | `.dsBackground`; symbol `.dsAccent`; its buttons as `dsPrimary` and `dsTertiary` |
 | `DSLoadMoreRow` | as the `dsCircular` spinner: `.dsLabel.secondary` |
 | `dsSkeleton` | no role: the view in grayscale, multiplied by the color you pass to `.tinted(_:)` |
 | `dsListBackgroundColor` | the style you pass |
@@ -283,7 +283,7 @@ ContentView()
 
 ### A custom example theme
 
-The demo app and the previews also show a custom theme, to show how one looks. It is not part of the package's API. It sets the brand, the error color, a few neutrals and the separators, and leaves the other status colors, the inverse roles, the dimming layer and the shadow at their defaults. Its Increase Contrast versions keep the same hue with the lightness moved until text reaches 7:1, a fill with white text 4.5:1 and a separator 3:1.
+The demo app and the previews also show a custom theme, to show how one looks. It is not part of the package's API. It sets 34 of the 51 roles: the brand, the four status colors, every label, background and fill level, the separators and the inverse roles. It leaves the soft backgrounds and labels it does not set to follow their base, and the dimming layer and the shadow at their defaults. Its Increase Contrast versions keep the same hue with the lightness moved until text reaches 7:1, a fill with white text 4.5:1, an unavailable label 4.5:1 and a separator 3:1.
 
 | Role | Light | Dark | Increase Contrast, light | Increase Contrast, dark |
 | --- | --- | --- | --- | --- |
@@ -304,8 +304,23 @@ The demo app and the previews also show a custom theme, to show how one looks. I
 | `fillTertiary` | #F2F2F2 | #111727 | #F2F2F2 | #111727 |
 | `separator` | #E2E2E2 | #384461 | #949494 | #4A5A80 |
 | `separatorOpaque` | #979797 | #979797 | #767676 | #979797 |
+| `labelTertiary`, `placeholder` | #8D8D8D | #727272 | #767676 | #757575 |
+| `labelQuaternary` | #E4E4E4 | #384461 | #E4E4E4 | #384461 |
+| `backgroundTertiary` | #FFFFFF | #505F83 | #FFFFFF | #505F83 |
+| `fill` | #E2E2E2 | #172538 | #E2E2E2 | #172538 |
+| `fillSecondary` | #E8E8E8 | #384461 | #E8E8E8 | #384461 |
+| `fillQuaternary` | black at 5 % | #19344A at 50 % | black at 5 % | #19344A at 50 % |
+| `success` | #0C9C0C | #0BF20B | #086808 | #0BF20B |
+| `warning` | #78492A | #FFA14F | #78492A | #FFA14F |
+| `info` | #047CB0 | #4EB0CC | #035E86 | #4EB0CC |
+| `successProminentLabel`, `warningProminentLabel`, `infoProminentLabel` | #FFFFFF | #051416 | #FFFFFF | #051416 |
+| `inverseBackground` | #051416 | #FFFFFF | #051416 | #FFFFFF |
+| `inverseLabel` | #FFFFFF | #051416 | #FFFFFF | #051416 |
+| `inverseAccent` | #1EC1FD | #384FEA | #1EC1FD | #384FEA |
 
 Six values were adjusted after looking at the theme in the iOS simulator. Contrast ratios use the WCAG 2 formula.
+
+The status colors are drawn as symbols, tints and fills, so in light they need 3:1 as graphics and get 7:1 with Increase Contrast: green #0C9C0C is 3.64:1 on white (#086808, 7.01:1), warning brown #78492A 7.54:1 and blue #047CB0 4.65:1 (#035E86, 7.12:1). In dark the three are light, so text on their fills is the theme's ink #051416: 12.27:1 on #0BF20B, 9.36:1 on #FFA14F and 7.52:1 on #4EB0CC. The inverse roles swap the theme's ink and white, with the link color of the opposite appearance as the inverse accent: #1EC1FD on #051416 is 9.03:1 and #384FEA on white 6.04:1. The tertiary label is the unavailable state, which has no contrast minimum; with Increase Contrast it reaches 4.5:1 on the plain background.
 
 - **`error`**: the default `Color.red` sat too close to the orange-red accent #F05238 (CIELAB ΔE 13.5 against the system red #FF383C). The example uses a crimson, hue 350° against the accent's 8°: #C8102E in light (white on it 5.88:1, ΔE 19.9 from the accent) and #B0102A in Increase Contrast light (7.11:1). In dark the error text sits on the form sections #23344A, so it is a light crimson: #F8778D (4.82:1 on #23344A, 8.01:1 on black, CIEDE2000 17.6 from the accent #DD5D43) and #F98B9D with Increase Contrast (5.54:1 on #23344A, 9.21:1 on black, CIEDE2000 15.2 from the accent #E8755E, and lighter than it: 9.21:1 against 7.14:1 on black).
 - **`errorProminentLabel`**: a red that reaches 4.5:1 on #23344A is too light for white text, at most 2.81:1 on it, so in dark the theme writes on the error fill in its text color #051416: 7.17:1 on #F8778D and 8.2:1 on #F98B9D. White stays in light.
@@ -345,28 +360,35 @@ extension DSTheme {
 
 Where Apple's iOS 27 UI kit draws a component in a way the Human Interface Guidelines and Apple's API documentation leave open, the package does the same by default. Each detail is the default value of something the app can still set; none removes a property. Where Apple's documentation says otherwise, Apple's documentation wins, and the line says so.
 
-- **Unavailable toggle**: when the app sets none of a toggle's five unavailable control colors, the unavailable switch or checkbox is drawn in its enabled colors, the ones the app passes, at 50 % (`opacityDisabledControl`) as one layer, as the kit does, so the thumb does not show the track through it. The system's own switch draws an unavailable track that is on in gray instead; the package follows the kit. An unavailable color the app sets is drawn exactly as given; the parts it leaves out are then drawn in their enabled color at 50 % each.
+- **Unavailable toggle**: when the app sets none of a toggle's six unavailable control colors (the five of the tracks, thumbs and outline, and `disabledCheckmark`), the unavailable switch or checkbox is drawn in its enabled colors, the ones the app passes, at 50 % (`opacityDisabledControl`) as one layer, as the kit does, so the thumb does not show the track through it. The system's own switch draws an unavailable track that is on in gray instead; the package follows the kit. An unavailable color the app sets is drawn exactly as given; the parts it leaves out are then drawn in their enabled color at 50 % each.
 - **Switch shape**: `dsSwitch` draws a 64 × 28 pt capsule track with a 38 × 24 pt capsule thumb, 2 pt inside the track and the same size on and off; both grow with Dynamic Type. The row keeps the platform's minimum height.
 - **Pressed switch**: while it is pressed, the thumb grows to 58 × 38 pt, centered on its place, and turns to Liquid Glass (`glassEffect` with `Glass.regular`), as the Materials guidelines describe for toggles. visionOS has no `glassEffect`, so there the thumb keeps its color and size.
 - **Switch thumb color**: the kit draws the thumb white. The library paints it with the theme role for content on a fill, `.dsAccent.prominentLabel`, through the `onThumb` and `offThumb` defaults of `DSToggleAppearance.tinted(_:)`: white, and black in dark mode with Increase Contrast, where it reads better on the lighter track (11.9:1 on, 5.4:1 off). The system's own switch keeps a white thumb there. Pass other colors to the initializer to change it.
-- **Check mark**: the checkbox draws its check mark in `checkmark`, `.dsAccent.prominentLabel` by default, which turns black in Dark Mode with Increase Contrast; pass `checkmark:` to `DSToggleAppearance` to change it.
+- **Check mark**: the checkbox draws its check mark in `checkmark`, `.dsAccent.prominentLabel` by default, which turns black in Dark Mode with Increase Contrast; pass `checkmark:` to `DSToggleAppearance` to change it. An unavailable checkbox draws it in `disabledCheckmark`, which the app can pass too.
+- **Update screen**: `DSAppUpdateView` draws its symbol in `.dsAccent` and puts its buttons at the bottom, full width and large, the primary above the dismiss button, as the kit's empty states do. The title, the message and their layout stay the system's `ContentUnavailableView`. `dsAppUpdate` presents it with `fullScreenCover`, and on macOS, which has no full-screen cover, as a form-sized `sheet`; a required update cannot be dismissed with a gesture or the remote (`interactiveDismissDisabled`). The system presentation keeps focus, the keyboard and VoiceOver inside the screen.
+- **Checkbox size**: `dsCheckbox` is a 22 pt square with a 1.5 pt border, the size and line of the kit's list selection control; both grow with Dynamic Type except the border. The square shape stays, because the checkbox is the macOS toggle style (Toggles guidelines).
+- **Pressed filled buttons**: a button with a fill, such as `dsPrimary`, `dsSecondary`, the bordered icon buttons and the FABs, darkens by `.dsLabel` at 8 % (`opacityPressedFill`) when pressed: black in light, white in dark, the same on every brand color, as the kit's pressed fills. `pressedOverlay` and `pressedOverlayOpacity` still take any value.
 - **Destructive icon buttons**: a `DSIconButton` or `dsIcon` button with the destructive role is red: plain `.dsError`, bordered `.dsError` on `.dsError.background`, primary `.dsError` with `.dsError.prominentLabel`. A destructive `dsGlassIcon` draws `.dsError` on untinted glass, or glass tinted with `.dsError` when primary. An `appearance` the app passes still wins.
-- **Spinner color**: the indeterminate circular indicator is drawn in `spinner`, `.dsLabel.secondary` in `DSProgressAppearance.standard`, while the determinate indicator keeps `indicator`, the accent. `.tinted(_:)` sets both to its color; pass `spinner:` to the initializer to set it alone.
-- **Spinner label**: the label of the indeterminate circular indicator is drawn in the same `spinner` color; the other labels keep `label`.
+- **Spinner color**: the indeterminate circular indicator is drawn in `spinner`, `.dsLabel.secondary` in `DSProgressAppearance.default`, while the determinate indicator keeps `indicator`, the accent. `.tinted(_:)` sets both to its color; pass `spinner:` to the initializer to set it alone.
+- **Spinner label**: the label of the indeterminate circular indicator is drawn in `spinnerLabel`, `.dsLabel.secondary` by default, as the kit draws it, and `.tinted(_:)` leaves it secondary; pass `spinnerLabel:` to the initializer to change it. The other labels keep `label`.
 - **Clear button**: the clear button of `dsTextField` shows only while its field is being edited and has text, as `UITextField.ViewMode.whileEditing`. `DSTextFieldAccessory.clear(_:title:systemSymbol:whileEditing:)` with `whileEditing: false` shows it whenever the field has text.
+- **Capsule text area**: a `DSTextArea` with the `capsule` corner style rounds its corners to half the height of a one-line field (22 pt, growing with Dynamic Type), so the text and the cursor stay inside the shape; a capsule as tall as the area would cut them. One-line fields, buttons and cards keep a full capsule.
 - **Form sections**: `DSFormStyle` rounds its sections to 26 pt and leaves 20 pt between them. A corner style set with `dsCornerStyle(_:)` still wins.
-- **Form rows**: each row is at least 52 pt high (44 pt plus 8, the height of a field in a row, growing with Dynamic Type), with 16 pt at the sides, and the rows of a section are divided by a 1 pt `.dsSeparator` line that starts at the row's text. The Human Interface Guidelines and SwiftUI give no value for the side inset; the kit's 16 pt is used, where the system's `Form` leaves 20 pt.
-- **Form header and footer**: the header is body semibold in `.dsLabel.secondary`, or title 3 semibold in `.dsLabel` when `headerProminence(.increased)` is set; the footer is footnote in `.dsLabel.secondary`. Both are inset 16 pt, in line with the rows' text.
+- **Swipe actions in forms**: `DSFormStyle` draws its rows in a scroll view, not a list, so `swipeActions` on a row of a `.ds` form works, because the form coordinates them with `swipeActionsContainer()`. tvOS has no swipe actions.
+- **Focus and hover**: buttons, icon buttons, FABs and toggles show the system hover effect, shaped like the control, on iPadOS with a pointer, on visionOS and as the focus effect on tvOS; on macOS and watchOS the focus ring follows the same shape. A `plain` text field draws its focus line on tvOS, where nothing else would show where focus is.
+- **Form rows**: each row is at least 52 pt high (44 pt plus 8, the height of a field in a row, growing with Dynamic Type), with 16 pt at the sides, and the rows of a section are divided by a 1 pt `.dsSeparator` line that starts at the row's text and stops 16 pt before the section's edge. A text button without a background or a border in a row, such as `dsTertiary`, drops its side padding, so its title lines up with the other rows' text, as in the kit and the system's `Form`; with Show Borders on it keeps its padding inside the outline. The Human Interface Guidelines and SwiftUI give no value for the side inset; the kit's 16 pt is used, where the system's `Form` leaves 20 pt.
+- **Form header and footer**: the header is body semibold in `.dsLabel.secondary`, or title 3 semibold in `.dsLabel` when `headerProminence(.increased)` is set; the footer is footnote in `.dsLabel.secondary`. Both are inset 16 pt, in line with the rows' text. A `DSFormStyle` section can't read `headerProminence(_:)` set on the `Section` itself, because SwiftUI only passes that value into the header's own views: set it on the whole form, or use `dsHeaderProminence(_:)` on the section, a container value the style reads (Apple's `SectionConfiguration.containerValues`).
 - **Unavailable form rows**: a row under `disabled(true)` draws its label and value in `.dsLabel.tertiary`, the label color the Human Interface Guidelines give for an unavailable item.
 - **Disclosure symbol**: the symbol of `DSLabeledContentStyle(disclosure:)` is body semibold, 16 pt after the value, as the kit draws it; the system's is a little smaller.
 - **Divider**: `DSDivider` is 1 pt thick, as the kit and the system's list separators are, where SwiftUI's `Divider` is one pixel. It follows its stack like `Divider`: horizontal in a vertical stack or alone, vertical in a horizontal stack.
-- **Button sizes on iOS**: small, medium and large buttons are drawn 28, 34 and 50 pt high with 10, 12 and 20 pt at the sides, and an icon button is a circle of the same height. The hit region stays at least 44 × 44 pt, as the Buttons guidelines ask: it reaches around a smaller shape without taking space in the layout, so leave enough room between buttons that sit close together. `customSize` on an icon button keeps the size it is given. Other platforms keep their sizes, from the platform's default control size.
+- **Button sizes on iOS**: small, medium and large buttons are drawn 28, 34 and 50 pt high with 10, 12 and 20 pt at the sides, and an icon button is a circle of the same height. The hit region stays at least 44 × 44 pt, as the Buttons guidelines ask: it reaches around a smaller shape without taking space in the layout, so leave enough room between buttons that sit close together. `diameter` on an icon button keeps the size it is given. Other platforms keep their sizes, from the platform's default control size.
 - **Button title**: a small button's title is subheadline (15 pt), and an icon button's symbol is subheadline, body and body; medium and large titles are body.
 - **Symbol and title**: a button's symbol sits 4 pt from its title. Set `labelIconToTitleSpacing(_:)` above the button to change it.
+- **Concentric buttons**: inside a button, SwiftUI draws a `ConcentricRectangle` with square corners and without its minimum radius (measured in the iOS 27.2 simulator, also with a plain SwiftUI `Button`), and `ButtonBorderShape` has no concentric shape. So a text button with `.concentric(minimum:)` is drawn with its minimum radius as a fixed radius; cards and fields keep the concentric shape.
 - **Glass symbols**: `dsGlassIcon` and `dsGlassFAB` draw their symbol in medium weight.
 - **Glass icon sizes on iOS**: a medium `dsGlassIcon` is a 44 pt circle with a body (17 pt) symbol, the kit's toolbar button. Small and large follow the kit's button heights, 34 and 50 pt, with subheadline and title 3 symbols, and the small one keeps a 44 pt hit region. Other platforms keep their sizes.
 - **Secondary button**: `dsSecondary` is a gray fill with accent text, as the kit draws it; the system's `.bordered` button uses a soft tint of the accent instead.
-- **Cards on a grouped background**: `dsCardAppearance(.grouped)` on a screen with `.dsGroupedBackground` fills every card below it with `.dsGroupedBackground.secondary`, as the kit draws grouped content. An appearance passed to `dsCard` still wins.
+- **Cards on a grouped background**: `dsCardAppearance(.grouped)` on a screen with `.dsGroupedBackground` fills every card below it with `.dsGroupedBackground.secondary`, as the kit draws grouped content. An appearance passed to `dsCard` still wins. `DSFormStyle` draws its sections with the grouped appearance unless `dsCardAppearance(_:)` sets another one above the form.
 
 ## The theme and Apple's UI kit
 

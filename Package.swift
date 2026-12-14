@@ -4,12 +4,12 @@ import PackageDescription
 let package = Package(
   name: "dsUIkit",
   platforms: [
-    .iOS(.v26),
-    .macOS(.v26),
-    .macCatalyst(.v26),
-    .tvOS(.v26),
-    .watchOS(.v26),
-    .visionOS(.v26)
+    .iOS(.v27),
+    .macOS(.v27),
+    .macCatalyst(.v27),
+    .tvOS(.v27),
+    .watchOS(.v27),
+    .visionOS(.v27)
   ],
   products: [
     .library(

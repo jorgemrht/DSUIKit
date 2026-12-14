@@ -25,7 +25,7 @@ public extension View {
     state: DSTextFieldState = .normal,
     errorAnnouncement: LocalizedStringResource? = nil,
     cornerStyle: DSCornerStyle? = nil,
-    appearance: DSTextFieldAppearance = .standard
+    appearance: DSTextFieldAppearance = .default
   ) -> some View {
     modifier(
       DSTextFieldModifier(
@@ -49,7 +49,7 @@ private struct DSTextFieldModifier: ViewModifier {
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
   @ScaledMetric(relativeTo: .body) private var compactHeight: CGFloat = .controlSizeS
-  @ScaledMetric(relativeTo: .body) private var regularHeight: CGFloat = .controlSizeS + .spacingXXS
+  @ScaledMetric(relativeTo: .body) private var regularHeight: CGFloat = .fieldHeight
 
   let variant: DSTextFieldVariant?
   let title: LocalizedStringResource?
@@ -77,7 +77,7 @@ private struct DSTextFieldModifier: ViewModifier {
       HStack(spacing: .spacingXXS) {
         if let systemSymbol {
           Image(systemSymbol: systemSymbol)
-            .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
+            .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
             .accessibilityHidden(true)
         }
 

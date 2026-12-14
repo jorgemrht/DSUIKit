@@ -4,13 +4,14 @@ import SwiftUI
 
 public struct DSTextArea: View {
   private let title: LocalizedStringResource?
-  private let placeholder: LocalizedStringResource
+  private let prompt: LocalizedStringResource
   private let message: LocalizedStringResource?
   private let state: DSTextFieldState
   private let errorAnnouncement: LocalizedStringResource?
   private let minHeight: CGFloat
   private let maxLength: Int?
   private let showsCharacterCount: Bool
+  private let characterCount: ((_ count: Int, _ maxLength: Int) -> LocalizedStringResource)?
   private let cornerStyle: DSCornerStyle?
   private let appearance: DSTextFieldAppearance
 
@@ -19,29 +20,32 @@ public struct DSTextArea: View {
   @Environment(\.locale) private var locale
   @Environment(\.dsFieldContext) private var fieldContext
   @FocusState private var isFocused: Bool
+  @ScaledMetric(relativeTo: .body) private var singleLineHeight: CGFloat = .fieldHeight
 
   public init(
     _ title: LocalizedStringResource? = nil,
     text: Binding<String>,
-    placeholder: LocalizedStringResource = "",
+    prompt: LocalizedStringResource = "",
     message: LocalizedStringResource? = nil,
     state: DSTextFieldState = .normal,
     errorAnnouncement: LocalizedStringResource? = nil,
     minHeight: CGFloat = 120,
     maxLength: Int? = nil,
     showsCharacterCount: Bool = false,
+    characterCount: ((_ count: Int, _ maxLength: Int) -> LocalizedStringResource)? = nil,
     cornerStyle: DSCornerStyle? = nil,
-    appearance: DSTextFieldAppearance = .standard
+    appearance: DSTextFieldAppearance = .default
   ) {
     self.title = title
     _text = text
-    self.placeholder = placeholder
+    self.prompt = prompt
     self.message = message
     self.state = state
     self.errorAnnouncement = errorAnnouncement
     self.minHeight = minHeight
     self.maxLength = maxLength
     self.showsCharacterCount = showsCharacterCount
+    self.characterCount = characterCount
     self.cornerStyle = cornerStyle
     self.appearance = appearance
   }
@@ -55,11 +59,12 @@ public struct DSTextArea: View {
       variant: .bordered,
       state: resolvedState,
       cornerStyle: cornerStyle,
+      capsuleRadius: singleLineHeight / 2,
       appearance: appearance
     ) {
       ZStack(alignment: .topLeading) {
         if text.isEmpty {
-          Text(placeholder)
+          Text(prompt)
             .font(.body)
             .foregroundStyle(appearance.placeholderColor(isEnabled: isEnabled))
             .padding(.top, .spacingXS)
@@ -76,7 +81,7 @@ public struct DSTextArea: View {
           .padding(.vertical, .spacingXXXS)
           .frame(minHeight: minHeight)
           .focused($isFocused)
-          .accessibilityLabel(title ?? placeholder, isEnabled: title != nil || !placeholder.key.isEmpty)
+          .accessibilityLabel(title ?? prompt, isEnabled: title != nil || !prompt.key.isEmpty)
           .onChange(of: text) { _, newValue in
             let limited = Self.limited(newValue, to: maxLength)
             if limited != newValue {
@@ -96,13 +101,20 @@ public struct DSTextArea: View {
         Spacer(minLength: .spacingXXS)
 
         if showsCharacterCount, let maxLength {
-          let number = IntegerFormatStyle<Int>.number.locale(locale)
-          Text(verbatim: "\(text.count.formatted(number))/\(maxLength.formatted(number))")
+          counter(maxLength: maxLength)
             .font(.caption)
             .foregroundStyle(appearance.supportColor(state: resolvedState, isEnabled: isEnabled))
         }
       }
     }
+  }
+
+  private func counter(maxLength: Int) -> Text {
+    if let characterCount {
+      return Text(characterCount(text.count, maxLength))
+    }
+    let number = IntegerFormatStyle<Int>.number.locale(locale)
+    return Text(verbatim: "\(text.count.formatted(number))/\(maxLength.formatted(number))")
   }
 
   static func limited(_ text: String, to maxLength: Int?) -> String {
@@ -120,7 +132,7 @@ public struct DSTextArea: View {
   @Previewable @State var text = ""
 
   DSThemePreview {
-    DSTextArea("Notes", text: $text, placeholder: "Write here", maxLength: 120, showsCharacterCount: true)
+    DSTextArea("Notes", text: $text, prompt: "Write here", maxLength: 120, showsCharacterCount: true)
   }
 }
 

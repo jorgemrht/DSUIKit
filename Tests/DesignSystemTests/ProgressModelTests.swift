@@ -43,26 +43,27 @@ struct ProgressModelTests {
     #expect(DSProgressMetrics(scale: 1, controlSize: controlSize).circularDiameter == diameter)
   }
 
-  @Test func `standard appearance uses the accent indicator on a fill track`() {
-    let standard = DSProgressAppearance.standard
-    #expect(described(standard.indicator) == "dsAccent")
-    #expect(described(standard.track) == "dsFill")
-    #expect(described(standard.label) == "dsLabel")
-    #expect(described(standard.value) == "dsLabel.secondary")
-    #expect(described(standard.spinner) == "dsLabel.secondary")
+  @Test func `default appearance uses the accent indicator on a fill track`() {
+    let defaultAppearance = DSProgressAppearance.default
+    #expect(described(defaultAppearance.indicator) == "dsAccent")
+    #expect(described(defaultAppearance.track) == "dsFill")
+    #expect(described(defaultAppearance.label) == "dsLabel")
+    #expect(described(defaultAppearance.value) == "dsLabel.secondary")
+    #expect(described(defaultAppearance.spinner) == "dsLabel.secondary")
   }
 
   @Test func `a progress tinted with a role keeps the role`() {
     let tinted = DSProgressAppearance.tinted(.dsSuccess)
     #expect(described(tinted.indicator) == "dsSuccess")
     #expect(described(tinted.spinner) == "dsSuccess")
+    #expect(described(tinted.spinnerLabel) == "dsLabel.secondary")
   }
 
   @Test(arguments: [
     (true, "dsLabel.secondary"),
     (false, "dsLabel")
   ])
-  func `the spinner label takes the spinner color`(isSpinner: Bool, expected: String) {
-    #expect(described(DSProgressAppearance.standard.labelColor(isSpinner: isSpinner)) == expected)
+  func `the spinner label is secondary even when the spinner is tinted`(isSpinner: Bool, expected: String) {
+    #expect(described(DSProgressAppearance.tinted(.dsSuccess).labelColor(isSpinner: isSpinner)) == expected)
   }
 }

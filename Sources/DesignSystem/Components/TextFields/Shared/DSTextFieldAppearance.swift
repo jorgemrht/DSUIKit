@@ -2,58 +2,58 @@ import SwiftUI
 
 public struct DSTextFieldAppearance: Sendable {
   public let text: DSAppearanceColor
-  public let prompt: DSAppearanceColor
+  public let accessory: DSAppearanceColor
   public let placeholder: DSAppearanceColor
   public let label: DSAppearanceColor
   public let helper: DSAppearanceColor
   public let container: DSAppearanceColor
-  public let outlinedContainer: DSAppearanceColor
+  public let borderedContainer: DSAppearanceColor
   public let indicator: DSAppearanceColor
   public let focusedIndicator: DSAppearanceColor
   public let error: DSAppearanceColor
   public let disabledContent: DSAppearanceColor
   public let disabledContainer: DSAppearanceColor
-  public let disabledFilledIndicator: DSAppearanceColor
-  public let disabledOutlinedIndicator: DSAppearanceColor
+  public let disabledTintedIndicator: DSAppearanceColor
+  public let disabledBorderedIndicator: DSAppearanceColor
 
   public init(
     text: some ShapeStyle,
-    prompt: some ShapeStyle,
+    accessory: some ShapeStyle,
     placeholder: some ShapeStyle = .dsPlaceholder,
     label: some ShapeStyle,
     helper: some ShapeStyle,
     container: some ShapeStyle,
-    outlinedContainer: some ShapeStyle = .dsGroupedBackground.secondary,
+    borderedContainer: some ShapeStyle = .dsGroupedBackground.secondary,
     indicator: some ShapeStyle,
     focusedIndicator: some ShapeStyle,
     error: some ShapeStyle,
     disabledContent: some ShapeStyle = .dsLabel.tertiary,
     disabledContainer: some ShapeStyle = .dsFill.quaternary,
-    disabledFilledIndicator: some ShapeStyle = .dsSeparator,
-    disabledOutlinedIndicator: some ShapeStyle = .dsSeparator
+    disabledTintedIndicator: some ShapeStyle = .dsSeparator,
+    disabledBorderedIndicator: some ShapeStyle = .dsSeparator
   ) {
     self.text = DSAppearanceColor(text)
-    self.prompt = DSAppearanceColor(prompt)
+    self.accessory = DSAppearanceColor(accessory)
     self.placeholder = DSAppearanceColor(placeholder)
     self.label = DSAppearanceColor(label)
     self.helper = DSAppearanceColor(helper)
     self.container = DSAppearanceColor(container)
-    self.outlinedContainer = DSAppearanceColor(outlinedContainer)
+    self.borderedContainer = DSAppearanceColor(borderedContainer)
     self.indicator = DSAppearanceColor(indicator)
     self.focusedIndicator = DSAppearanceColor(focusedIndicator)
     self.error = DSAppearanceColor(error)
     self.disabledContent = DSAppearanceColor(disabledContent)
     self.disabledContainer = DSAppearanceColor(disabledContainer)
-    self.disabledFilledIndicator = DSAppearanceColor(disabledFilledIndicator)
-    self.disabledOutlinedIndicator = DSAppearanceColor(disabledOutlinedIndicator)
+    self.disabledTintedIndicator = DSAppearanceColor(disabledTintedIndicator)
+    self.disabledBorderedIndicator = DSAppearanceColor(disabledBorderedIndicator)
   }
 
-  public static let standard = tinted(.dsAccent)
+  public static let `default` = tinted(.dsAccent)
 
   public static func tinted(_ color: some ShapeStyle) -> Self {
     Self(
       text: .dsLabel,
-      prompt: .dsLabel.secondary,
+      accessory: .dsLabel.secondary,
       label: .dsLabel.secondary,
       helper: .dsLabel.secondary,
       container: .dsFill.tertiary,
@@ -77,8 +77,8 @@ public struct DSTextFieldAppearance: Sendable {
     isEnabled ? text : disabledContent
   }
 
-  func promptColor(isEnabled: Bool) -> DSAppearanceColor {
-    isEnabled ? prompt : disabledContent
+  func accessoryColor(isEnabled: Bool) -> DSAppearanceColor {
+    isEnabled ? accessory : disabledContent
   }
 
   func placeholderColor(isEnabled: Bool) -> DSAppearanceColor {
@@ -99,9 +99,9 @@ public struct DSTextFieldAppearance: Sendable {
       case .plain:
         return .clear
       case .tinted, .underlined:
-        return disabledFilledIndicator
+        return disabledTintedIndicator
       case .bordered:
-        return disabledOutlinedIndicator
+        return disabledBorderedIndicator
       }
     }
 

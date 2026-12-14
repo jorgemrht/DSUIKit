@@ -1,16 +1,16 @@
 import Foundation
 
 public struct DSAppUpdate: Sendable {
-  public let force: Bool
+  public let isRequired: Bool
   public let url: URL
 
-  public init(force: Bool, url: URL) {
-    self.force = force
+  public init(isRequired: Bool, url: URL) {
+    self.isRequired = isRequired
     self.url = url
   }
 }
 
-public struct DSUpdateAppTexts: Sendable {
+public struct DSAppUpdateTexts: Sendable {
   public let title: LocalizedStringResource
   public let message: LocalizedStringResource
   public let updateButtonTitle: LocalizedStringResource

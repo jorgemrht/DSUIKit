@@ -13,6 +13,8 @@ struct ColorRoleRow: View {
       VStack(alignment: .leading, spacing: .spacingXXXXS) {
         Text(verbatim: role.path)
           .font(.body.monospaced())
+          .lineLimit(1)
+          .minimumScaleFactor(0.6)
           .foregroundStyle(.dsLabel)
         Text(role.detail(in: theme))
           .font(.caption)

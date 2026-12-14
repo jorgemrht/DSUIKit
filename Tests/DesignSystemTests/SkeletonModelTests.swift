@@ -16,7 +16,7 @@ struct SkeletonStateCase: CustomTestStringConvertible {
 struct SkeletonModelTests {
   @Test(arguments: [
     SkeletonStateCase(
-      appearance: .standard,
+      appearance: .default,
       isLoading: false,
       reduceMotion: false,
       expected: DSSkeletonVisualState(
@@ -42,7 +42,7 @@ struct SkeletonModelTests {
       )
     ),
     SkeletonStateCase(
-      appearance: .standard,
+      appearance: .default,
       isLoading: true,
       reduceMotion: false,
       expected: DSSkeletonVisualState(
@@ -68,7 +68,7 @@ struct SkeletonModelTests {
       )
     ),
     SkeletonStateCase(
-      appearance: .standard,
+      appearance: .default,
       isLoading: true,
       reduceMotion: true,
       expected: DSSkeletonVisualState(
@@ -81,8 +81,8 @@ struct SkeletonModelTests {
       )
     )
   ])
-  func `visual state follows loading and reduce motion`(testCase: SkeletonStateCase) {
-    let state = testCase.appearance.visualState(isLoading: testCase.isLoading, reduceMotion: testCase.reduceMotion)
-    #expect(state == testCase.expected)
+  func `visual state follows loading and reduce motion`(scenario: SkeletonStateCase) {
+    let state = scenario.appearance.visualState(isLoading: scenario.isLoading, reduceMotion: scenario.reduceMotion)
+    #expect(state == scenario.expected)
   }
 }

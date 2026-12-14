@@ -1,10 +1,5 @@
 import SwiftUI
 
-enum DSRoleValue {
-  case style(DSThemeStyle)
-  case color(Color)
-}
-
 extension DSColorTheme {
   func value(for role: DSColorRole) -> DSRoleValue {
     switch role {

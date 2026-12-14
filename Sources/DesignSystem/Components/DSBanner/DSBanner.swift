@@ -3,18 +3,18 @@ import SwiftUI
 public struct DSBanner: View {
   private let message: LocalizedStringResource
   private let systemSymbol: DSSystemSymbol?
-  private let style: DSBannerStyle
+  private let variant: DSBannerVariant
   private let onDismiss: (@MainActor () -> Void)?
 
   public init(
     _ message: LocalizedStringResource,
+    variant: DSBannerVariant,
     systemSymbol: DSSystemSymbol? = nil,
-    style: DSBannerStyle,
     onDismiss: (@MainActor () -> Void)? = nil
   ) {
     self.message = message
     self.systemSymbol = systemSymbol
-    self.style = style
+    self.variant = variant
     self.onDismiss = onDismiss
   }
 
@@ -22,7 +22,7 @@ public struct DSBanner: View {
     HStack(spacing: .spacingXXS) {
       if let systemSymbol {
         Image(systemSymbol: systemSymbol)
-          .foregroundStyle(style.symbol)
+          .foregroundStyle(variant.symbol)
           .accessibilityHidden(true)
       }
       Text(message)
@@ -36,7 +36,7 @@ public struct DSBanner: View {
           .padding(.trailing, .spacingXS)
       }
     }
-    .dsBannerStyle(style)
+    .dsBanner(variant)
   }
 
   private var isDismissible: Bool {
@@ -47,9 +47,9 @@ public struct DSBanner: View {
   private func dismissButton(_ action: @escaping @MainActor () -> Void) -> some View {
     let button = Button(role: .close, action: action)
     #if os(visionOS)
-    button.buttonStyle(.dsIcon(prominence: .plain, size: .small, appearance: .plain(style.foreground)))
+    button.buttonStyle(.dsIcon(prominence: .plain, size: .small, appearance: .plain(variant.foreground)))
     #else
-    button.buttonStyle(.dsGlassIcon(size: .small, appearance: .plain(style.foreground)))
+    button.buttonStyle(.dsGlassIcon(size: .small, appearance: .plain(variant.foreground)))
     #endif
   }
 }
@@ -77,7 +77,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
 #Preview("Success") {
   DSThemePreview {
     BannerPreviewScreen {
-      DSBanner("Changes saved", systemSymbol: .success, style: .success)
+      DSBanner("Changes saved", variant: .success, systemSymbol: .success)
     }
   }
 }
@@ -85,7 +85,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
 #Preview("Warning") {
   DSThemePreview {
     BannerPreviewScreen {
-      DSBanner("Session about to expire", systemSymbol: .warning, style: .warning)
+      DSBanner("Session about to expire", variant: .warning, systemSymbol: .warning)
     }
   }
 }
@@ -95,8 +95,8 @@ private struct BannerPreviewScreen<Banner: View>: View {
     BannerPreviewScreen {
       DSBanner(
         "No connection",
-        systemSymbol: .offline,
-        style: .error
+        variant: .error,
+        systemSymbol: .offline
       ) {}
     }
   }
@@ -105,7 +105,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
 #Preview("Info") {
   DSThemePreview {
     BannerPreviewScreen {
-      DSBanner("Version 2.0 available", systemSymbol: .info, style: .info)
+      DSBanner("Version 2.0 available", variant: .info, systemSymbol: .info)
     }
   }
 }

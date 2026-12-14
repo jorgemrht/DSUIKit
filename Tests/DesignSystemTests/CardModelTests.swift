@@ -5,31 +5,31 @@ import Testing
 struct CardVariantCase {
   let variant: DSCardVariant
   let container: String
-  let outline: String?
+  let border: String?
   let hasShadow: Bool
 }
 
 struct CardModelTests {
-  private let standard = DSCardAppearance.standard
+  private let defaultAppearance = DSCardAppearance.default
 
   @Test func `variants list every case`() {
-    #expect(DSCardVariant.allCases == [.filled, .elevated, .outlined])
+    #expect(DSCardVariant.allCases == [.filled, .elevated, .bordered])
   }
 
   @Test(arguments: [
-    CardVariantCase(variant: .filled, container: "dsBackground.secondary", outline: nil, hasShadow: false),
-    CardVariantCase(variant: .elevated, container: "dsGroupedBackground.secondary", outline: nil, hasShadow: true),
+    CardVariantCase(variant: .filled, container: "dsBackground.secondary", border: nil, hasShadow: false),
+    CardVariantCase(variant: .elevated, container: "dsGroupedBackground.secondary", border: nil, hasShadow: true),
     CardVariantCase(
-      variant: .outlined,
+      variant: .bordered,
       container: "dsGroupedBackground.secondary",
-      outline: "dsSeparator",
+      border: "dsSeparator",
       hasShadow: false
     )
   ])
-  func `standard appearance paints each variant with its roles`(scenario: CardVariantCase) {
-    #expect(described(standard.containerColor(for: scenario.variant)) == scenario.container)
-    #expect(standard.outlineColor(for: scenario.variant).map(described) == scenario.outline)
-    #expect((standard.shadow(for: scenario.variant) != nil) == scenario.hasShadow)
+  func `default appearance paints each variant with its roles`(scenario: CardVariantCase) {
+    #expect(described(defaultAppearance.containerColor(for: scenario.variant)) == scenario.container)
+    #expect(defaultAppearance.borderColor(for: scenario.variant).map(described) == scenario.border)
+    #expect((defaultAppearance.shadow(for: scenario.variant) != nil) == scenario.hasShadow)
   }
 
   @Test func `the raised shadow is the loading card shadow`() {
@@ -50,13 +50,16 @@ struct CardModelTests {
     #expect(EnvironmentValues().dsCardVariant == .filled)
   }
 
-  @Test func `the inherited appearance is the standard one by default`() {
-    let appearance = EnvironmentValues().dsCardAppearance
-    #expect(described(appearance.filledContainer) == "dsBackground.secondary")
+  @Test func `no card appearance is inherited by default`() {
+    #expect(EnvironmentValues().dsCardAppearance == nil)
+  }
+
+  @Test func `a card without an appearance is filled with the secondary background`() {
+    #expect(described(DSCardAppearance.default.filledContainer) == "dsBackground.secondary")
   }
 
   @Test func `the grouped appearance fills cards with the grouped background`() {
     #expect(described(DSCardAppearance.grouped.filledContainer) == "dsGroupedBackground.secondary")
-    #expect(described(DSFormStyle.section.filledContainer) == "dsGroupedBackground.secondary")
+    #expect(described(DSFormStyle.sectionAppearance.filledContainer) == "dsGroupedBackground.secondary")
   }
 }

@@ -4,7 +4,7 @@ struct DSButtonSurface<SurfaceShape: Shape>: ViewModifier {
   let visualState: DSButtonVisualState
   let shape: SurfaceShape
   var shadow: DSShadow?
-  var base: DSAppearanceColor?
+  var underlay: DSAppearanceColor?
 
   func body(content: Content) -> some View {
     content
@@ -12,8 +12,8 @@ struct DSButtonSurface<SurfaceShape: Shape>: ViewModifier {
         shape.fill(visualState.background)
       }
       .background {
-        if let base {
-          shape.fill(base)
+        if let underlay {
+          shape.fill(underlay)
         }
       }
       .overlay {
@@ -22,6 +22,7 @@ struct DSButtonSurface<SurfaceShape: Shape>: ViewModifier {
       }
       .clipShape(shape)
       .contentShape(shape)
+      .dsFocusEffect(shape)
       .dsShadow(shadow)
   }
 }

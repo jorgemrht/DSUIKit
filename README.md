@@ -3,11 +3,11 @@
 A SwiftUI design system for Apple platforms: themed components, a color theme built on Apple's own color hierarchy, and tokens for spacing, size, shape and opacity. Every component follows Apple's own patterns (styles, modifiers and environment values), so it reads like SwiftUI.
 
 ![Designed for Swift 6.4 and later](https://img.shields.io/badge/Swift-6.4%2B-F05138?logo=swift&logoColor=white)
-![Designed for iOS 26 and later](https://img.shields.io/badge/iOS-26%2B-27ae60)
-![Designed for macOS 26 and later](https://img.shields.io/badge/macOS-26%2B-2980b9)
-![Designed for tvOS 26 and later](https://img.shields.io/badge/tvOS-26%2B-8e44ad)
-![Designed for visionOS 26 and later](https://img.shields.io/badge/visionOS-26%2B-e67e22)
-![Designed for watchOS 26 and later](https://img.shields.io/badge/watchOS-26%2B-c0392b)
+![Designed for iOS 27 and later](https://img.shields.io/badge/iOS-27%2B-27ae60)
+![Designed for macOS 27 and later](https://img.shields.io/badge/macOS-27%2B-2980b9)
+![Designed for tvOS 27 and later](https://img.shields.io/badge/tvOS-27%2B-8e44ad)
+![Designed for visionOS 27 and later](https://img.shields.io/badge/visionOS-27%2B-e67e22)
+![Designed for watchOS 27 and later](https://img.shields.io/badge/watchOS-27%2B-c0392b)
 ![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange)
 ![License Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-green)
 [![Contact @jorgemrht](https://img.shields.io/badge/Contact-@jorgemrht-95a5a6)](https://github.com/jorgemrht)
@@ -37,11 +37,11 @@ A SwiftUI design system for Apple platforms: themed components, a color theme bu
 
 | Platform | Minimum | Swift | Installation |
 | --- | --- | --- | --- |
-| iOS, iPadOS, Mac Catalyst | 26 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
-| macOS | 26 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
-| tvOS, watchOS, visionOS | 26 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
+| iOS, iPadOS, Mac Catalyst | 27 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
+| macOS | 27 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
+| tvOS, watchOS, visionOS | 27 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
 
-The library targets version 26 of every platform it supports. It does not need version 27 of any operating system. It is written in Swift 6.4, which is the toolchain that builds the package.
+The library targets version 27 of every platform it supports, and nothing in it is written for an older system. It is written in Swift 6.4, which is the toolchain that builds the package.
 
 ## Installation
 
@@ -61,7 +61,7 @@ Every name uses the `DS` or `ds` prefix. Styles apply with the matching SwiftUI 
 | Component | What it is | Options |
 | --- | --- | --- |
 | `dsPrimary`, `dsSecondary`, `dsBordered`, `dsTertiary` | Text buttons, one per emphasis level | size (small, medium, large), corner style, appearance; the `.destructive` role switches to the error colors |
-| `dsIcon`, `DSIconButton` | Icon-only button | prominence (plain, bordered, primary), size, custom size and font, appearance; the `.destructive` role switches to the error colors |
+| `dsIcon`, `DSIconButton` | Icon-only button | prominence (plain, secondary, primary), size, diameter and font, appearance; the `.destructive` role switches to the error colors |
 | `dsFAB` | Floating action button | variant (primary, secondary or tertiary container), size, shadow, appearance |
 | `dsGlassIcon`, `dsGlassFAB` | Liquid Glass versions of icon and FAB | prominence or variant, size, appearance; the `.destructive` role switches the icon to the error colors |
 | `DSGlassButtonGroup` | Groups glass buttons so they merge and morph | spacing |
@@ -73,8 +73,8 @@ Text buttons follow `controlSize` and `buttonSizing`. On iOS, buttons are drawn 
 | Component | What it is | Options |
 | --- | --- | --- |
 | `dsTextField`, `dsTextFieldVariant` | Look of a `TextField` or `SecureField`, applied to the field itself | variant (plain, tinted, bordered, underlined), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
-| `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system image, button, text |
-| `DSTextArea` | Multi-line input | minimum height, maximum length, character count, state, corner style, appearance |
+| `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system symbol, button, text |
+| `DSTextArea` | Multi-line input | prompt, minimum height, maximum length, character count, state, corner style, appearance |
 | `dsSwitch`, `dsCheckbox` | Toggle styles | appearance |
 
 Field state is `normal`, `focused` or `error`.
@@ -102,18 +102,18 @@ Validation rules come from the app. The library runs them and shows the result u
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `DSBanner` | Message anchored to an edge | style (success, warning, error, info), system symbol, optional dismiss |
-| `dsBannerStyle` | The banner look for any view | style |
+| `DSBanner` | Message anchored to an edge | variant (success, warning, error, info), system symbol, optional dismiss |
+| `dsBanner` | The banner look for any view | variant |
 | `dsCircular`, `dsLinear` | Progress styles, determinate or indeterminate | appearance |
 | `dsLoading` | Blocks a screen with a progress card | optional message |
 | `dsSkeleton` | Turns the view into its own loading placeholder | appearance |
-| `dsUpdateApp`, `DSUpdateAppView` | Optional or forced app update prompt | texts, system symbol, actions |
+| `dsAppUpdate`, `DSAppUpdateView` | Optional or forced app update prompt | texts, system symbol, actions |
 
 ### Layout and content
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, outlined), corner style, padding, appearance |
+| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered), corner style, padding, appearance |
 | `dsLabel` | Label style | icon edge (leading or trailing), spacing |
 | `DSDivider` | Divider in the theme separator role | color (any shape style) |
 | `DSLoadMoreRow` | Last row of a paginated list | loading state, load action |
@@ -149,7 +149,7 @@ extension DSTheme {
 }
 
 ContentView()
-  .designSystemTheme(.brand)
+  .dsTheme(.brand)
 ```
 
 Declare a theme once, as a `static let`, and never build it inside `body`: SwiftUI compares the theme in the environment field by field, and a theme built again on every update makes every view that reads it update too.
@@ -173,7 +173,7 @@ The full guide, with every role, what each component uses, contrast and the two 
 
 | Convention | How it works |
 | --- | --- |
-| Appearance | Toggles, progress, cards, text fields and skeletons have `.standard` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. Buttons have presets such as `.outlined(_:)`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
+| Appearance | Toggles, progress, cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. Buttons have presets such as `.bordered(_:)`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
 | Corner style | `dsCornerStyle(_:)` on a container changes text buttons, fields, text areas and cards below it. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to `dsCard` always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |

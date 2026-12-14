@@ -98,7 +98,7 @@ struct FormValidationTests {
     let validRule = DSValidation<String> { _ in .valid }
 
     for field in TestField.allCases {
-      validation.validate(field, "", using: invalid.contains(field) ? invalidRule : validRule)
+      validation.validate(field, value: "", using: invalid.contains(field) ? invalidRule : validRule)
     }
     return validation
   }
@@ -109,10 +109,10 @@ struct FormValidationTests {
     var validation = DSFormValidation<TestField>()
     let rule = DSValidation<String> { $0.isEmpty ? .invalid("Required") : .valid }
 
-    validation.validate(.name, "", using: rule)
+    validation.validate(.name, value: "", using: rule)
     #expect(validation[.name] == .invalid("Required"))
 
-    validation.validate(.name, "Ana", using: rule)
+    validation.validate(.name, value: "Ana", using: rule)
     #expect(validation[.name] == .valid)
   }
 
@@ -121,8 +121,8 @@ struct FormValidationTests {
   func `resetting clears one field or all of them`() {
     var validation = DSFormValidation<TestField>()
     let invalid = DSValidation<String> { _ in .invalid("Invalid") }
-    validation.validate(.name, "", using: invalid)
-    validation.validate(.email, "", using: invalid)
+    validation.validate(.name, value: "", using: invalid)
+    validation.validate(.email, value: "", using: invalid)
 
     validation.reset(.name)
     #expect(validation[.name] == nil)

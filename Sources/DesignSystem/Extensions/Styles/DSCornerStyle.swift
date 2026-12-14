@@ -22,6 +22,13 @@ extension DSCornerStyle {
     case let .concentric(minimum): AnyShape(ConcentricRectangle(minimumRadius: minimum))
     }
   }
+
+  var buttonShape: AnyShape {
+    switch self {
+    case let .concentric(minimum): AnyShape(RoundedRectangle(cornerRadius: minimum))
+    default: shape
+    }
+  }
 }
 
 public extension EnvironmentValues {

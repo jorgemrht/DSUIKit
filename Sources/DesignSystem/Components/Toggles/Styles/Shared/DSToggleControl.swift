@@ -117,25 +117,46 @@ struct DSCheckboxControl: View {
   let state: DSToggleControlState
 
   var body: some View {
-    let side = CGFloat.iconSizeM * state.scale
+    let metrics = DSCheckboxMetrics(scale: state.scale)
+    let border = DSCheckboxMetrics.borderWidth
 
     RoundedRectangle(cornerRadius: .cornerRadiusXS)
       .fill(state.isOn ? state.track : .clear)
       .overlay {
-        RoundedRectangle(cornerRadius: .cornerRadiusXS).strokeBorder(state.isOn ? .clear : state.track, lineWidth: 2)
-        RoundedRectangle(cornerRadius: .cornerRadiusXS).strokeBorder(state.outline, lineWidth: 2)
+        RoundedRectangle(cornerRadius: .cornerRadiusXS).strokeBorder(
+          state.isOn ? .clear : state.track,
+          lineWidth: border
+        )
+        RoundedRectangle(cornerRadius: .cornerRadiusXS).strokeBorder(state.outline, lineWidth: border)
       }
       .overlay {
         DSCheckmark()
           .trim(from: 0, to: state.isOn ? 1 : 0)
-          .stroke(state.checkmark, style: StrokeStyle(lineWidth: 2 * state.scale, lineCap: .round, lineJoin: .round))
-          .padding(side * 0.22)
+          .stroke(
+            state.checkmark,
+            style: StrokeStyle(lineWidth: metrics.checkmarkWidth, lineCap: .round, lineJoin: .round)
+          )
+          .padding(metrics.side * 0.22)
       }
-      .frame(width: side, height: side)
+      .frame(width: metrics.side, height: metrics.side)
       .compositingGroup()
       .opacity(state.opacity)
       .accessibilityHidden(true)
   }
+}
+
+struct DSCheckboxMetrics {
+  let scale: CGFloat
+
+  var side: CGFloat {
+    22 * scale
+  }
+
+  var checkmarkWidth: CGFloat {
+    2 * scale
+  }
+
+  static let borderWidth: CGFloat = 1.5
 }
 
 struct DSCheckmark: Shape {

@@ -1,9 +1,9 @@
 import SwiftUI
 
 public struct DSButtonAppearance: Sendable {
-  public static let disabledForeground = DSAppearanceColor(.dsLabel.tertiary)
-  public static let disabledBackground = DSAppearanceColor(.dsFill.quaternary)
-  public static let disabledBorder = DSAppearanceColor(.dsSeparator)
+  public static let defaultDisabledForeground = DSAppearanceColor(.dsLabel.tertiary)
+  public static let defaultDisabledBackground = DSAppearanceColor(.dsFill.quaternary)
+  public static let defaultDisabledBorder = DSAppearanceColor(.dsSeparator)
 
   public let foreground: DSAppearanceColor
   public let pressedForeground: DSAppearanceColor?
@@ -17,13 +17,13 @@ public struct DSButtonAppearance: Sendable {
 
   public init(
     foreground: some ShapeStyle,
-    pressedForeground: any ShapeStyle? = nil,
     background: any ShapeStyle?,
-    border: any ShapeStyle? = nil,
     pressedOverlay: some ShapeStyle,
+    pressedForeground: any ShapeStyle? = nil,
+    border: any ShapeStyle? = nil,
     pressedOverlayOpacity: Double = .opacityPressedOverlay,
-    disabledForeground: some ShapeStyle = Self.disabledForeground,
-    disabledBackground: any ShapeStyle? = Self.disabledBackground,
+    disabledForeground: some ShapeStyle = Self.defaultDisabledForeground,
+    disabledBackground: any ShapeStyle? = Self.defaultDisabledBackground,
     disabledBorder: any ShapeStyle? = nil
   ) {
     self.foreground = DSAppearanceColor(foreground)

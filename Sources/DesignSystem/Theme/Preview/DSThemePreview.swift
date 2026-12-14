@@ -21,7 +21,7 @@ struct DSThemePreview<Content: View>: View {
     .padding(.spacingS)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .background(.dsBackground)
-    .designSystemTheme(theme)
+    .dsTheme(theme)
   }
 }
 #endif

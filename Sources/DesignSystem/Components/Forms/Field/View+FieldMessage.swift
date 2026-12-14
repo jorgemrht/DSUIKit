@@ -1,7 +1,7 @@
 import SwiftUI
 
 public extension View {
-  func dsFieldMessage(_ result: DSValidationResult?, appearance: DSTextFieldAppearance = .standard) -> some View {
+  func dsFieldMessage(_ result: DSValidationResult?, appearance: DSTextFieldAppearance = .default) -> some View {
     VStack(alignment: .leading, spacing: .spacingXXXS) {
       self
 

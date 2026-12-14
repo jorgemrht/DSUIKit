@@ -16,7 +16,7 @@ public struct DSProgressViewStyle: ProgressViewStyle {
 
 public extension ProgressViewStyle where Self == DSProgressViewStyle {
   static var dsCircular: Self {
-    .init(variant: .circular, appearance: .standard)
+    .init(variant: .circular, appearance: .default)
   }
 
   static func dsCircular(appearance: DSProgressAppearance) -> Self {
@@ -24,7 +24,7 @@ public extension ProgressViewStyle where Self == DSProgressViewStyle {
   }
 
   static var dsLinear: Self {
-    .init(variant: .linear, appearance: .standard)
+    .init(variant: .linear, appearance: .default)
   }
 
   static func dsLinear(appearance: DSProgressAppearance) -> Self {

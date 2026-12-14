@@ -1,16 +1,16 @@
 import SwiftUI
 
-public struct DSFABButtonStyle: ButtonStyle {
+public struct DSFABStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled
   @Environment(\.accessibilityShowBorders) private var showsBorders
 
-  private let variant: DSFABButtonVariant
+  private let variant: DSFABVariant
   private let size: DSButtonSize?
   private let shadow: DSShadow?
   private let appearance: DSButtonAppearance?
 
   public init(
-    variant: DSFABButtonVariant = .primaryContainer,
+    variant: DSFABVariant = .primaryContainer,
     size: DSButtonSize? = nil,
     shadow: DSShadow? = .floating,
     appearance: DSButtonAppearance? = nil
@@ -40,23 +40,23 @@ public struct DSFABButtonStyle: ButtonStyle {
         visualState: visualState,
         shape: Circle(),
         shadow: isEnabled ? shadow : nil,
-        base: Self.base
+        underlay: Self.underlay
       )
     )
   }
 }
 
-extension DSFABButtonStyle {
-  static let base = DSAppearanceColor(.dsBackground)
+extension DSFABStyle {
+  static let underlay = DSAppearanceColor(.dsBackground)
 }
 
-public extension ButtonStyle where Self == DSFABButtonStyle {
+public extension ButtonStyle where Self == DSFABStyle {
   static var dsFAB: Self {
     .init()
   }
 
   static func dsFAB(
-    variant: DSFABButtonVariant = .primaryContainer,
+    variant: DSFABVariant = .primaryContainer,
     size: DSButtonSize? = nil,
     shadow: DSShadow? = .floating,
     appearance: DSButtonAppearance? = nil

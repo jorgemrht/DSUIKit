@@ -4,125 +4,201 @@ import SwiftUI
 struct ButtonsShowcase: View {
   var body: some View {
     ShowcasePage {
-      ShowcaseGroup(title: .buttonsGroupHierarchies) {
-        Button(.buttonsPrimary) {}.buttonStyle(.dsPrimary)
-        Button(.buttonsSecondary) {}.buttonStyle(.dsSecondary)
-        Button(.buttonsBordered) {}.buttonStyle(.dsBordered)
-        Button(.buttonsTertiary) {}.buttonStyle(.dsTertiary)
-      }
+      hierarchies
+      appearances
+      shapes
+      sizing
+      symbolsAndStates
+    }
+  }
 
-      ShowcaseGroup(title: .buttonsGroupDestructiveRole) {
+  @ViewBuilder
+  private var hierarchies: some View {
+    ShowcaseGroup(title: .buttonsGroupHierarchies) {
+      Button(.buttonsPrimary) {}.buttonStyle(.dsPrimary)
+      Button(.buttonsSecondary) {}.buttonStyle(.dsSecondary)
+      Button(.buttonsBordered) {}.buttonStyle(.dsBordered)
+      Button(.buttonsTertiary) {}.buttonStyle(.dsTertiary)
+    }
+
+    ShowcaseGroup(title: .buttonsGroupDestructiveRole) {
+      ShowcaseOption(title: .buttonsPrimary, alignment: .leading) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsPrimary)
+      }
+      ShowcaseOption(title: .buttonsSecondary, alignment: .leading) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsSecondary)
+      }
+      ShowcaseOption(title: .buttonsBordered, alignment: .leading) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsBordered)
+      }
+      ShowcaseOption(title: .buttonsTertiary, alignment: .leading) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsTertiary)
       }
+    }
+  }
 
-      ShowcaseGroup(title: .buttonsGroupCornerStyle) {
-        Button(.buttonsCapsule) {}.buttonStyle(.dsPrimary)
-        Button(.buttonsFixed) {}.buttonStyle(.dsPrimary(cornerStyle: .fixed(.cornerRadiusM)))
-        VStack {
-          Button(.buttonsConcentric) {}
-            .buttonStyle(.dsPrimary(cornerStyle: .concentric(minimum: .cornerRadiusS)))
-            .buttonSizing(.flexible)
-        }
-        .padding(.spacingXS)
-        .background(.dsBackground.secondary, in: .rect(cornerRadius: .cornerRadiusXL))
-        .containerShape(.rect(cornerRadius: .cornerRadiusXL))
+  @ViewBuilder
+  private var appearances: some View {
+    ShowcaseGroup(title: .buttonsGroupAppearancePresets) {
+      ForEach(ButtonAppearancePreset.allCases) { preset in
+        Button(preset.title) {}.buttonStyle(.dsPrimary(appearance: preset.appearance))
       }
+    }
 
-      ShowcaseGroup(title: .buttonsGroupSizes) {
-        Button(.buttonsSmall) {}.buttonStyle(.dsPrimary(size: .small))
-        Button(.buttonsMedium) {}.buttonStyle(.dsPrimary(size: .medium))
-        Button(.buttonsLarge) {}.buttonStyle(.dsPrimary(size: .large))
-      }
+    ShowcaseGroup(title: .buttonsGroupAppearanceFactories) {
+      Button(.buttonsAppearanceFilled) {}
+        .buttonStyle(.dsPrimary(appearance: .filled(.dsSuccess, foreground: .dsSuccess.prominentLabel)))
+      Button(.buttonsAppearanceBordered) {}
+        .buttonStyle(.dsBordered(appearance: .bordered(.dsWarning, border: .dsWarning)))
+      Button(.buttonsAppearanceContainer) {}
+        .buttonStyle(.dsPrimary(appearance: .filled(.dsInfo.background, foreground: .dsInfo.label)))
+      Button(.buttonsAppearanceText) {}
+        .buttonStyle(.dsTertiary(appearance: .text(.dsSecondaryAccent)))
+      Button(.buttonsAppearancePlain) {}
+        .buttonStyle(.dsTertiary(appearance: .plain(.dsTertiaryAccent)))
+    }
 
-      ShowcaseGroup(title: .buttonsGroupFullWidth) {
-        Button(.buttonsContinue) {}.buttonStyle(.dsPrimary)
-          .buttonSizing(.flexible)
-        Button(.buttonsWithIcon, systemSymbol: .checkmark) {}.buttonStyle(.dsBordered)
-          .buttonSizing(.flexible)
-      }
+    ShowcaseGroup(title: .buttonsGroupCustomAppearance) {
+      Button(.buttonsCustomEnabled) {}
+        .buttonStyle(.dsPrimary(appearance: .showcaseCustom))
+      Button(.buttonsCustomDisabled) {}
+        .buttonStyle(.dsPrimary(appearance: .showcaseCustom))
+        .disabled(true)
+      Button(.buttonsCustomWithoutBackground) {}
+        .buttonStyle(.dsPrimary(appearance: .showcaseCustomWithoutBackground))
+    }
+  }
 
-      ShowcaseGroup(title: .buttonsGroupDisabled) {
-        Button(.buttonsPrimary) {}.buttonStyle(.dsPrimary).disabled(true)
-        Button(.buttonsBordered) {}.buttonStyle(.dsBordered).disabled(true)
-        Button(.buttonsTertiary) {}.buttonStyle(.dsTertiary).disabled(true)
+  @ViewBuilder
+  private var shapes: some View {
+    ShowcaseGroup(title: .buttonsGroupCornerStyle) {
+      Button(.buttonsCapsule) {}.buttonStyle(.dsPrimary)
+      Button(.buttonsFixed) {}.buttonStyle(.dsPrimary(cornerStyle: .fixed(.cornerRadiusM)))
+      Button(.buttonsConcentric) {}.buttonStyle(.dsPrimary(cornerStyle: .concentric(minimum: .cornerRadiusS)))
+    }
+
+    ShowcaseGroup(title: .buttonsGroupInheritedCornerStyle) {
+      VStack(alignment: .leading, spacing: .spacingXXS) {
+        Button(.buttonsPrimary) {}.buttonStyle(.dsPrimary)
+        Button(.buttonsBordered) {}.buttonStyle(.dsBordered)
       }
+      .dsCornerStyle(.fixed(.cornerRadiusXS))
+    }
+  }
+
+  @ViewBuilder
+  private var sizing: some View {
+    ShowcaseGroup(title: .buttonsGroupSizes) {
+      ForEach(DSButtonSize.allCases, id: \.self) { size in
+        Button(size.title) {}.buttonStyle(.dsPrimary(size: size))
+      }
+    }
+
+    ShowcaseGroup(title: .buttonsGroupControlSize) {
+      ForEach(ShowcaseControlSize.allCases) { size in
+        Button(size.title) {}
+          .buttonStyle(.dsPrimary)
+          .controlSize(size.controlSize)
+      }
+    }
+
+    ShowcaseGroup(title: .buttonsGroupFullWidth) {
+      Button(.buttonsContinue) {}.buttonStyle(.dsPrimary)
+        .buttonSizing(.flexible)
+      Button(.buttonsWithIcon, systemSymbol: .checkmark) {}.buttonStyle(.dsBordered)
+        .buttonSizing(.flexible)
+    }
+  }
+
+  @ViewBuilder
+  private var symbolsAndStates: some View {
+    ShowcaseGroup(title: .buttonsGroupSymbol) {
+      Button(.buttonsWithIcon, systemSymbol: .checkmark) {}.buttonStyle(.dsPrimary)
+      Button(.buttonsWiderIconSpacing, systemSymbol: .checkmark) {}
+        .buttonStyle(.dsSecondary)
+        .labelIconToTitleSpacing(.spacingS)
+    }
+
+    ShowcaseGroup(title: .buttonsGroupDisabled) {
+      Button(.buttonsPrimary) {}.buttonStyle(.dsPrimary).disabled(true)
+      Button(.buttonsSecondary) {}.buttonStyle(.dsSecondary).disabled(true)
+      Button(.buttonsBordered) {}.buttonStyle(.dsBordered).disabled(true)
+      Button(.buttonsTertiary) {}.buttonStyle(.dsTertiary).disabled(true)
     }
   }
 }
 
-struct IconAndFABShowcase: View {
-  var body: some View {
-    ShowcasePage {
-      ShowcaseGroup(title: .iconButtonsGroupIconButton) {
-        HStack(spacing: .spacingS) {
-          DSIconButton(.iconButtonsSearch, systemSymbol: .search) {}
-          DSIconButton(.iconButtonsSearch, systemSymbol: .search, prominence: .bordered) {}
-          DSIconButton(.iconButtonsSearch, systemSymbol: .search, prominence: .primary) {}
-          DSIconButton(.iconButtonsSearch, systemSymbol: .search, isEnabled: false) {}
-        }
-      }
+private enum ButtonAppearancePreset: CaseIterable, Identifiable {
+  case primary
+  case secondary
+  case bordered
+  case tertiary
+  case plain
+  case primaryContainer
+  case secondaryContainer
+  case tertiaryContainer
+  case destructivePrimary
+  case destructiveSecondary
+  case destructiveBordered
+  case destructiveTertiary
 
-      ShowcaseGroup(title: .iconButtonsGroupIconButtonSizes) {
-        HStack(spacing: .spacingS) {
-          Button(role: .close) {}.buttonStyle(.dsIcon(prominence: .bordered, size: .small))
-          Button(role: .close) {}.buttonStyle(.dsIcon(prominence: .bordered, size: .medium))
-          Button(role: .close) {}.buttonStyle(.dsIcon(prominence: .bordered, size: .large))
-        }
-      }
+  var id: Self {
+    self
+  }
 
-      ShowcaseGroup(title: .iconButtonsGroupFab) {
-        HStack(spacing: .spacingS) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB)
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(variant: .secondaryContainer))
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(variant: .tertiaryContainer))
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB).disabled(true)
-        }
-      }
+  var title: LocalizedStringResource {
+    switch self {
+    case .primary: .buttonsPresetPrimary
+    case .secondary: .buttonsPresetSecondary
+    case .bordered: .buttonsPresetBordered
+    case .tertiary: .buttonsPresetTertiary
+    case .plain: .buttonsPresetPlain
+    case .primaryContainer: .buttonsPresetPrimaryContainer
+    case .secondaryContainer: .buttonsPresetSecondaryContainer
+    case .tertiaryContainer: .buttonsPresetTertiaryContainer
+    case .destructivePrimary: .buttonsPresetDestructivePrimary
+    case .destructiveSecondary: .buttonsPresetDestructiveSecondary
+    case .destructiveBordered: .buttonsPresetDestructiveBordered
+    case .destructiveTertiary: .buttonsPresetDestructiveTertiary
+    }
+  }
 
-      ShowcaseGroup(title: .iconButtonsGroupFabSizes) {
-        HStack(spacing: .spacingS) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(size: .small))
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(size: .medium))
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(size: .large))
-        }
-      }
+  var appearance: DSButtonAppearance {
+    switch self {
+    case .primary: .primary
+    case .secondary: .secondary
+    case .bordered: .bordered
+    case .tertiary: .tertiary
+    case .plain: .plain
+    case .primaryContainer: .primaryContainer
+    case .secondaryContainer: .secondaryContainer
+    case .tertiaryContainer: .tertiaryContainer
+    case .destructivePrimary: .destructivePrimary
+    case .destructiveSecondary: .destructiveSecondary
+    case .destructiveBordered: .destructiveBordered
+    case .destructiveTertiary: .destructiveTertiary
     }
   }
 }
 
-struct GlassShowcase: View {
-  var body: some View {
-    ShowcasePage(background: glassBackground) {
-      #if os(visionOS)
-      Text(.glassUnavailable)
-      #else
-      ShowcaseGroup(title: .glassGroupIcon) {
-        HStack(spacing: .spacingM) {
-          Button(.glassSearch, systemSymbol: .search) {}.buttonStyle(.dsGlassIcon)
-          Button(.glassSearch, systemSymbol: .search) {}.buttonStyle(.dsGlassIcon(prominence: .bordered))
-          Button(.glassSearch, systemSymbol: .search) {}.buttonStyle(.dsGlassIcon(prominence: .primary))
-        }
-      }
+private extension DSButtonAppearance {
+  static let showcaseCustom = DSButtonAppearance(
+    foreground: .dsInfo.prominentLabel,
+    background: Color.dsInfo,
+    pressedOverlay: .dsInfo.label,
+    pressedForeground: Color.dsInfoBackground,
+    border: Color.dsInfoLabel,
+    pressedOverlayOpacity: .opacityPressedFill,
+    disabledForeground: .dsLabel.tertiary,
+    disabledBackground: Color.dsInfoBackground,
+    disabledBorder: Color.dsInfo
+  )
 
-      ShowcaseGroup(title: .glassGroupFab) {
-        HStack(spacing: .spacingM) {
-          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB)
-          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB(variant: .secondaryContainer))
-          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB(variant: .tertiaryContainer))
-        }
-      }
-      #endif
-    }
-  }
-
-  private var glassBackground: LinearGradient {
-    LinearGradient(
-      colors: [.dsInfoBackground, .dsSuccessBackground, .dsWarningBackground],
-      startPoint: .topLeading,
-      endPoint: .bottomTrailing
-    )
-  }
+  static let showcaseCustomWithoutBackground = DSButtonAppearance(
+    foreground: .dsWarning,
+    background: nil,
+    pressedOverlay: .dsWarning,
+    border: Color.dsWarning,
+    disabledBackground: nil
+  )
 }

@@ -7,6 +7,7 @@ public struct DSButtonStyle: ButtonStyle {
   @Environment(\.buttonSizing) private var buttonSizing
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.labelIconToTitleSpacing) private var labelIconToTitleSpacing
+  @Environment(\.dsIsInFormRow) private var isInFormRow
 
   let hierarchy: DSButtonHierarchy
   let size: DSButtonSize?
@@ -28,7 +29,7 @@ public struct DSButtonStyle: ButtonStyle {
       .font(size.labelFont)
       .multilineTextAlignment(.center)
       .foregroundStyle(visualState.foreground)
-      .padding(.horizontal, size.horizontalPadding)
+      .padding(.horizontal, alignsWithRowText(appearance, fillsWidth: fillsWidth) ? 0 : size.horizontalPadding)
       .frame(maxWidth: fillsWidth ? .infinity : nil)
       .frame(minHeight: size.minHeight)
 
@@ -36,13 +37,17 @@ public struct DSButtonStyle: ButtonStyle {
       .modifier(
         DSButtonSurface(
           visualState: visualState,
-          shape: DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .capsule).shape
+          shape: DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .capsule).buttonShape
         )
       )
       .modifier(DSHitTarget(minimum: size.hitTarget))
   }
 
   static let iconToTitleSpacing: CGFloat = .spacingXXXS
+
+  private func alignsWithRowText(_ appearance: DSButtonAppearance, fillsWidth: Bool) -> Bool {
+    isInFormRow && !fillsWidth && !showsBorders && appearance.background == nil && appearance.border == nil
+  }
 }
 
 enum DSButtonHierarchy {
@@ -110,7 +115,7 @@ public extension ButtonStyle where Self == DSButtonStyle {
     appearance: DSButtonAppearance? = nil
   ) -> Self {
     .init(
-      hierarchy: .bordered,
+      hierarchy: .secondary,
       size: size,
       cornerStyle: cornerStyle,
       appearance: appearance

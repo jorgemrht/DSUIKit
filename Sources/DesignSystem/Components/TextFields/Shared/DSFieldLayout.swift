@@ -8,6 +8,7 @@ struct DSFieldLayout<Field: View, Support: View>: View {
   let variant: DSTextFieldVariant
   let state: DSTextFieldState
   let cornerStyle: DSCornerStyle?
+  var capsuleRadius: CGFloat?
   let appearance: DSTextFieldAppearance
   @ViewBuilder let field: Field
   @ViewBuilder let support: Support
@@ -27,16 +28,18 @@ struct DSFieldLayout<Field: View, Support: View>: View {
             variant: variant,
             state: state,
             appearance: appearance,
-            cornerStyle: DSCornerStyle.resolved(
-              cornerStyle,
-              inherited: inheritedCornerStyle,
-              default: .fixed(.cornerRadiusM)
-            )
+            cornerStyle: resolvedCornerStyle
           )
         }
 
       support
     }
+  }
+
+  private var resolvedCornerStyle: DSCornerStyle {
+    let style = DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .fixed(.cornerRadiusM))
+    guard case .capsule = style, let capsuleRadius else { return style }
+    return .fixed(capsuleRadius)
   }
 }
 
@@ -57,29 +60,41 @@ private struct TextFieldBackground: View {
 
     switch variant {
     case .plain:
+      #if os(tvOS)
+      if state == .focused {
+        underline(outline)
+      }
+      #else
       Color.clear
+      #endif
 
     case .tinted:
       DSCornerSurface(cornerStyle: cornerStyle, fill: appearance.containerColor(isEnabled: isEnabled))
         .overlay(alignment: .bottom) {
-          Rectangle()
-            .fill(outline)
-            .frame(height: state.lineWidth)
+          line(outline)
         }
 
     case .bordered:
       DSCornerSurface(
         cornerStyle: cornerStyle,
-        fill: appearance.outlinedContainer,
+        fill: appearance.borderedContainer,
         outline: outline,
         lineWidth: state.lineWidth
       )
 
     case .underlined:
-      Rectangle()
-        .fill(outline)
-        .frame(height: state.lineWidth)
-        .frame(maxHeight: .infinity, alignment: .bottom)
+      underline(outline)
     }
+  }
+
+  private func line(_ color: DSAppearanceColor) -> some View {
+    Rectangle()
+      .fill(color)
+      .frame(height: state.lineWidth)
+  }
+
+  private func underline(_ color: DSAppearanceColor) -> some View {
+    line(color)
+      .frame(maxHeight: .infinity, alignment: .bottom)
   }
 }

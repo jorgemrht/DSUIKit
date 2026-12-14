@@ -25,10 +25,10 @@ struct ButtonStateColorTests {
       DSButtonAppearance.testTertiaryContainer
     ),
     (
-      DSButtonAppearance.container(.dsAccent.background, foreground: .dsAccent.label),
+      DSButtonAppearance.filled(.dsAccent.background, foreground: .dsAccent.label),
       DSButtonAppearance.testPrimaryContainer
     ),
-    (DSButtonAppearance.outlined(.dsError, border: .dsError), DSButtonAppearance.testErrorOutline),
+    (DSButtonAppearance.bordered(.dsError, border: .dsError), DSButtonAppearance.testErrorOutline),
     (DSButtonAppearance.plain(.dsError), DSButtonAppearance.testErrorText)
   ])
   func `appearance factories reproduce the literal appearances`(
@@ -131,7 +131,7 @@ enum ButtonStateColorReport {
     ),
     NamedAppearance(
       name: "iconBordered",
-      appearance: DSIconButtonProminence.bordered.appearance(isDestructive: false),
+      appearance: DSIconButtonProminence.secondary.appearance(isDestructive: false),
       outlinedByShowBorders: false
     ),
     NamedAppearance(
@@ -146,7 +146,7 @@ enum ButtonStateColorReport {
     ),
     NamedAppearance(
       name: "iconDestructiveBordered",
-      appearance: DSIconButtonProminence.bordered.appearance(isDestructive: true),
+      appearance: DSIconButtonProminence.secondary.appearance(isDestructive: true),
       outlinedByShowBorders: false
     ),
     NamedAppearance(
@@ -156,17 +156,17 @@ enum ButtonStateColorReport {
     ),
     NamedAppearance(
       name: "fabPrimary",
-      appearance: DSFABButtonVariant.primaryContainer.appearance,
+      appearance: DSFABVariant.primaryContainer.appearance,
       outlinedByShowBorders: false
     ),
     NamedAppearance(
       name: "fabSecondary",
-      appearance: DSFABButtonVariant.secondaryContainer.appearance,
+      appearance: DSFABVariant.secondaryContainer.appearance,
       outlinedByShowBorders: false
     ),
     NamedAppearance(
       name: "fabTertiary",
-      appearance: DSFABButtonVariant.tertiaryContainer.appearance,
+      appearance: DSFABVariant.tertiaryContainer.appearance,
       outlinedByShowBorders: false
     ),
     NamedAppearance(
@@ -176,7 +176,7 @@ enum ButtonStateColorReport {
     ),
     NamedAppearance(
       name: "glassIconBordered",
-      appearance: DSIconButtonProminence.bordered.glassAppearance(isDestructive: false),
+      appearance: DSIconButtonProminence.secondary.glassAppearance(isDestructive: false),
       outlinedByShowBorders: true
     ),
     NamedAppearance(
@@ -191,7 +191,7 @@ enum ButtonStateColorReport {
     ),
     NamedAppearance(
       name: "glassIconDestructiveBordered",
-      appearance: DSIconButtonProminence.bordered.glassAppearance(isDestructive: true),
+      appearance: DSIconButtonProminence.secondary.glassAppearance(isDestructive: true),
       outlinedByShowBorders: true
     ),
     NamedAppearance(
@@ -201,17 +201,17 @@ enum ButtonStateColorReport {
     ),
     NamedAppearance(
       name: "glassFABPrimary",
-      appearance: DSFABButtonVariant.primaryContainer.glassAppearance,
+      appearance: DSFABVariant.primaryContainer.glassAppearance,
       outlinedByShowBorders: false
     ),
     NamedAppearance(
       name: "glassFABSecondary",
-      appearance: DSFABButtonVariant.secondaryContainer.glassAppearance,
+      appearance: DSFABVariant.secondaryContainer.glassAppearance,
       outlinedByShowBorders: false
     ),
     NamedAppearance(
       name: "glassFABTertiary",
-      appearance: DSFABButtonVariant.tertiaryContainer.glassAppearance,
+      appearance: DSFABVariant.tertiaryContainer.glassAppearance,
       outlinedByShowBorders: false
     ),
     NamedAppearance(name: "customTertiaryContainer", appearance: .testTertiaryContainer, outlinedByShowBorders: false),

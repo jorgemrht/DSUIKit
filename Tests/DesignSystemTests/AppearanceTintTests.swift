@@ -36,11 +36,11 @@ struct AppearanceTintTests {
     #expect(DSSkeletonAppearance.tinted(tint).tint.map { rgba($0) } == rgba(tint))
   }
 
-  @Test func `the standard appearances keep the original colors`() {
-    #expect(described(DSToggleAppearance.standard.onTrack) == "dsAccent")
-    #expect(described(DSProgressAppearance.standard.indicator) == "dsAccent")
-    #expect(described(DSCardAppearance.standard.filledContainer) == "dsBackground.secondary")
-    #expect(described(DSTextFieldAppearance.standard.focusedIndicator) == "dsAccent")
-    #expect(DSSkeletonAppearance.standard.tint == nil)
+  @Test func `the default appearances keep the original colors`() {
+    #expect(described(DSToggleAppearance.default.onTrack) == "dsAccent")
+    #expect(described(DSProgressAppearance.default.indicator) == "dsAccent")
+    #expect(described(DSCardAppearance.default.filledContainer) == "dsBackground.secondary")
+    #expect(described(DSTextFieldAppearance.default.focusedIndicator) == "dsAccent")
+    #expect(DSSkeletonAppearance.default.tint == nil)
   }
 }

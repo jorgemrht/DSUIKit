@@ -17,7 +17,9 @@ struct ShowcaseRootView: View {
 }
 
 enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
+  case tokens
   case colors
+  case theme
   case buttons
   case iconAndFAB
   case glass
@@ -45,7 +47,9 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
 
   var title: LocalizedStringResource {
     switch self {
+    case .tokens: .rootSectionTokens
     case .colors: .rootSectionColors
+    case .theme: .rootSectionTheme
     case .buttons: .rootSectionButtons
     case .iconAndFAB: .rootSectionIconAndFAB
     case .glass: .rootSectionGlass
@@ -72,7 +76,9 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
   @ViewBuilder
   var destination: some View {
     switch self {
+    case .tokens: TokensShowcase()
     case .colors: ColorsShowcase()
+    case .theme: ThemeShowcase()
     case .buttons: ButtonsShowcase()
     case .iconAndFAB: IconAndFABShowcase()
     case .glass: GlassShowcase()
@@ -156,5 +162,11 @@ extension View {
     #else
     pickerStyle(.segmented)
     #endif
+  }
+
+  func showcaseConcentricContainer() -> some View {
+    padding(.spacingS)
+      .background(.dsBackground.secondary, in: .rect(cornerRadius: .cornerRadiusXXL))
+      .containerShape(.rect(cornerRadius: .cornerRadiusXXL))
   }
 }

@@ -19,11 +19,11 @@ public struct DSLabelStyle: LabelStyle {
 }
 
 public extension LabelStyle where Self == DSLabelStyle {
-  static var dsLabel: Self {
+  static var ds: Self {
     .init(iconEdge: .leading, spacing: .spacingXXS)
   }
 
-  static func dsLabel(iconEdge: HorizontalEdge = .leading, spacing: CGFloat = .spacingXXS) -> Self {
+  static func ds(iconEdge: HorizontalEdge = .leading, spacing: CGFloat = .spacingXXS) -> Self {
     .init(iconEdge: iconEdge, spacing: spacing)
   }
 }
@@ -38,9 +38,9 @@ private extension DSSystemSymbol {
   DSThemePreview {
     VStack(alignment: .leading, spacing: .spacingS) {
       Label { Text(verbatim: "Leading icon") } icon: { Image(systemSymbol: .star) }
-        .labelStyle(.dsLabel)
+        .labelStyle(.ds)
       Label { Text(verbatim: "Trailing icon") } icon: { Image(systemSymbol: .chevron) }
-        .labelStyle(.dsLabel(iconEdge: .trailing))
+        .labelStyle(.ds(iconEdge: .trailing))
     }
   }
 }

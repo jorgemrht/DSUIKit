@@ -2,16 +2,16 @@ import SwiftUI
 
 public enum DSIconButtonProminence: Sendable, CaseIterable {
   case plain
-  case bordered
+  case secondary
   case primary
 
   func appearance(isDestructive: Bool) -> DSButtonAppearance {
     switch (self, isDestructive) {
     case (.plain, false): .plain
-    case (.bordered, false): .secondary
+    case (.secondary, false): .secondary
     case (.primary, false): .primary
     case (.plain, true): .destructivePlain
-    case (.bordered, true): .destructiveSecondary
+    case (.secondary, true): .destructiveSecondary
     case (.primary, true): .destructivePrimary
     }
   }
@@ -19,9 +19,9 @@ public enum DSIconButtonProminence: Sendable, CaseIterable {
   func glassAppearance(isDestructive: Bool) -> DSButtonAppearance {
     switch (self, isDestructive) {
     case (.plain, false): .glassPlain
-    case (.bordered, false): .glassBordered
+    case (.secondary, false): .glassTinted
     case (.primary, false): .glassPrimary
-    case (.plain, true), (.bordered, true): .destructivePlain
+    case (.plain, true), (.secondary, true): .destructivePlain
     case (.primary, true): .glassDestructivePrimary
     }
   }

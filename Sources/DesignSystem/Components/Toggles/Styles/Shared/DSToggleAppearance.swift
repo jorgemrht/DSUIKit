@@ -5,16 +5,16 @@ public struct DSToggleAppearance: Sendable {
   public let onThumb: DSAppearanceColor
   public let offTrack: DSAppearanceColor
   public let offThumb: DSAppearanceColor
-  public let offOutline: DSAppearanceColor
+  public let offBorder: DSAppearanceColor
   public let label: DSAppearanceColor
   public let disabledOnTrack: DSAppearanceColor
   public let disabledOnThumb: DSAppearanceColor
   public let disabledOffTrack: DSAppearanceColor
   public let disabledOffThumb: DSAppearanceColor
-  public let disabledOffOutline: DSAppearanceColor
+  public let disabledOffBorder: DSAppearanceColor
   public let disabledLabel: DSAppearanceColor
   public let checkmark: DSAppearanceColor
-  let disabledCheckmark: DSAppearanceColor
+  public let disabledCheckmark: DSAppearanceColor
   let disabledControlOpacity: Double
 
   public init(
@@ -22,24 +22,27 @@ public struct DSToggleAppearance: Sendable {
     onThumb: some ShapeStyle,
     offTrack: some ShapeStyle,
     offThumb: some ShapeStyle,
-    offOutline: some ShapeStyle,
+    offBorder: some ShapeStyle,
     label: some ShapeStyle,
     disabledOnTrack: any ShapeStyle? = nil,
     disabledOnThumb: any ShapeStyle? = nil,
     disabledOffTrack: any ShapeStyle? = nil,
     disabledOffThumb: any ShapeStyle? = nil,
-    disabledOffOutline: any ShapeStyle? = nil,
+    disabledOffBorder: any ShapeStyle? = nil,
     disabledLabel: some ShapeStyle = .dsLabel.tertiary,
-    checkmark: some ShapeStyle = .dsAccent.prominentLabel
+    checkmark: some ShapeStyle = .dsAccent.prominentLabel,
+    disabledCheckmark: any ShapeStyle? = nil
   ) {
     self.onTrack = DSAppearanceColor(onTrack)
     self.onThumb = DSAppearanceColor(onThumb)
     self.offTrack = DSAppearanceColor(offTrack)
     self.offThumb = DSAppearanceColor(offThumb)
-    self.offOutline = DSAppearanceColor(offOutline)
+    self.offBorder = DSAppearanceColor(offBorder)
     self.label = DSAppearanceColor(label)
     self.checkmark = DSAppearanceColor(checkmark)
-    let disabledColors = [disabledOnTrack, disabledOnThumb, disabledOffTrack, disabledOffThumb, disabledOffOutline]
+    let disabledColors = [
+      disabledOnTrack, disabledOnThumb, disabledOffTrack, disabledOffThumb, disabledOffBorder, disabledCheckmark
+    ]
     let dimsControl = disabledColors.allSatisfy { $0 == nil }
     let controlOpacity = dimsControl ? Double.opacityDisabledControl : 1
     let partOpacity = dimsControl ? 1 : Double.opacityDisabledControl
@@ -50,13 +53,13 @@ public struct DSToggleAppearance: Sendable {
     self.disabledOnThumb = disabled(disabledOnThumb, enabled: self.onThumb)
     self.disabledOffTrack = disabled(disabledOffTrack, enabled: self.offTrack)
     self.disabledOffThumb = disabled(disabledOffThumb, enabled: self.offThumb)
-    self.disabledOffOutline = disabled(disabledOffOutline, enabled: self.offOutline)
-    disabledCheckmark = DSAppearanceColor(self.checkmark, opacity: partOpacity)
+    self.disabledOffBorder = disabled(disabledOffBorder, enabled: self.offBorder)
+    self.disabledCheckmark = disabled(disabledCheckmark, enabled: self.checkmark)
     disabledControlOpacity = controlOpacity
     self.disabledLabel = DSAppearanceColor(disabledLabel)
   }
 
-  public static let standard = tinted(.dsAccent)
+  public static let `default` = tinted(.dsAccent)
 
   public static func tinted(_ color: some ShapeStyle) -> Self {
     Self(
@@ -64,7 +67,7 @@ public struct DSToggleAppearance: Sendable {
       onThumb: .dsAccent.prominentLabel,
       offTrack: .dsLabel.tertiary,
       offThumb: .dsAccent.prominentLabel,
-      offOutline: .clear,
+      offBorder: .clear,
       label: .dsLabel
     )
   }
@@ -89,7 +92,7 @@ public struct DSToggleAppearance: Sendable {
 
   func outlineColor(isOn: Bool, isEnabled: Bool) -> DSAppearanceColor {
     guard !isOn else { return .clear }
-    return isEnabled ? offOutline : disabledOffOutline
+    return isEnabled ? offBorder : disabledOffBorder
   }
 
   func checkmarkColor(isEnabled: Bool) -> DSAppearanceColor {

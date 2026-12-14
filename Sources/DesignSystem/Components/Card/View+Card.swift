@@ -2,7 +2,7 @@ import SwiftUI
 
 public extension EnvironmentValues {
   @Entry var dsCardVariant: DSCardVariant = .filled
-  @Entry var dsCardAppearance: DSCardAppearance = .standard
+  @Entry var dsCardAppearance: DSCardAppearance?
 }
 
 public extension View {
@@ -10,7 +10,7 @@ public extension View {
     environment(\.dsCardVariant, variant)
   }
 
-  func dsCardAppearance(_ appearance: DSCardAppearance) -> some View {
+  func dsCardAppearance(_ appearance: DSCardAppearance?) -> some View {
     environment(\.dsCardAppearance, appearance)
   }
 
@@ -36,7 +36,7 @@ private struct DSCardModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     let variant = variant ?? inheritedVariant
-    let appearance = appearance ?? inheritedAppearance
+    let appearance = appearance ?? inheritedAppearance ?? .default
     let cornerStyle = DSCornerStyle.resolved(
       cornerStyle,
       inherited: inheritedCornerStyle,
@@ -50,7 +50,7 @@ private struct DSCardModifier: ViewModifier {
         DSCornerSurface(
           cornerStyle: cornerStyle,
           fill: appearance.containerColor(for: variant),
-          outline: appearance.outlineColor(for: variant),
+          outline: appearance.borderColor(for: variant),
           shadow: appearance.shadow(for: variant)
         )
       }
@@ -75,7 +75,7 @@ private struct DSCardModifier: ViewModifier {
     VStack(spacing: .spacingM) {
       Text(verbatim: "First").frame(maxWidth: .infinity, alignment: .leading).dsCard()
       Text(verbatim: "Second").frame(maxWidth: .infinity, alignment: .leading).dsCard()
-      Text(verbatim: "Explicit").frame(maxWidth: .infinity, alignment: .leading).dsCard(.outlined)
+      Text(verbatim: "Explicit").frame(maxWidth: .infinity, alignment: .leading).dsCard(.bordered)
     }
     .dsCardVariant(.elevated)
   }

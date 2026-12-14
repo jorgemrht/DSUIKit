@@ -13,6 +13,12 @@
 		A10000000000000000000060 /* DSTheme+Custom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000063 /* DSTheme+Custom.swift */; };
 		A10000000000000000000061 /* DSTheme+Custom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000063 /* DSTheme+Custom.swift */; };
 		A10000000000000000000062 /* DSTheme+Custom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000063 /* DSTheme+Custom.swift */; };
+		A10000000000000000000064 /* CustomThemeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000067 /* CustomThemeColor.swift */; };
+		A10000000000000000000065 /* CustomThemeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000067 /* CustomThemeColor.swift */; };
+		A10000000000000000000066 /* CustomThemeColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000067 /* CustomThemeColor.swift */; };
+		A10000000000000000000068 /* Color+CustomTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000006B /* Color+CustomTheme.swift */; };
+		A10000000000000000000069 /* Color+CustomTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000006B /* Color+CustomTheme.swift */; };
+		A1000000000000000000006A /* Color+CustomTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000006B /* Color+CustomTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,6 +26,8 @@
 		A10000000000000000000020 /* DesignSystemShowcaseTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DesignSystemShowcaseTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000040 /* DesignSystemShowcaseWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DesignSystemShowcaseWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000063 /* DSTheme+Custom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DSTheme+Custom.swift"; path = "../Sources/DesignSystem/Theme/Preview/DSTheme+Custom.swift"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000067 /* CustomThemeColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CustomThemeColor.swift; path = ../Sources/DesignSystem/Theme/Preview/CustomThemeColor.swift; sourceTree = SOURCE_ROOT; };
+		A1000000000000000000006B /* Color+CustomTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Color+CustomTheme.swift"; path = "../Sources/DesignSystem/Theme/Preview/Color+CustomTheme.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -63,6 +71,8 @@
 			children = (
 				A10000000000000000000003 /* DesignSystemShowcase */,
 				A10000000000000000000063 /* DSTheme+Custom.swift */,
+				A1000000000000000000006B /* Color+CustomTheme.swift */,
+				A10000000000000000000067 /* CustomThemeColor.swift */,
 				A10000000000000000000006 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -225,6 +235,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000060 /* DSTheme+Custom.swift in Sources */,
+				A10000000000000000000068 /* Color+CustomTheme.swift in Sources */,
+				A10000000000000000000064 /* CustomThemeColor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -233,6 +245,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000061 /* DSTheme+Custom.swift in Sources */,
+				A10000000000000000000069 /* Color+CustomTheme.swift in Sources */,
+				A10000000000000000000065 /* CustomThemeColor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -241,6 +255,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000062 /* DSTheme+Custom.swift in Sources */,
+				A1000000000000000000006A /* Color+CustomTheme.swift in Sources */,
+				A10000000000000000000066 /* CustomThemeColor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,15 +272,15 @@
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG SHOWCASE $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				TVOS_DEPLOYMENT_TARGET = 26.0;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-				XROS_DEPLOYMENT_TARGET = 26.0;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
 		};
@@ -275,15 +291,15 @@
 				CLANG_ENABLE_MODULES = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "SHOWCASE $(inherited)";
 				SWIFT_COMPILATION_MODE = wholemodule;
-				TVOS_DEPLOYMENT_TARGET = 26.0;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
 				VALIDATE_PRODUCT = YES;
-				WATCHOS_DEPLOYMENT_TARGET = 26.0;
-				XROS_DEPLOYMENT_TARGET = 26.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				XROS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};

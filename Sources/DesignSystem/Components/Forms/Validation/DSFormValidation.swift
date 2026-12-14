@@ -23,7 +23,7 @@ public struct DSFormValidation<Field: Hashable & CaseIterable>: Equatable {
   @discardableResult
   public mutating func validate<Validator: DSValidator>(
     _ field: Field,
-    _ value: Validator.Value,
+    value: Validator.Value,
     using validator: Validator
   ) -> DSValidationResult {
     let result = validator.validate(value)

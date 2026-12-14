@@ -33,7 +33,7 @@ private struct DSLoadingModifier: ViewModifier {
 
   private var indicator: some View {
     progress
-      .progressViewStyle(.dsCircular(appearance: .tinted(.dsLabel.secondary)))
+      .progressViewStyle(.dsCircular)
       .dsCard(.elevated)
   }
 

@@ -47,6 +47,6 @@ struct ShowcaseSidebar: View {
     }
     .foregroundStyle(.dsLabel)
     .dsListBackgroundColor(.dsGroupedBackground)
-    .navigationTitle(Text(verbatim: "dsUIkit"))
+    .navigationTitle(Text(.rootLibraryName))
   }
 }

@@ -8,7 +8,7 @@ public enum DSTextFieldAccessory {
     whileEditing: Bool = true,
     action: () -> Void
   )
-  case systemImage(DSSystemSymbol)
+  case systemSymbol(DSSystemSymbol)
   case button(title: LocalizedStringResource, systemSymbol: DSSystemSymbol, action: () -> Void)
   case text(LocalizedStringResource)
 

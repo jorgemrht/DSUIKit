@@ -3,35 +3,35 @@ import SwiftUI
 public enum DSCardVariant: Sendable, CaseIterable {
   case filled
   case elevated
-  case outlined
+  case bordered
 }
 
 public struct DSCardAppearance: Sendable {
   public let filledContainer: DSAppearanceColor
   public let container: DSAppearanceColor
-  public let outline: DSAppearanceColor
+  public let border: DSAppearanceColor
   public let shadow: DSShadow
 
   public init(
     filledContainer: some ShapeStyle,
     container: some ShapeStyle,
-    outline: some ShapeStyle,
+    border: some ShapeStyle,
     shadow: DSShadow = .raised
   ) {
     self.filledContainer = DSAppearanceColor(filledContainer)
     self.container = DSAppearanceColor(container)
-    self.outline = DSAppearanceColor(outline)
+    self.border = DSAppearanceColor(border)
     self.shadow = shadow
   }
 
-  public static let standard = tinted(.dsBackground.secondary)
+  public static let `default` = tinted(.dsBackground.secondary)
   public static let grouped = tinted(.dsGroupedBackground.secondary)
 
   public static func tinted(_ color: some ShapeStyle) -> Self {
     Self(
       filledContainer: color,
       container: .dsGroupedBackground.secondary,
-      outline: .dsSeparator
+      border: .dsSeparator
     )
   }
 
@@ -39,8 +39,8 @@ public struct DSCardAppearance: Sendable {
     variant == .filled ? filledContainer : container
   }
 
-  func outlineColor(for variant: DSCardVariant) -> DSAppearanceColor? {
-    variant == .outlined ? outline : nil
+  func borderColor(for variant: DSCardVariant) -> DSAppearanceColor? {
+    variant == .bordered ? border : nil
   }
 
   func shadow(for variant: DSCardVariant) -> DSShadow? {

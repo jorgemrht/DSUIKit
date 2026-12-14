@@ -26,20 +26,22 @@ extension DSButtonAppearance {
   static let testTertiaryContainer = DSButtonAppearance(
     foreground: .dsTertiaryAccent.label,
     background: .dsTertiaryAccent.background,
-    pressedOverlay: .dsTertiaryAccent.label
+    pressedOverlay: .dsLabel,
+    pressedOverlayOpacity: .opacityPressedFill
   )
 
   static let testPrimaryContainer = DSButtonAppearance(
     foreground: .dsAccent.label,
     background: .dsAccent.background,
-    pressedOverlay: .dsAccent.label
+    pressedOverlay: .dsLabel,
+    pressedOverlayOpacity: .opacityPressedFill
   )
 
   static let testErrorOutline = DSButtonAppearance(
     foreground: .dsError,
     background: nil,
-    border: .dsError,
     pressedOverlay: .dsError,
+    border: .dsError,
     disabledBackground: nil,
     disabledBorder: .dsSeparator
   )

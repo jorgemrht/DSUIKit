@@ -1,7 +1,7 @@
 import SwiftUI
 
 public extension View {
-  func dsSkeleton(_ isLoading: Bool, appearance: DSSkeletonAppearance = .standard) -> some View {
+  func dsSkeleton(_ isLoading: Bool, appearance: DSSkeletonAppearance = .default) -> some View {
     modifier(DSSkeletonModifier(isLoading: isLoading, appearance: appearance))
   }
 }
@@ -91,7 +91,7 @@ private extension Double {
             .foregroundStyle(.dsLabel.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .dsCard(.outlined)
+        .dsCard(.bordered)
       }
     }
     .padding(.spacingS)

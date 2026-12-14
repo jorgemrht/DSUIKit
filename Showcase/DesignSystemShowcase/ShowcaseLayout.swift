@@ -1,71 +1,22 @@
 import dsUIkit
 import SwiftUI
 
-struct CardsShowcase: View {
-  var body: some View {
-    ShowcasePage {
-      ShowcaseGroup(title: .cardsGroupFilled) {
-        card(.cardsTitleFilled).dsCard(.filled)
-      }
-
-      ShowcaseGroup(title: .cardsGroupElevated) {
-        card(.cardsTitleElevated).dsCard(.elevated)
-      }
-
-      ShowcaseGroup(title: .cardsGroupOutlined) {
-        card(.cardsTitleOutlined).dsCard(.outlined)
-      }
-
-      ShowcaseGroup(title: .cardsGroupInheritedVariant) {
-        VStack(spacing: .spacingS) {
-          card(.cardsTitleFirst).dsCard()
-          card(.cardsTitleSecond).dsCard()
-          card(.cardsTitleExplicitOutlined).dsCard(.outlined)
-        }
-        .dsCardVariant(.elevated)
-      }
-
-      ShowcaseGroup(title: .cardsGroupConcentricCorners) {
-        card(.cardsTitleConcentric)
-          .dsCard(.outlined, cornerStyle: .concentric())
-          .padding(.spacingS)
-          .background(.dsBackground.secondary, in: .rect(cornerRadius: .cornerRadiusXXL))
-          .containerShape(.rect(cornerRadius: .cornerRadiusXXL))
-      }
-
-      ShowcaseGroup(title: .cardsGroupCapsuleCorners) {
-        card(.cardsTitleCapsule).dsCard(.outlined, cornerStyle: .capsule)
-      }
-    }
-  }
-
-  private func card(_ title: LocalizedStringResource) -> some View {
-    VStack(alignment: .leading, spacing: .spacingXXS) {
-      Text(title)
-        .font(.headline)
-      Text(.cardsClippedContent)
-        .foregroundStyle(.dsLabel.secondary)
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-  }
-}
-
 struct LabelsShowcase: View {
   var body: some View {
     ShowcasePage {
       ShowcaseGroup(title: .labelsGroupLeadingIcon) {
         Label { Text(.labelsFavorites) } icon: { Image(systemSymbol: .star) }
-          .labelStyle(.dsLabel)
+          .labelStyle(.ds)
       }
 
       ShowcaseGroup(title: .labelsGroupTrailingIcon) {
         Label { Text(.labelsContinue) } icon: { Image(systemSymbol: .chevron) }
-          .labelStyle(.dsLabel(iconEdge: .trailing))
+          .labelStyle(.ds(iconEdge: .trailing))
       }
 
       ShowcaseGroup(title: .labelsGroupCustomSpacing) {
         Label { Text(.labelsShare) } icon: { Image(systemSymbol: .share) }
-          .labelStyle(.dsLabel(iconEdge: .trailing, spacing: .spacingS))
+          .labelStyle(.ds(iconEdge: .trailing, spacing: .spacingS))
       }
     }
   }
@@ -105,7 +56,7 @@ struct SkeletonShowcase: View {
           .progressViewStyle(.dsLinear)
 
         Label { Text(.skeletonContinue) } icon: { Image(systemSymbol: .chevron) }
-          .labelStyle(.dsLabel(iconEdge: .trailing))
+          .labelStyle(.ds(iconEdge: .trailing))
 
         Button(.skeletonSaveChanges) {}
           .buttonStyle(.dsPrimary)
@@ -115,7 +66,7 @@ struct SkeletonShowcase: View {
           .buttonStyle(.dsBordered)
           .buttonSizing(.flexible)
       }
-      .dsSkeleton(isLoading, appearance: isTinted ? .tinted(.dsAccent) : .standard)
+      .dsSkeleton(isLoading, appearance: isTinted ? .tinted(.dsAccent) : .default)
 
       Spacer(minLength: .spacingS)
     }
@@ -154,7 +105,7 @@ private struct SkeletonItem: Identifiable {
   let title: LocalizedStringResource
   let subtitle: LocalizedStringResource
 
-  static let variants: [DSCardVariant] = [.filled, .elevated, .outlined]
+  static let variants: [DSCardVariant] = [.filled, .elevated, .bordered]
 
   static func items(isLoading: Bool) -> [Self] {
     isLoading ? placeholders : loaded
@@ -239,12 +190,11 @@ struct CornerStyleShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Picker(.cornerStyleTitleStyle, selection: $selection) {
+      ShowcaseMenuPicker(title: .cornerStyleTitleStyle, selection: $selection) {
         ForEach(CornerStyleOption.allCases) { option in
           Text(option.title).tag(option)
         }
       }
-      .showcaseSegmentedPicker()
 
       VStack(alignment: .leading, spacing: .spacingS) {
         Button(.cornerStylePrimary) {}
@@ -256,9 +206,10 @@ struct CornerStyleShowcase: View {
         #endif
         Text(.cornerStyleCard)
           .frame(maxWidth: .infinity, alignment: .leading)
-          .dsCard(.outlined)
+          .dsCard(.bordered)
       }
       .dsCornerStyle(selection.style)
+      .showcaseConcentricContainer()
     }
   }
 }
@@ -268,6 +219,7 @@ private enum CornerStyleOption: CaseIterable, Identifiable {
   case capsule
   case rounded
   case square
+  case concentric
 
   var id: Self {
     self
@@ -279,6 +231,7 @@ private enum CornerStyleOption: CaseIterable, Identifiable {
     case .capsule: .cornerStyleCapsule
     case .rounded: .cornerStyleRounded
     case .square: .cornerStyleSquare
+    case .concentric: .cornerStyleConcentric
     }
   }
 
@@ -288,6 +241,7 @@ private enum CornerStyleOption: CaseIterable, Identifiable {
     case .capsule: .capsule
     case .rounded: .fixed(.cornerRadiusL)
     case .square: .fixed(.cornerRadiusNone)
+    case .concentric: .concentric()
     }
   }
 }
@@ -309,6 +263,12 @@ struct ScreenScrollShowcase: View {
         Text(.screenScrollRowCount(count: rows))
         Spacer(minLength: 0)
       }
+
+      Text(.screenScrollFold)
+        .font(.caption)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard(.bordered)
+        .dsKeepsClearOfFold()
 
       ForEach(0 ..< rows, id: \.self) { index in
         Text(.screenScrollRow(number: index + 1))

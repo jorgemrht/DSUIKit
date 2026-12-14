@@ -10,7 +10,7 @@ struct ColorsShowcase: View {
         Text(.colorsRoleCount(count: ColorRoleGroup.roleCount))
           .font(.headline)
         Text(.colorsLibraryCount(count: ColorRoleGroup.libraryCount))
-        Text(.colorsFreeCount(count: ColorRoleGroup.freeCount))
+        Text(.colorsUnusedCount(count: ColorRoleGroup.unusedCount))
       }
       .foregroundStyle(.dsLabel.secondary)
 

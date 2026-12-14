@@ -8,21 +8,21 @@ public struct DSIconButtonStyle: ButtonStyle {
   private let prominence: DSIconButtonProminence
   private let size: DSButtonSize?
   private let appearance: DSButtonAppearance?
-  private let customSize: CGFloat?
-  private let customFont: Font?
+  private let diameter: CGFloat?
+  private let font: Font?
 
   public init(
     prominence: DSIconButtonProminence = .plain,
     size: DSButtonSize? = nil,
     appearance: DSButtonAppearance? = nil,
-    customSize: CGFloat? = nil,
-    customFont: Font? = nil
+    diameter: CGFloat? = nil,
+    font: Font? = nil
   ) {
     self.prominence = prominence
     self.size = size
     self.appearance = appearance
-    self.customSize = customSize
-    self.customFont = customFont
+    self.diameter = diameter
+    self.font = font
   }
 
   public func makeBody(configuration: Configuration) -> some View {
@@ -40,11 +40,11 @@ public struct DSIconButtonStyle: ButtonStyle {
       variant: .icon,
       size: size,
       foreground: visualState.foreground,
-      customDiameter: customSize,
-      customFont: customFont
+      customDiameter: diameter,
+      customFont: font
     )
     .modifier(DSButtonSurface(visualState: visualState, shape: Circle()))
-    .modifier(DSHitTarget(minimum: customSize == nil ? size.hitTarget : 0))
+    .modifier(DSHitTarget(minimum: diameter == nil ? size.hitTarget : 0))
   }
 }
 
@@ -57,15 +57,15 @@ public extension ButtonStyle where Self == DSIconButtonStyle {
     prominence: DSIconButtonProminence = .plain,
     size: DSButtonSize? = nil,
     appearance: DSButtonAppearance? = nil,
-    customSize: CGFloat? = nil,
-    customFont: Font? = nil
+    diameter: CGFloat? = nil,
+    font: Font? = nil
   ) -> Self {
     .init(
       prominence: prominence,
       size: size,
       appearance: appearance,
-      customSize: customSize,
-      customFont: customFont
+      diameter: diameter,
+      font: font
     )
   }
 }
@@ -74,7 +74,6 @@ public struct DSIconButton: View {
   private let title: LocalizedStringResource
   private let systemSymbol: DSSystemSymbol
   private let style: DSIconButtonStyle
-  private let isEnabled: Bool
   private let role: ButtonRole?
   private let action: @MainActor () -> Void
 
@@ -84,9 +83,8 @@ public struct DSIconButton: View {
     prominence: DSIconButtonProminence = .plain,
     size: DSButtonSize? = nil,
     appearance: DSButtonAppearance? = nil,
-    customSize: CGFloat? = nil,
-    customFont: Font? = nil,
-    isEnabled: Bool = true,
+    diameter: CGFloat? = nil,
+    font: Font? = nil,
     role: ButtonRole? = nil,
     action: @escaping @MainActor () -> Void
   ) {
@@ -96,10 +94,9 @@ public struct DSIconButton: View {
       prominence: prominence,
       size: size,
       appearance: appearance,
-      customSize: customSize,
-      customFont: customFont
+      diameter: diameter,
+      font: font
     )
-    self.isEnabled = isEnabled
     self.role = role
     self.action = action
   }
@@ -107,7 +104,6 @@ public struct DSIconButton: View {
   public var body: some View {
     Button(title, systemSymbol: systemSymbol, role: role, action: action)
       .buttonStyle(style)
-      .disabled(!isEnabled)
   }
 }
 
@@ -124,7 +120,7 @@ private extension DSSystemSymbol {
 
 #Preview("Icon bordered") {
   DSThemePreview {
-    DSIconButton("Search", systemSymbol: .search, prominence: .bordered) {}
+    DSIconButton("Search", systemSymbol: .search, prominence: .secondary) {}
   }
 }
 
@@ -136,7 +132,8 @@ private extension DSSystemSymbol {
 
 #Preview("Icon disabled") {
   DSThemePreview {
-    DSIconButton("Search", systemSymbol: .search, isEnabled: false) {}
+    DSIconButton("Search", systemSymbol: .search) {}
+      .disabled(true)
   }
 }
 #endif

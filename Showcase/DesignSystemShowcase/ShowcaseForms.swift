@@ -6,6 +6,7 @@ enum SignUpField: Hashable, CaseIterable {
   case name
   case email
   case password
+  case nickname
 }
 
 @Observable
@@ -16,6 +17,8 @@ final class SignUpModel {
   var name = ""
   var email = ""
   var password = ""
+  var nickname = ""
+  var receivesNews = false
   var validation = DSFormValidation<SignUpField>()
   var isSubmitted = false
 
@@ -35,9 +38,9 @@ final class SignUpModel {
   }
 
   func submit() -> SignUpField? {
-    validation.validate(.name, name, using: nameRule)
-    validation.validate(.email, email, using: emailRule)
-    validation.validate(.password, password, using: passwordRule)
+    validation.validate(.name, value: name, using: nameRule)
+    validation.validate(.email, value: email, using: emailRule)
+    validation.validate(.password, value: password, using: passwordRule)
     isSubmitted = !validation.hasErrors
     return validation.firstInvalid
   }
@@ -53,37 +56,46 @@ struct FormsShowcase: View {
     Form {
       Section {
         TextField(.formsName, text: $model.name)
-          .dsTextField(.bordered, title: .formsName)
+          .dsTextField(.plain)
           .dsField(SignUpField.name, value: model.name, validator: model.nameRule)
 
         TextField(.formsEmail, text: $model.email)
-          .dsTextField(.bordered, title: .formsEmail)
+          .dsTextField(.plain)
           .dsField(SignUpField.email, value: model.email, validator: model.emailRule)
 
         SecureField(.formsPassword, text: $model.password)
-          .dsTextField(.bordered, title: .formsPassword)
+          .dsTextField(.plain)
           .dsField(
             SignUpField.password,
             value: model.password,
-            validator: model.passwordRule,
-            onSubmit: submit
+            validator: model.passwordRule
           )
       } header: {
         Text(.formsCreateAccount)
       } footer: {
         Text(model.isSubmitted ? .formsAccountCreated : .formsReturnHint)
       }
+      .dsHeaderProminence(.increased)
 
       Section {
-        Button(.formsSignUp, action: submit)
-          .buttonStyle(.dsPrimary)
-          .buttonSizing(.flexible)
+        TextField(.formsNickname, text: $model.nickname)
+          .dsTextField(.plain)
+          .dsField(SignUpField.nickname, onSubmit: submit)
+
+        Toggle(isOn: $model.receivesNews) { Text(.formsReceiveNews) }
+          .toggleStyle(.dsSwitch)
+      } header: {
+        Text(.formsOptional)
+      } footer: {
+        Text(.formsOptionalHint)
       }
     }
     .formStyle(.ds)
+    .showcasePrimaryAction(.formsSignUp, action: submit)
     .dsForm(
       validation: $model.validation,
       focus: $focus,
+      order: [.name, .email, .password, .nickname],
       keyboardToolbar: DSFormKeyboardToolbar(
         previous: .formsToolbarPrevious,
         next: .formsToolbarNext,
@@ -94,5 +106,20 @@ struct FormsShowcase: View {
 
   private func submit() {
     focus = model.submit()
+  }
+}
+
+extension View {
+  func showcasePrimaryAction(
+    _ title: LocalizedStringResource,
+    action: @escaping @MainActor () -> Void
+  ) -> some View {
+    safeAreaBar(edge: .bottom) {
+      Button(title, action: action)
+        .buttonStyle(.dsPrimary(size: .large))
+        .buttonSizing(.flexible)
+        .padding(.horizontal, .spacingS)
+        .padding(.vertical, .spacingXS)
+    }
   }
 }

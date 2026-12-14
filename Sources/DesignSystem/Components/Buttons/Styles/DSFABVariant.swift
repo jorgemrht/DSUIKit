@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum DSFABButtonVariant: Sendable, CaseIterable {
+public enum DSFABVariant: Sendable, CaseIterable {
   case primaryContainer
   case secondaryContainer
   case tertiaryContainer

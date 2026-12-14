@@ -2,15 +2,15 @@ import SwiftUI
 
 #if !os(visionOS)
 
-public struct DSGlassFABButtonStyle: ButtonStyle {
+public struct DSGlassFABStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled
 
-  private let variant: DSFABButtonVariant
+  private let variant: DSFABVariant
   private let size: DSButtonSize?
   private let appearance: DSButtonAppearance?
 
   public init(
-    variant: DSFABButtonVariant = .primaryContainer,
+    variant: DSFABVariant = .primaryContainer,
     size: DSButtonSize? = nil,
     appearance: DSButtonAppearance? = nil
   ) {
@@ -34,13 +34,13 @@ public struct DSGlassFABButtonStyle: ButtonStyle {
   }
 }
 
-public extension ButtonStyle where Self == DSGlassFABButtonStyle {
+public extension ButtonStyle where Self == DSGlassFABStyle {
   static var dsGlassFAB: Self {
     .init()
   }
 
   static func dsGlassFAB(
-    variant: DSFABButtonVariant = .primaryContainer,
+    variant: DSFABVariant = .primaryContainer,
     size: DSButtonSize? = nil,
     appearance: DSButtonAppearance? = nil
   ) -> Self {

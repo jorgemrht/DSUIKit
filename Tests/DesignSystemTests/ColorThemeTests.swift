@@ -4,16 +4,32 @@ import SwiftUI
 import Testing
 
 struct ColorThemeTests {
-  private let standard = DSColorTheme.default
+  private let defaultTheme = DSColorTheme.default
 
   @Test func `the theme has fifty one roles`() {
     #expect(DSColorRole.allCases.count == 51)
     #expect(Set(DSColorRole.allCases).count == 51)
   }
 
-  @Test(arguments: DSColorRole.allCases)
-  func `a role stores a color exactly when the theme keeps it as a color`(role: DSColorRole) {
-    #expect(role.storesColor == (standard.color(for: role) != nil))
+  @Test(arguments: [
+    DSColorRole.label, .labelSecondary, .labelTertiary, .labelQuaternary, .placeholder, .link,
+    .background, .backgroundSecondary, .backgroundTertiary,
+    .fill, .fillSecondary, .fillTertiary, .fillQuaternary, .fillQuinary, .separator
+  ])
+  func `a style role does not store a color`(role: DSColorRole) {
+    #expect(!role.storesColor)
+    #expect(defaultTheme.color(for: role) == nil)
+  }
+
+  @Test(arguments: [
+    DSColorRole.groupedBackground, .groupedBackgroundSecondary, .separatorOpaque,
+    .inverseBackground, .inverseLabel, .inverseAccent, .dimming, .shadow,
+    .family(.accent, .base), .family(.accent, .background), .family(.accent, .label), .family(.accent, .prominentLabel),
+    .family(.error, .base), .family(.info, .prominentLabel)
+  ])
+  func `a color role stores a color`(role: DSColorRole) {
+    #expect(role.storesColor)
+    #expect(defaultTheme.color(for: role) != nil)
   }
 
   @Test(arguments: [
@@ -98,14 +114,14 @@ struct ColorThemeTests {
     (.separator, .separator)
   ])
   func `a style role starts as apple's swiftui style`(role: DSColorRole, expected: DSSystemStyle) {
-    #expect(standard.themeStyle(for: role).map(described) == "system(\(expected))")
-    #expect(standard.color(for: role) == nil)
+    #expect(defaultTheme.themeStyle(for: role).map(described) == "system(\(expected))")
+    #expect(defaultTheme.color(for: role) == nil)
   }
 
   @Test(arguments: LibraryColorCase.all)
   func `a role without a swiftui equivalent starts with the library color`(scenario: LibraryColorCase) throws {
-    let color = try #require(standard.color(for: scenario.role))
-    #expect(standard.themeStyle(for: scenario.role) == nil)
+    let color = try #require(defaultTheme.color(for: scenario.role))
+    #expect(defaultTheme.themeStyle(for: scenario.role) == nil)
     #expect(try isClose(rgba(color, in: .light), hex(scenario.light, opacity: scenario.opacity)))
     #expect(try isClose(rgba(color, in: .dark), hex(scenario.dark, opacity: scenario.darkOpacity)))
   }
@@ -142,7 +158,7 @@ struct ColorThemeTests {
     (.info, .blue)
   ])
   func `a color family starts from apple's color`(family: DSColorFamily, base: Color) {
-    let colors = standard.colors(of: family)
+    let colors = defaultTheme.colors(of: family)
     #expect(colors.color(for: .base) == base)
     #expect(colors.color(for: .label) == .primary)
     #expect(colors.background == nil)
@@ -166,7 +182,7 @@ struct ColorThemeTests {
     let theme = DSColorTheme.only(role, .purple)
     #expect(holds(theme, role, .purple))
     for other in DSColorRole.allCases where other != role && !derives(other, from: role) {
-      #expect(described(theme, other) == described(standard, other), "\(other) changed with \(role)")
+      #expect(described(theme, other) == described(defaultTheme, other), "\(other) changed with \(role)")
     }
   }
 

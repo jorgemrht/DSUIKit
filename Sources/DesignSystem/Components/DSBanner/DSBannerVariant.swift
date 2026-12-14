@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum DSBannerStyle: Sendable, CaseIterable {
+public enum DSBannerVariant: Sendable, CaseIterable {
   case success
   case warning
   case error
@@ -8,25 +8,25 @@ public enum DSBannerStyle: Sendable, CaseIterable {
 }
 
 public extension View {
-  func dsBannerStyle(_ style: DSBannerStyle) -> some View {
-    modifier(DSBannerStyleModifier(style: style))
+  func dsBanner(_ variant: DSBannerVariant) -> some View {
+    modifier(DSBannerModifier(variant: variant))
   }
 }
 
-private struct DSBannerStyleModifier: ViewModifier {
-  let style: DSBannerStyle
+private struct DSBannerModifier: ViewModifier {
+  let variant: DSBannerVariant
 
   func body(content: Content) -> some View {
     content
       .dsKeepsClearOfFold()
       .font(.body.weight(.semibold))
-      .foregroundStyle(style.foreground)
-      .background(style.background, ignoresSafeAreaEdges: [.bottom, .horizontal])
+      .foregroundStyle(variant.foreground)
+      .background(variant.background, ignoresSafeAreaEdges: [.bottom, .horizontal])
       .background(.dsBackground, ignoresSafeAreaEdges: [.bottom, .horizontal])
   }
 }
 
-extension DSBannerStyle {
+extension DSBannerVariant {
   var symbol: DSColorFamilyShapeStyle {
     switch self {
     case .success: .dsSuccess

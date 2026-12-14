@@ -21,13 +21,14 @@ struct DSTextFieldAccessoryView: View {
       .labelStyle(.iconOnly)
       .buttonStyle(.plain)
       .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
-      .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
+      .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
       .opacity(showsButton ? 1 : 0)
       .disabled(!showsButton)
+      .accessibilityHidden(!showsButton)
 
-    case let .systemImage(systemSymbol):
+    case let .systemSymbol(systemSymbol):
       Image(systemSymbol: systemSymbol)
-        .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
+        .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
         .accessibilityHidden(true)
 
     case let .button(title, systemSymbol, action):
@@ -35,12 +36,12 @@ struct DSTextFieldAccessoryView: View {
         .labelStyle(.iconOnly)
         .buttonStyle(.plain)
         .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
-        .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
+        .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
 
     case let .text(text):
       Text(text)
         .font(.body)
-        .foregroundStyle(appearance.promptColor(isEnabled: isEnabled))
+        .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
     }
   }
 }
