@@ -3343,6 +3343,42 @@
         }
       }
     },
+    "labels.featureDescription" : {
+      "comment" : "Description of the feature row sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A native label whose title holds a title and a description."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un label nativo cuyo título lleva un título y una descripción."
+          }
+        }
+      }
+    },
+    "labels.featureTitle" : {
+      "comment" : "Title of the feature row sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works on every device"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona en todos los dispositivos"
+          }
+        }
+      }
+    },
     "labels.group.customSpacing" : {
       "comment" : "Header of a label sample with custom spacing.",
       "extractionState" : "manual",
@@ -3357,6 +3393,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espaciado personalizado"
+          }
+        }
+      }
+    },
+    "labels.group.featureRow" : {
+      "comment" : "Header of the feature row sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feature row"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fila de característica"
+          }
+        }
+      }
+    },
+    "labels.group.iconTint" : {
+      "comment" : "Header of the labels with a tinted icon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon tint"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color del icono"
           }
         }
       }
@@ -3397,6 +3469,24 @@
         }
       }
     },
+    "labels.ready" : {
+      "comment" : "Sample label with an OK icon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready to share"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo para compartir"
+          }
+        }
+      }
+    },
     "labels.share" : {
       "comment" : "Sample label with a share icon.",
       "extractionState" : "manual",
@@ -3411,6 +3501,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir"
+          }
+        }
+      }
+    },
+    "labels.warning" : {
+      "comment" : "Sample warning label.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The simulator is not running"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El simulador no está en marcha"
           }
         }
       }

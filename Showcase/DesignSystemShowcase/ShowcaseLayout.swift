@@ -18,6 +18,28 @@ struct LabelsShowcase: View {
         Label { Text(.labelsShare) } icon: { Image(systemSymbol: .share) }
           .labelStyle(.ds(iconEdge: .trailing, spacing: .spacingS))
       }
+
+      ShowcaseGroup(title: .labelsGroupIconTint) {
+        Label { Text(.labelsWarning) } icon: { Image(systemSymbol: .warning) }
+          .labelStyle(.ds(iconTint: .dsWarning))
+        Label { Text(.labelsReady) } icon: { Image(systemSymbol: .checkmark) }
+          .labelStyle(.ds(iconTint: .dsSuccess))
+      }
+
+      ShowcaseGroup(title: .labelsGroupFeatureRow) {
+        Label {
+          VStack(alignment: .leading, spacing: .spacingXXXS) {
+            Text(.labelsFeatureTitle)
+              .font(.headline)
+            Text(.labelsFeatureDescription)
+              .foregroundStyle(.dsLabel.secondary)
+          }
+        } icon: {
+          Image(systemSymbol: .star)
+            .font(.title)
+        }
+        .labelStyle(.ds(spacing: .spacingS, iconTint: .dsAccent))
+      }
     }
   }
 }

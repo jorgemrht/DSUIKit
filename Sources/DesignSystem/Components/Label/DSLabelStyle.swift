@@ -3,17 +3,27 @@ import SwiftUI
 public struct DSLabelStyle: LabelStyle {
   let iconEdge: HorizontalEdge
   let spacing: CGFloat
+  var iconTint: AnyShapeStyle?
 
   public func makeBody(configuration: Configuration) -> some View {
     HStack(spacing: spacing) {
       switch iconEdge {
       case .leading:
-        configuration.icon
+        icon(configuration)
         configuration.title
       case .trailing:
         configuration.title
-        configuration.icon
+        icon(configuration)
       }
+    }
+  }
+
+  @ViewBuilder
+  private func icon(_ configuration: Configuration) -> some View {
+    if let iconTint {
+      configuration.icon.foregroundStyle(iconTint)
+    } else {
+      configuration.icon
     }
   }
 }
@@ -25,6 +35,14 @@ public extension LabelStyle where Self == DSLabelStyle {
 
   static func ds(iconEdge: HorizontalEdge = .leading, spacing: CGFloat = .spacingXXS) -> Self {
     .init(iconEdge: iconEdge, spacing: spacing)
+  }
+
+  static func ds(
+    iconEdge: HorizontalEdge = .leading,
+    spacing: CGFloat = .spacingXXS,
+    iconTint: some ShapeStyle
+  ) -> Self {
+    .init(iconEdge: iconEdge, spacing: spacing, iconTint: AnyShapeStyle(iconTint))
   }
 }
 
@@ -41,6 +59,20 @@ private extension DSSystemSymbol {
         .labelStyle(.ds)
       Label { Text(verbatim: "Trailing icon") } icon: { Image(systemSymbol: .chevron) }
         .labelStyle(.ds(iconEdge: .trailing))
+      Label { Text(verbatim: "Warning") } icon: { Image(systemSymbol: .star) }
+        .labelStyle(.ds(iconTint: .dsWarning))
+      Label {
+        VStack(alignment: .leading) {
+          Text(verbatim: "Feature")
+            .font(.headline)
+          Text(verbatim: "A title and a description under it.")
+            .foregroundStyle(.dsLabel.secondary)
+        }
+      } icon: {
+        Image(systemSymbol: .star)
+          .font(.title)
+      }
+      .labelStyle(.ds(spacing: .spacingS, iconTint: .dsAccent))
     }
   }
 }

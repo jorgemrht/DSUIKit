@@ -112,7 +112,7 @@ Validation rules come from the app. The library runs them and shows the result u
 | Component | What it is | Options |
 | --- | --- | --- |
 | `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered, glass on Apple's Liquid Glass), corner style, padding, appearance, 1 pt border, interactive glass |
-| `ds` (`labelStyle`) | Label style | icon edge (leading or trailing), spacing |
+| `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, icon tint |
 | `DSDivider` | Divider in the theme separator role | color (any shape style) |
 | `DSLoadMoreRow` | Last row of a paginated list | loading state, load action |
 | `dsScreenScroll` | Makes a screen scroll only when its content is taller than the screen | none |
@@ -120,6 +120,20 @@ Validation rules come from the app. The library runs them and shows the result u
 | `DSRemoteImage` | Asynchronous image with a failure state | content mode, failure symbol, accessibility label |
 | `DSSystemSymbol` | Typed SF Symbol name | none |
 | `dsAnimation` | `animation(_:value:)` that does not animate, or animates gently, while Reduce Motion is on | an Apple animation, such as `.snappy` or `.smooth`; an optional `reduced` animation; the value to watch |
+
+A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(iconTint: .dsWarning))`. A feature row, the symbol with a title and a description under it of a welcome or What's New screen, is also a native `Label`, whose title holds both texts; SwiftUI has no other type for it:
+
+```swift
+Label {
+  VStack(alignment: .leading) {
+    Text(title).font(.headline)
+    Text(description).foregroundStyle(.dsLabel.secondary)
+  }
+} icon: {
+  Image(systemSymbol: symbol).font(.title)
+}
+.labelStyle(.ds(spacing: .spacingS, iconTint: .dsAccent))
+```
 
 `dsAnimation(_:reduced:value:)` reads `accessibilityReduceMotion`. While it is on, it passes `reduced` to `animation(_:value:)`: `nil` by default, so the view changes without moving, or a gentle Apple animation such as `.easeInOut` for a change that should still be seen, such as an opacity fade. The Accessibility guidelines ask to reduce motion, not every change: tighter springs and fades instead of movement. A movement stays a movement with any animation, so use `reduced` for changes that do not move, and change the transition itself to turn movement into a fade. The package adds no durations or curves of its own. It covers only that modifier: `withAnimation { }` is a function, not a view, and cannot read the environment, so code that animates with it reads `accessibilityReduceMotion` itself.
 
