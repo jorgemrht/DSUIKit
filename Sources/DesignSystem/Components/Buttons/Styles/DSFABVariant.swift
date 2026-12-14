@@ -5,19 +5,11 @@ public enum DSFABVariant: Sendable, CaseIterable {
   case secondaryContainer
   case tertiaryContainer
 
-  var appearance: DSButtonAppearance {
+  var tint: DSColorFamilyShapeStyle {
     switch self {
-    case .primaryContainer: .primaryContainer
-    case .secondaryContainer: .secondaryContainer
-    case .tertiaryContainer: .tertiaryContainer
-    }
-  }
-
-  var glassAppearance: DSButtonAppearance {
-    switch self {
-    case .primaryContainer: .glassPrimary
-    case .secondaryContainer: .glassSecondaryAccent
-    case .tertiaryContainer: .glassTertiaryAccent
+    case .primaryContainer: .dsAccent
+    case .secondaryContainer: .dsSecondaryAccent
+    case .tertiaryContainer: .dsTertiaryAccent
     }
   }
 }

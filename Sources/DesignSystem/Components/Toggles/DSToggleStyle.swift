@@ -1,107 +1,71 @@
 import SwiftUI
 
+public struct DSToggleStyle: ToggleStyle {
+  let variant: DSToggleVariant
+  let tint: AnyShapeStyle
+
+  public func makeBody(configuration: Configuration) -> some View {
+    switch variant {
+    case .switch:
+      Toggle(configuration)
+        .toggleStyle(.switch)
+        .tint(tint)
+    case .checkbox:
+      #if os(macOS)
+      Toggle(configuration)
+        .toggleStyle(.checkbox)
+        .tint(tint)
+      #else
+      Button {
+        configuration.isOn.toggle()
+      } label: {
+        configuration.label
+      }
+      .buttonStyle(DSCheckboxButtonStyle(isOn: configuration.isOn, tint: tint))
+      .accessibilityAddTraits(.isToggle)
+      #endif
+    }
+  }
+}
+
 enum DSToggleVariant: CaseIterable {
   case `switch`
   case checkbox
 }
 
-public struct DSToggleStyle: ToggleStyle {
-  let variant: DSToggleVariant
-  let appearance: DSToggleAppearance
-
-  public func makeBody(configuration: Configuration) -> some View {
-    Button {
-      configuration.isOn.toggle()
-    } label: {
-      configuration.label
-    }
-    .buttonStyle(DSToggleButtonStyle(isOn: configuration.isOn, variant: variant, appearance: appearance))
-  }
-}
-
 public extension ToggleStyle where Self == DSToggleStyle {
   static var dsSwitch: Self {
-    .init(variant: .switch, appearance: .default)
+    .dsSwitch()
   }
 
-  static func dsSwitch(appearance: DSToggleAppearance) -> Self {
-    .init(variant: .switch, appearance: appearance)
+  static func dsSwitch(tint: some ShapeStyle = .dsAccent) -> Self {
+    .init(variant: .switch, tint: AnyShapeStyle(tint))
   }
 
   static var dsCheckbox: Self {
-    .init(variant: .checkbox, appearance: .default)
+    .dsCheckbox()
   }
 
-  static func dsCheckbox(appearance: DSToggleAppearance) -> Self {
-    .init(variant: .checkbox, appearance: appearance)
-  }
-}
-
-private struct DSToggleButtonStyle: ButtonStyle {
-  @Environment(\.isEnabled) private var isEnabled
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @ScaledMetric(relativeTo: .body) private var scale: CGFloat = 1
-
-  let isOn: Bool
-  let variant: DSToggleVariant
-  let appearance: DSToggleAppearance
-
-  func makeBody(configuration: Configuration) -> some View {
-    let label = configuration.label
-      .foregroundStyle(appearance.labelColor(isEnabled: isEnabled))
-      .frame(maxWidth: .infinity, alignment: .leading)
-    let state = DSToggleControlState(
-      isOn: isOn,
-      isPressed: configuration.isPressed,
-      isEnabled: isEnabled,
-      appearance: appearance,
-      scale: scale
-    )
-
-    HStack(spacing: .spacingS) {
-      switch variant {
-      case .switch:
-        label
-        DSSwitchControl(state: state)
-      case .checkbox:
-        DSCheckboxControl(state: state)
-        label
-      }
-    }
-    .frame(minHeight: .controlSizeS)
-    .contentShape(.rect)
-    .dsFocusEffect(.rect(cornerRadius: .cornerRadiusS))
-    .animation(reduceMotion ? nil : .snappy, value: isOn)
-    .animation(reduceMotion ? nil : .snappy, value: configuration.isPressed)
+  static func dsCheckbox(tint: some ShapeStyle = .dsAccent) -> Self {
+    .init(variant: .checkbox, tint: AnyShapeStyle(tint))
   }
 }
 
 #if DEBUG
-private struct TogglePreviewScreen: View {
-  @State private var isSwitchOn = true
-  @State private var isCheckboxOn = true
+#Preview("Toggles") {
+  @Previewable @State var isOn = true
+  @Previewable @State var isChecked = false
 
-  var body: some View {
-    VStack(spacing: .spacingS) {
-      Toggle(isOn: $isSwitchOn) { Text(verbatim: "Notifications") }
+  DSThemePreview {
+    VStack(alignment: .leading, spacing: .spacingS) {
+      Toggle(isOn: $isOn) { Text(verbatim: "Notifications") }
         .toggleStyle(.dsSwitch)
-      Toggle(isOn: .constant(false)) { Text(verbatim: "Off") }
-        .toggleStyle(.dsSwitch)
-      Toggle(isOn: .constant(true)) { Text(verbatim: "Disabled on") }
-        .toggleStyle(.dsSwitch)
-        .disabled(true)
-      Toggle(isOn: $isCheckboxOn) { Text(verbatim: "Accept the terms") }
+      Toggle(isOn: $isChecked) { Text(verbatim: "Accept the terms") }
         .toggleStyle(.dsCheckbox)
-      Toggle(isOn: .constant(false)) { Text(verbatim: "Disabled off") }
-        .toggleStyle(.dsCheckbox)
+      Toggle(isOn: .constant(true)) { Text(verbatim: "Disabled") }
+        .toggleStyle(.dsSwitch)
         .disabled(true)
     }
-  }
-}
-
-#Preview("Toggles") {
-  DSThemePreview {
-    TogglePreviewScreen()
   }
 }
 #endif

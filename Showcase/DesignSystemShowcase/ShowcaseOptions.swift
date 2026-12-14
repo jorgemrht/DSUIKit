@@ -55,16 +55,6 @@ enum ShowcaseControlSize: CaseIterable, Identifiable {
   }
 }
 
-extension DSButtonSize {
-  var title: LocalizedStringResource {
-    switch self {
-    case .small: .optionSizeSmall
-    case .medium: .optionSizeMedium
-    case .large: .optionSizeLarge
-    }
-  }
-}
-
 extension DSIconButtonProminence {
   var title: LocalizedStringResource {
     switch self {

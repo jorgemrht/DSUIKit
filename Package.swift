@@ -25,8 +25,7 @@ let package = Package(
     ),
     .testTarget(
       name: "DesignSystemTests",
-      dependencies: ["dsUIkit"],
-      exclude: ["References"]
+      dependencies: ["dsUIkit"]
     )
   ]
 )

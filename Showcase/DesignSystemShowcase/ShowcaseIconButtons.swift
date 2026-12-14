@@ -5,9 +5,7 @@ struct IconAndFABShowcase: View {
   var body: some View {
     ShowcasePage {
       iconButtons
-      iconButtonSizing
       fabs
-      fabSizing
     }
   }
 
@@ -36,33 +34,9 @@ struct IconAndFABShowcase: View {
       }
     }
 
-    ShowcaseGroup(title: .iconButtonsGroupIconButtonAppearance) {
-      ShowcaseOptions {
-        ShowcaseOption(title: .iconButtonsAppearanceContainer) {
-          DSIconButton(
-            .iconButtonsFavorite,
-            systemSymbol: .heart,
-            appearance: .filled(.dsWarning.background, foreground: .dsWarning.label)
-          ) {}
-        }
-        ShowcaseOption(title: .iconButtonsAppearancePlain) {
-          Button(.iconButtonsShare, systemSymbol: .share) {}
-            .buttonStyle(.dsIcon(appearance: .plain(.dsSuccess)))
-        }
-      }
-    }
-  }
-
-  @ViewBuilder
-  private var iconButtonSizing: some View {
-    ShowcaseGroup(title: .iconButtonsGroupIconButtonSizes) {
-      ShowcaseOptions {
-        ForEach(DSButtonSize.allCases, id: \.self) { size in
-          ShowcaseOption(title: size.title) {
-            DSIconButton(.iconButtonsSearch, systemSymbol: .search, prominence: .secondary, size: size) {}
-          }
-        }
-      }
+    ShowcaseGroup(title: .iconButtonsGroupTint) {
+      Button(.iconButtonsFavorite, systemSymbol: .heart) {}
+        .buttonStyle(.dsIcon(prominence: .secondary, tint: .dsWarning))
     }
 
     ShowcaseGroup(title: .iconButtonsGroupIconButtonControlSize) {
@@ -75,16 +49,6 @@ struct IconAndFABShowcase: View {
           }
         }
       }
-    }
-
-    ShowcaseGroup(title: .iconButtonsGroupIconButtonCustomSize) {
-      DSIconButton(
-        .iconButtonsFavorite,
-        systemSymbol: .heart,
-        prominence: .secondary,
-        diameter: .controlSizeXL,
-        font: .title
-      ) {}
     }
   }
 
@@ -103,41 +67,6 @@ struct IconAndFABShowcase: View {
       }
     }
 
-    ShowcaseGroup(title: .iconButtonsGroupFabAppearance) {
-      Button(.iconButtonsAdd, systemSymbol: .add) {}
-        .buttonStyle(.dsFAB(appearance: .filled(.dsSuccess, foreground: .dsSuccess.prominentLabel)))
-    }
-
-    ShowcaseGroup(title: .iconButtonsGroupFabShadow) {
-      ShowcaseOptions {
-        ShowcaseOption(title: .iconButtonsShadowFloating) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(shadow: .floating))
-        }
-        ShowcaseOption(title: .iconButtonsShadowRaised) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(shadow: .raised))
-        }
-        ShowcaseOption(title: .iconButtonsShadowCustom) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(shadow: .showcaseCustom))
-        }
-        ShowcaseOption(title: .iconButtonsShadowNone) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(shadow: nil))
-        }
-      }
-    }
-  }
-
-  @ViewBuilder
-  private var fabSizing: some View {
-    ShowcaseGroup(title: .iconButtonsGroupFabSizes) {
-      ShowcaseOptions {
-        ForEach(DSButtonSize.allCases, id: \.self) { size in
-          ShowcaseOption(title: size.title) {
-            Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(size: size))
-          }
-        }
-      }
-    }
-
     ShowcaseGroup(title: .iconButtonsGroupFabControlSize) {
       ShowcaseOptions {
         ForEach(ShowcaseControlSize.allCases) { size in
@@ -150,8 +79,4 @@ struct IconAndFABShowcase: View {
       }
     }
   }
-}
-
-extension DSShadow {
-  static let showcaseCustom = DSShadow(color: .dsAccent, radius: .spacingXS, x: .spacingXXXS, y: .spacingXXS)
 }

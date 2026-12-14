@@ -60,13 +60,13 @@ Every name uses the `DS` or `ds` prefix. Styles apply with the matching SwiftUI 
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsPrimary`, `dsSecondary`, `dsBordered`, `dsTertiary` | Text buttons, one per emphasis level | size (small, medium, large), corner style, appearance; the `.destructive` role switches to the error colors |
-| `dsIcon`, `DSIconButton` | Icon-only button | prominence (plain, secondary, primary), size, diameter and font, appearance; the `.destructive` role switches to the error colors |
-| `dsFAB` | Floating action button | variant (primary, secondary or tertiary container), size, shadow, appearance |
-| `dsGlassIcon`, `dsGlassFAB` | Liquid Glass versions of icon and FAB | prominence or variant, size, appearance; the `.destructive` role switches the icon to the error colors |
+| `dsPrimary`, `dsSecondary`, `dsTertiary` | Apple's `.borderedProminent`, `.bordered` and `.borderless` with the theme's tint | tint, corner style; the `.destructive` role tints with the error color |
+| `dsGlass`, `dsGlassProminent` | Apple's `.glass` and `.glassProminent` with the theme's tint | tint, corner style |
+| `dsIcon`, `DSIconButton`, `dsGlassIcon` | Icon-only circular button on the same native styles | prominence (plain, secondary, primary), tint; the `.destructive` role tints with the error color |
+| `dsFAB`, `dsGlassFAB` | Floating action button: a prominent circular button | variant (primary, secondary or tertiary accent) |
 | `DSGlassButtonGroup` | Groups glass buttons so they merge and morph | spacing |
 
-Text buttons follow `controlSize` and `buttonSizing`. On iOS, buttons are drawn at the sizes of Apple's UI kit and keep a 44 × 44 pt hit target ([Details from Apple's UI kit](Documentation/Theme.md#details-from-apples-ui-kit)). Glass buttons are not available on visionOS.
+Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, focus and hover are the system's on each platform: set them with `controlSize` and `buttonSizing`. On visionOS, where buttons are already glass, the glass styles use `.bordered` and `.borderedProminent`, and `DSGlassButtonGroup` is not available.
 
 ### Inputs
 
@@ -75,7 +75,7 @@ Text buttons follow `controlSize` and `buttonSizing`. On iOS, buttons are drawn 
 | `dsTextField`, `dsTextFieldVariant` | Look of a `TextField` or `SecureField`, applied to the field itself | variant (plain, tinted, bordered, underlined), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
 | `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system symbol, button, text |
 | `DSTextArea` | Multi-line input | prompt, minimum height, maximum length, character count, state, corner style, appearance |
-| `dsSwitch`, `dsCheckbox` | Toggle styles | appearance |
+| `dsSwitch`, `dsCheckbox` | Apple's `.switch`, and `.checkbox` on macOS, with the theme's tint; the other platforms have no checkbox, so the package draws one | tint |
 
 Field state is `normal`, `focused` or `error`.
 
@@ -83,14 +83,12 @@ Field state is `normal`, `focused` or `error`.
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `DSFormStyle` (`.ds`) | Form style that draws each section on a card | none |
+| `DSFormStyle` (`.ds`) | Apple's grouped form on the theme's grouped background | none |
 | `dsForm` | Gives the fields below it the validation and, when it receives a focus binding, the focus and an optional keyboard toolbar (iOS only) | validation, focus, focus order, keyboard toolbar texts |
 | `dsField` | Moves the focus to the next field on Return and validates when the field changes or loses focus; needs a `dsForm` with a focus binding | field, value, validator, submit action |
 | `dsValidated`, `dsFieldMessage` | Validation and message for controls without focus, such as a picker; a form made only of these uses `dsForm(validation:)` | field, value, validator, result |
 | `DSValidator`, `DSValidation`, `DSValidationResult` | The rule the app supplies and its result | message as a localized resource |
 | `DSFormValidation` | Results of every field, held by the app | first invalid field, has errors |
-| `DSLabeledContentStyle` (`.ds`) | Row with a label, a value and an optional disclosure symbol | disclosure symbol |
-| `DSDatePickerStyle` (`.ds`) | Compact date picker in the same row; not on tvOS or watchOS | none |
 
 `dsForm` follows the declaration order of the field enum for Return and for the keyboard toolbar. When the enum also has cases for controls that do not take focus, such as pickers, pass `order` with only the cases that do; otherwise Return on the last text field moves the focus to a control that has none. `DSFormValidation.firstInvalid` also follows declaration order, and `firstInvalid(in:)` takes the same `order`.
 
@@ -104,7 +102,7 @@ Validation rules come from the app. The library runs them and shows the result u
 | --- | --- | --- |
 | `DSBanner` | Message anchored to an edge | variant (success, warning, error, info), system symbol, optional dismiss |
 | `dsBanner` | The banner look for any view | variant |
-| `dsCircular`, `dsLinear` | Progress styles, determinate or indeterminate | appearance |
+| `dsCircular`, `dsLinear` | Apple's `.circular` and `.linear` with the theme's tint | tint |
 | `dsLoading` | Blocks a screen with a progress card | optional message |
 | `dsSkeleton` | Turns the view into its own loading placeholder | appearance |
 | `dsAppUpdate`, `DSAppUpdateView` | Optional or forced app update prompt | texts, system symbol, actions |
@@ -173,12 +171,12 @@ The full guide, with every role, what each component uses, contrast and the two 
 
 | Convention | How it works |
 | --- | --- |
-| Appearance | Toggles, progress, cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. Buttons have presets such as `.bordered(_:)`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
-| Corner style | `dsCornerStyle(_:)` on a container changes text buttons, fields, text areas and cards below it. A value passed to a component always wins. |
+| Appearance | Buttons, toggles and progress are Apple's controls and take a `tint`. Cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
+| Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons, and fields, text areas and cards below it. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to `dsCard` always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
 | Texts and symbols | The package defines no text and no symbol. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every `DSSystemSymbol`. |
-| Accessibility | Custom styles keep the behavior of the SwiftUI control they replace. Animations stop with Reduce Motion. |
+| Accessibility | Controls Apple has are Apple's, with their accessibility. The few the package draws, such as the checkbox outside macOS, keep the behavior of the control they stand for. Animations stop with Reduce Motion. |
 
 ## Example project
 

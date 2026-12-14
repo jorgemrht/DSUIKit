@@ -46,15 +46,16 @@ public struct DSAppUpdateView: View {
       Button(action: onUpdate) {
         Text(texts.updateButtonTitle)
       }
-      .buttonStyle(.dsPrimary(size: .large))
+      .buttonStyle(.dsPrimary)
       if !appUpdate.isRequired {
         Button(action: onDismiss) {
           Text(texts.dismissButtonTitle)
         }
-        .buttonStyle(.dsTertiary(size: .large))
+        .buttonStyle(.dsTertiary)
       }
     }
     .buttonSizing(.flexible)
+    .controlSize(.large)
     .padding(.horizontal, .spacingL)
     .padding(.bottom, .spacingS)
   }

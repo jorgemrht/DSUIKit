@@ -23,7 +23,7 @@ struct ThemedComponents: View {
       }
 
       Button(.themeSampleCancelTrip, role: .destructive) {}
-        .buttonStyle(.dsBordered)
+        .buttonStyle(.dsSecondary)
 
       VStack(alignment: .leading, spacing: .spacingXXXS) {
         Text(.themeSampleCardTitle)

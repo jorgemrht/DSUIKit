@@ -379,114 +379,6 @@
         }
       }
     },
-    "buttons.appearance.bordered" : {
-      "comment" : "Sample button outlined in the warning colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bordered · warning"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con borde · aviso"
-          }
-        }
-      }
-    },
-    "buttons.appearance.container" : {
-      "comment" : "Sample button on the information container colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Container · info"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenedor · info"
-          }
-        }
-      }
-    },
-    "buttons.appearance.filled" : {
-      "comment" : "Sample button filled with the success colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filled · success"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relleno · éxito"
-          }
-        }
-      }
-    },
-    "buttons.appearance.plain" : {
-      "comment" : "Sample plain button in the tertiary accent colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plain · tertiary accent"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sencillo · acento terciario"
-          }
-        }
-      }
-    },
-    "buttons.appearance.text" : {
-      "comment" : "Sample text button in the secondary accent colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text · secondary accent"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texto · acento secundario"
-          }
-        }
-      }
-    },
-    "buttons.bordered" : {
-      "comment" : "Sample button on the Buttons page. Shows the bordered hierarchy.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bordered"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con borde"
-          }
-        }
-      }
-    },
     "buttons.capsule" : {
       "comment" : "Sample button on the Buttons page. Shows capsule corners.",
       "extractionState" : "manual",
@@ -541,60 +433,6 @@
         }
       }
     },
-    "buttons.custom.disabled" : {
-      "comment" : "Disabled sample button drawn with an appearance built part by part.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom · disabled"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalizado · desactivado"
-          }
-        }
-      }
-    },
-    "buttons.custom.enabled" : {
-      "comment" : "Sample button drawn with an appearance built part by part.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalizado"
-          }
-        }
-      }
-    },
-    "buttons.custom.withoutBackground" : {
-      "comment" : "Sample button with a custom appearance that has a border and no background.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom · no background"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalizado · sin fondo"
-          }
-        }
-      }
-    },
     "buttons.delete" : {
       "comment" : "Sample button on the Buttons page. A destructive action that deletes an item.",
       "extractionState" : "manual",
@@ -631,42 +469,6 @@
         }
       }
     },
-    "buttons.group.appearanceFactories" : {
-      "comment" : "Header of a group of samples on the Buttons page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearances from a color"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apariencias a partir de un color"
-          }
-        }
-      }
-    },
-    "buttons.group.appearancePresets" : {
-      "comment" : "Header of a group of samples on the Buttons page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance presets"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apariencias predefinidas"
-          }
-        }
-      }
-    },
     "buttons.group.controlSize" : {
       "comment" : "Header of a group of samples on the Buttons page.",
       "extractionState" : "manual",
@@ -699,24 +501,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estilo de esquinas"
-          }
-        }
-      }
-    },
-    "buttons.group.customAppearance" : {
-      "comment" : "Header of a group of samples on the Buttons page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apariencia personalizada"
           }
         }
       }
@@ -811,24 +595,6 @@
         }
       }
     },
-    "buttons.group.sizes" : {
-      "comment" : "Header of the button size samples.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sizes"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tamaños"
-          }
-        }
-      }
-    },
     "buttons.group.symbol" : {
       "comment" : "Header of a group of samples on the Buttons page.",
       "extractionState" : "manual",
@@ -847,218 +613,20 @@
         }
       }
     },
-    "buttons.preset.bordered" : {
-      "comment" : "Sample button drawn with the bordered appearance preset.",
+    "buttons.group.tint" : {
+      "comment" : "Header of the tinted button samples.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bordered"
+            "value" : "Tint"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con borde"
-          }
-        }
-      }
-    },
-    "buttons.preset.destructiveBordered" : {
-      "comment" : "Sample button drawn with the destructive bordered appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructive bordered"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructivo con borde"
-          }
-        }
-      }
-    },
-    "buttons.preset.destructivePrimary" : {
-      "comment" : "Sample button drawn with the destructive primary appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructive primary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructivo principal"
-          }
-        }
-      }
-    },
-    "buttons.preset.destructiveSecondary" : {
-      "comment" : "Sample button drawn with the destructive secondary appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructive secondary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructivo secundario"
-          }
-        }
-      }
-    },
-    "buttons.preset.destructiveTertiary" : {
-      "comment" : "Sample button drawn with the destructive tertiary appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructive tertiary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destructivo terciario"
-          }
-        }
-      }
-    },
-    "buttons.preset.plain" : {
-      "comment" : "Sample button drawn with the plain appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sencillo"
-          }
-        }
-      }
-    },
-    "buttons.preset.primary" : {
-      "comment" : "Sample button drawn with the primary appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Principal"
-          }
-        }
-      }
-    },
-    "buttons.preset.primaryContainer" : {
-      "comment" : "Sample button drawn with the primary container appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primary container"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenedor principal"
-          }
-        }
-      }
-    },
-    "buttons.preset.secondary" : {
-      "comment" : "Sample button drawn with the secondary appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secondary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secundario"
-          }
-        }
-      }
-    },
-    "buttons.preset.secondaryContainer" : {
-      "comment" : "Sample button drawn with the secondary container appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secondary container"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenedor secundario"
-          }
-        }
-      }
-    },
-    "buttons.preset.tertiary" : {
-      "comment" : "Sample button drawn with the tertiary appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tertiary"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terciario"
-          }
-        }
-      }
-    },
-    "buttons.preset.tertiaryContainer" : {
-      "comment" : "Sample button drawn with the tertiary container appearance preset.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tertiary container"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenedor terciario"
+            "value" : "Tinte"
           }
         }
       }
@@ -1113,6 +681,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terciario"
+          }
+        }
+      }
+    },
+    "buttons.tint.info" : {
+      "comment" : "Sample button tinted with the info color.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información"
+          }
+        }
+      }
+    },
+    "buttons.tint.success" : {
+      "comment" : "Sample button tinted with the success color.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Success"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Éxito"
+          }
+        }
+      }
+    },
+    "buttons.tint.warning" : {
+      "comment" : "Sample button tinted with the warning color.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warning"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aviso"
           }
         }
       }
@@ -3235,42 +2857,6 @@
         }
       }
     },
-    "glass.group.fabAppearance" : {
-      "comment" : "Header of a group of samples on the Glass page. FAB stands for floating action button.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glass FAB · appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB de cristal · apariencia"
-          }
-        }
-      }
-    },
-    "glass.group.fabSizes" : {
-      "comment" : "Header of a group of samples on the Glass page. FAB stands for floating action button.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glass FAB · sizes"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB de cristal · tamaños"
-          }
-        }
-      }
-    },
     "glass.group.icon" : {
       "comment" : "Header of the glass icon button samples.",
       "extractionState" : "manual",
@@ -3285,24 +2871,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Icono de cristal"
-          }
-        }
-      }
-    },
-    "glass.group.iconAppearance" : {
-      "comment" : "Header of a group of samples on the Glass page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glass icon · appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icono de cristal · apariencia"
           }
         }
       }
@@ -3325,20 +2893,38 @@
         }
       }
     },
-    "glass.group.iconSizes" : {
-      "comment" : "Header of a group of samples on the Glass page.",
+    "glass.group.text" : {
+      "comment" : "Header of the glass text button samples.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glass icon · sizes"
+            "value" : "Text buttons"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icono de cristal · tamaños"
+            "value" : "Botones con texto"
+          }
+        }
+      }
+    },
+    "glass.group.tint" : {
+      "comment" : "Header of the tinted glass button sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tint"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinte"
           }
         }
       }
@@ -3415,6 +3001,42 @@
         }
       }
     },
+    "glass.text" : {
+      "comment" : "Sample glass button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glass"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal"
+          }
+        }
+      }
+    },
+    "glass.textProminent" : {
+      "comment" : "Sample prominent glass button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prominent glass"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal destacado"
+          }
+        }
+      }
+    },
     "glass.unavailable" : {
       "comment" : "Shown on platforms without the glass effect.",
       "extractionState" : "manual",
@@ -3447,42 +3069,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir"
-          }
-        }
-      }
-    },
-    "iconButtons.appearance.container" : {
-      "comment" : "Caption of an icon button sample on a container colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Container"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenedor"
-          }
-        }
-      }
-    },
-    "iconButtons.appearance.plain" : {
-      "comment" : "Caption of a plain icon button sample in a custom colour.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sencillo"
           }
         }
       }
@@ -3559,24 +3145,6 @@
         }
       }
     },
-    "iconButtons.group.fabAppearance" : {
-      "comment" : "Header of a group of samples on the Icon & FAB page. FAB stands for floating action button.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB · appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB · apariencia"
-          }
-        }
-      }
-    },
     "iconButtons.group.fabControlSize" : {
       "comment" : "Header of a group of samples on the Icon & FAB page. FAB stands for floating action button.",
       "extractionState" : "manual",
@@ -3591,42 +3159,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FAB · tamaño de control"
-          }
-        }
-      }
-    },
-    "iconButtons.group.fabShadow" : {
-      "comment" : "Header of a group of samples on the Icon & FAB page. FAB stands for floating action button.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB · shadow"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB · sombra"
-          }
-        }
-      }
-    },
-    "iconButtons.group.fabSizes" : {
-      "comment" : "Header of the floating action button size samples.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB · sizes"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FAB · tamaños"
           }
         }
       }
@@ -3649,24 +3181,6 @@
         }
       }
     },
-    "iconButtons.group.iconButtonAppearance" : {
-      "comment" : "Header of a group of samples on the Icon & FAB page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icon button · appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Botón de icono · apariencia"
-          }
-        }
-      }
-    },
     "iconButtons.group.iconButtonControlSize" : {
       "comment" : "Header of a group of samples on the Icon & FAB page.",
       "extractionState" : "manual",
@@ -3685,38 +3199,20 @@
         }
       }
     },
-    "iconButtons.group.iconButtonCustomSize" : {
-      "comment" : "Header of a group of samples on the Icon & FAB page.",
+    "iconButtons.group.tint" : {
+      "comment" : "Header of the tinted icon button sample.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icon button · custom size"
+            "value" : "Tint"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Botón de icono · tamaño personalizado"
-          }
-        }
-      }
-    },
-    "iconButtons.group.iconButtonSizes" : {
-      "comment" : "Header of the icon button size samples.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icon button · sizes"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Botón de icono · tamaños"
+            "value" : "Tinte"
           }
         }
       }
@@ -3735,96 +3231,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar"
-          }
-        }
-      }
-    },
-    "iconButtons.shadow.custom" : {
-      "comment" : "Caption of a floating action button sample with a custom shadow.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalizada"
-          }
-        }
-      }
-    },
-    "iconButtons.shadow.floating" : {
-      "comment" : "Caption of a floating action button sample with the floating shadow.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Floating"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flotante"
-          }
-        }
-      }
-    },
-    "iconButtons.shadow.none" : {
-      "comment" : "Caption of a floating action button sample without a shadow.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ninguna"
-          }
-        }
-      }
-    },
-    "iconButtons.shadow.raised" : {
-      "comment" : "Caption of a floating action button sample with the raised shadow.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raised"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elevada"
-          }
-        }
-      }
-    },
-    "iconButtons.share" : {
-      "comment" : "Accessibility label of a sample icon button with a share icon.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartir"
           }
         }
       }
@@ -4207,60 +3613,6 @@
         }
       }
     },
-    "option.size.large" : {
-      "comment" : "Title or caption of a sample drawn with the large button size.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Large"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grande"
-          }
-        }
-      }
-    },
-    "option.size.medium" : {
-      "comment" : "Title or caption of a sample drawn with the medium button size.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medium"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mediano"
-          }
-        }
-      }
-    },
-    "option.size.small" : {
-      "comment" : "Title or caption of a sample drawn with the small button size.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Small"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pequeño"
-          }
-        }
-      }
-    },
     "progress.group.circular" : {
       "comment" : "Header of the circular progress samples.",
       "extractionState" : "manual",
@@ -4293,24 +3645,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamaño de control"
-          }
-        }
-      }
-    },
-    "progress.group.customAppearance" : {
-      "comment" : "Header of a group of samples on the Progress page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apariencia personalizada"
           }
         }
       }
@@ -4351,20 +3685,20 @@
         }
       }
     },
-    "progress.group.tintedAppearance" : {
-      "comment" : "Header of a group of samples on the Progress page.",
+    "progress.group.tint" : {
+      "comment" : "Header of the tinted progress samples.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinted appearance"
+            "value" : "Tint"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apariencia con tinte"
+            "value" : "Tinte"
           }
         }
       }
@@ -7711,42 +7045,6 @@
         }
       }
     },
-    "toggles.customCheckbox" : {
-      "comment" : "Sample checkbox drawn with custom colours.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom checkbox"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Casilla personalizada"
-          }
-        }
-      }
-    },
-    "toggles.customSwitch" : {
-      "comment" : "Sample switch drawn with custom colours.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom switch"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interruptor personalizado"
-          }
-        }
-      }
-    },
     "toggles.group.checkbox" : {
       "comment" : "Header of the checkbox samples.",
       "extractionState" : "manual",
@@ -7779,24 +7077,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Casilla · desactivada"
-          }
-        }
-      }
-    },
-    "toggles.group.customAppearance" : {
-      "comment" : "Header of a group of samples on the Toggles page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom appearance"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apariencia personalizada"
           }
         }
       }
@@ -7837,20 +7117,20 @@
         }
       }
     },
-    "toggles.group.tintedAppearance" : {
-      "comment" : "Header of a group of samples on the Toggles page.",
+    "toggles.group.tint" : {
+      "comment" : "Header of the tinted toggle samples.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tinted appearance"
+            "value" : "Tint"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apariencia con tinte"
+            "value" : "Tinte"
           }
         }
       }

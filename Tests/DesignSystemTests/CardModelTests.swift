@@ -60,6 +60,5 @@ struct CardModelTests {
 
   @Test func `the grouped appearance fills cards with the grouped background`() {
     #expect(described(DSCardAppearance.grouped.filledContainer) == "dsGroupedBackground.secondary")
-    #expect(described(DSFormStyle.sectionAppearance.filledContainer) == "dsGroupedBackground.secondary")
   }
 }

@@ -100,3 +100,7 @@ private extension DSCardAppearance {
     shadow: .showcaseCustom
   )
 }
+
+private extension DSShadow {
+  static let showcaseCustom = DSShadow(color: .dsAccent, radius: .spacingXS, x: .spacingXXXS, y: .spacingXXS)
+}

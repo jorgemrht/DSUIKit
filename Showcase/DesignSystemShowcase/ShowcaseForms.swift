@@ -75,7 +75,7 @@ struct FormsShowcase: View {
       } footer: {
         Text(model.isSubmitted ? .formsAccountCreated : .formsReturnHint)
       }
-      .dsHeaderProminence(.increased)
+      .headerProminence(.increased)
 
       Section {
         TextField(.formsNickname, text: $model.nickname)
@@ -116,8 +116,9 @@ extension View {
   ) -> some View {
     safeAreaBar(edge: .bottom) {
       Button(title, action: action)
-        .buttonStyle(.dsPrimary(size: .large))
+        .buttonStyle(.dsPrimary)
         .buttonSizing(.flexible)
+        .controlSize(.large)
         .padding(.horizontal, .spacingS)
         .padding(.vertical, .spacingXS)
     }

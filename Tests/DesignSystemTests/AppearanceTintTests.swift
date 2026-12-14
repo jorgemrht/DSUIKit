@@ -6,22 +6,6 @@ struct AppearanceTintTests {
   private static let tints: [Color] = [.mint, .purple, .orange]
 
   @Test(arguments: tints)
-  func `a tinted toggle uses the color for its on track`(tint: Color) throws {
-    #expect(try rgba(DSToggleAppearance.tinted(tint).onTrack) == rgba(tint))
-  }
-
-  @Test func `a toggle tinted with a role keeps the role on and when disabled`() {
-    let appearance = DSToggleAppearance.tinted(.dsSuccess)
-    #expect(described(appearance.onTrack) == "dsSuccess")
-    #expect(described(appearance.disabledOnTrack) == "dsSuccess")
-  }
-
-  @Test(arguments: tints)
-  func `a tinted progress uses the color for its indicator`(tint: Color) throws {
-    #expect(try rgba(DSProgressAppearance.tinted(tint).indicator) == rgba(tint))
-  }
-
-  @Test(arguments: tints)
   func `a tinted card uses the color for its filled container`(tint: Color) throws {
     #expect(try rgba(DSCardAppearance.tinted(tint).filledContainer) == rgba(tint))
   }
@@ -37,8 +21,6 @@ struct AppearanceTintTests {
   }
 
   @Test func `the default appearances keep the original colors`() {
-    #expect(described(DSToggleAppearance.default.onTrack) == "dsAccent")
-    #expect(described(DSProgressAppearance.default.indicator) == "dsAccent")
     #expect(described(DSCardAppearance.default.filledContainer) == "dsBackground.secondary")
     #expect(described(DSTextFieldAppearance.default.focusedIndicator) == "dsAccent")
     #expect(DSSkeletonAppearance.default.tint == nil)

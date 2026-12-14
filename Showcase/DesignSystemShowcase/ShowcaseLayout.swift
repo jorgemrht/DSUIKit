@@ -63,7 +63,7 @@ struct SkeletonShowcase: View {
           .buttonSizing(.flexible)
 
         Button(role: .cancel) {}
-          .buttonStyle(.dsBordered)
+          .buttonStyle(.dsSecondary)
           .buttonSizing(.flexible)
       }
       .dsSkeleton(isLoading, appearance: isTinted ? .tinted(.dsAccent) : .default)
@@ -255,11 +255,11 @@ struct ScreenScrollShowcase: View {
         Button(.screenScrollFewer) {
           rows = max(1, rows - 1)
         }
-        .buttonStyle(.dsBordered)
+        .buttonStyle(.dsSecondary)
         Button(.screenScrollMore) {
           rows = min(30, rows + 1)
         }
-        .buttonStyle(.dsBordered)
+        .buttonStyle(.dsSecondary)
         Text(.screenScrollRowCount(count: rows))
         Spacer(minLength: 0)
       }

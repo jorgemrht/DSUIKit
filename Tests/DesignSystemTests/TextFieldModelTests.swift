@@ -1,5 +1,6 @@
 @testable import dsUIkit
 import SwiftUI
+import Synchronization
 import Testing
 
 struct ContextCase: CustomTestStringConvertible {
@@ -102,20 +103,19 @@ struct TextFieldModelTests {
   }
 
   @Test func `clear accessory is visible only with text and empties the binding`() throws {
-    final class Box { var value = "" }
-    let box = Box()
-    let binding = Binding(get: { box.value }, set: { box.value = $0 })
+    let box = Mutex("")
+    let binding = Binding(get: { box.withLock { $0 } }, set: { newValue in box.withLock { $0 = newValue } })
 
     let empty = try #require(DSTextFieldAccessory.clear(binding, title: "Clear", systemSymbol: .testClose).clearButton)
     #expect(!empty.isVisible)
 
-    box.value = "text"
+    box.withLock { $0 = "text" }
     let filled = try #require(DSTextFieldAccessory.clear(binding, title: "Clear", systemSymbol: .testClose).clearButton)
     #expect(filled.isVisible)
     #expect(filled.whileEditing)
     #expect(filled.systemSymbol == .testClose)
     filled.action()
-    #expect(box.value.isEmpty)
+    #expect(box.withLock { $0.isEmpty })
   }
 
   @Test(arguments: [

@@ -7,6 +7,7 @@ struct GlassShowcase: View {
       #if os(visionOS)
       Text(.glassUnavailable)
       #else
+      texts
       icons
       iconSizing
       fabs
@@ -25,6 +26,14 @@ struct GlassShowcase: View {
 
 #if !os(visionOS)
 private extension GlassShowcase {
+  var texts: some View {
+    ShowcaseGroup(title: .glassGroupText) {
+      Button(.glassText) {}.buttonStyle(.dsGlass)
+      Button(.glassTextProminent) {}.buttonStyle(.dsGlassProminent)
+      Button(.glassText) {}.buttonStyle(.dsGlass).disabled(true)
+    }
+  }
+
   @ViewBuilder
   var icons: some View {
     ShowcaseGroup(title: .glassGroupIcon) {
@@ -51,9 +60,9 @@ private extension GlassShowcase {
       }
     }
 
-    ShowcaseGroup(title: .glassGroupIconAppearance) {
+    ShowcaseGroup(title: .glassGroupTint) {
       Button(.glassFavorite, systemSymbol: .heart) {}
-        .buttonStyle(.dsGlassIcon(appearance: .plain(.dsError)))
+        .buttonStyle(.dsGlassIcon(tint: .dsError))
     }
 
     ShowcaseGroup(title: .glassGroupButtonGroup) {
@@ -72,18 +81,7 @@ private extension GlassShowcase {
     }
   }
 
-  @ViewBuilder
   var iconSizing: some View {
-    ShowcaseGroup(title: .glassGroupIconSizes) {
-      ShowcaseOptions {
-        ForEach(DSButtonSize.allCases, id: \.self) { size in
-          ShowcaseOption(title: size.title) {
-            Button(.glassSearch, systemSymbol: .search) {}.buttonStyle(.dsGlassIcon(size: size))
-          }
-        }
-      }
-    }
-
     ShowcaseGroup(title: .glassGroupIconControlSize) {
       ShowcaseOptions {
         ForEach(ShowcaseControlSize.allCases) { size in
@@ -108,21 +106,6 @@ private extension GlassShowcase {
         }
         ShowcaseOption(title: .optionDisabled) {
           Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB).disabled(true)
-        }
-      }
-    }
-
-    ShowcaseGroup(title: .glassGroupFabAppearance) {
-      Button(.glassAdd, systemSymbol: .add) {}
-        .buttonStyle(.dsGlassFAB(appearance: .filled(.dsSuccess, foreground: .dsSuccess.prominentLabel)))
-    }
-
-    ShowcaseGroup(title: .glassGroupFabSizes) {
-      ShowcaseOptions {
-        ForEach(DSButtonSize.allCases, id: \.self) { size in
-          ShowcaseOption(title: size.title) {
-            Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB(size: size))
-          }
         }
       }
     }

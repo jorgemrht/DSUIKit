@@ -23,10 +23,11 @@ extension DSCornerStyle {
     }
   }
 
-  var buttonShape: AnyShape {
+  var buttonBorderShape: ButtonBorderShape {
     switch self {
-    case let .concentric(minimum): AnyShape(RoundedRectangle(cornerRadius: minimum))
-    default: shape
+    case .capsule: .capsule
+    case let .fixed(radius): .roundedRectangle(radius: radius)
+    case let .concentric(minimum): .roundedRectangle(radius: minimum)
     }
   }
 }

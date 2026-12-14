@@ -22,46 +22,6 @@ func isClose(_ lhs: [Float], _ rhs: [Float], tolerance: Float = 0.004) -> Bool {
   lhs.count == rhs.count && zip(lhs, rhs).allSatisfy { abs($0 - $1) <= tolerance }
 }
 
-extension DSButtonAppearance {
-  static let testTertiaryContainer = DSButtonAppearance(
-    foreground: .dsTertiaryAccent.label,
-    background: .dsTertiaryAccent.background,
-    pressedOverlay: .dsLabel,
-    pressedOverlayOpacity: .opacityPressedFill
-  )
-
-  static let testPrimaryContainer = DSButtonAppearance(
-    foreground: .dsAccent.label,
-    background: .dsAccent.background,
-    pressedOverlay: .dsLabel,
-    pressedOverlayOpacity: .opacityPressedFill
-  )
-
-  static let testErrorOutline = DSButtonAppearance(
-    foreground: .dsError,
-    background: nil,
-    pressedOverlay: .dsError,
-    border: .dsError,
-    disabledBackground: nil,
-    disabledBorder: .dsSeparator
-  )
-
-  static let testErrorText = DSButtonAppearance(
-    foreground: .dsError,
-    background: nil,
-    pressedOverlay: .dsError,
-    disabledBackground: nil
-  )
-
-  static let testCustomColor = DSButtonAppearance(
-    foreground: .white,
-    background: Color(red: 0.5, green: 0.25, blue: 1),
-    pressedOverlay: .white,
-    disabledForeground: .gray,
-    disabledBackground: nil
-  )
-}
-
 func described(_ color: DSAppearanceColor) -> String {
   let name = switch color.value {
   case let .role(role): path(role)

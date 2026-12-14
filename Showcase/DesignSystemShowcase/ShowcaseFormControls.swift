@@ -70,7 +70,6 @@ struct FormControlsShowcase: View {
           .labelsHidden()
           .showcaseMenuPicker()
         }
-        .labeledContentStyle(.ds)
         .dsFieldMessage(model.validation[.country])
         .dsValidated(PreferencesField.country, value: model.country, validator: model.countryRule)
 
@@ -81,7 +80,6 @@ struct FormControlsShowcase: View {
           in: ...Date.now,
           displayedComponents: .date
         )
-        .datePickerStyle(.ds)
         .dsFieldMessage(model.validation[.birthday], appearance: .showcaseCustom)
         .dsValidated(PreferencesField.birthday, value: model.birthday, validator: model.birthdayRule)
         #endif
@@ -108,17 +106,14 @@ struct FormControlsShowcase: View {
         LabeledContent(.formControlsPlan) {
           Text(model.plan.title)
         }
-        .labeledContentStyle(.ds)
 
         LabeledContent(.formControlsNotifications) {
           Text(.formControlsNotificationsOn)
         }
-        .labeledContentStyle(.ds(disclosure: .chevron))
 
         LabeledContent(.formControlsSync) {
           Text(.formControlsSyncUnavailable)
         }
-        .labeledContentStyle(DSLabeledContentStyle(disclosure: .chevron))
         .disabled(true)
       } header: {
         Text(.formControlsSectionRows)

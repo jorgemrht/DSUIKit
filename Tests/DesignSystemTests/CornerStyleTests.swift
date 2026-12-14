@@ -38,15 +38,4 @@ struct CornerStyleTests {
   ) {
     #expect(DSCornerStyle.resolved(explicit, inherited: inherited, default: fallback) == expected)
   }
-
-  @Test(arguments: [
-    (DSCornerStyle.concentric(minimum: 6), RoundedRectangle(cornerRadius: 6).path(in: rect)),
-    (.fixed(10), RoundedRectangle(cornerRadius: 10).path(in: rect)),
-    (.capsule, Capsule().path(in: rect))
-  ])
-  func `a button draws a concentric style with its minimum radius`(style: DSCornerStyle, expected: Path) {
-    #expect(style.buttonShape.path(in: rect) == expected)
-  }
 }
-
-private let rect = CGRect(x: 0, y: 0, width: 120, height: 44)

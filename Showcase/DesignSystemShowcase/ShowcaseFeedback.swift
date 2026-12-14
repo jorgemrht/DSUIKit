@@ -121,29 +121,14 @@ struct ProgressShowcase: View {
 
   @ViewBuilder
   private var appearances: some View {
-    ShowcaseGroup(title: .progressGroupTintedAppearance) {
+    ShowcaseGroup(title: .progressGroupTint) {
       ProgressView(value: fraction) { Text(.progressUploading) }
-        .progressViewStyle(.dsLinear(appearance: .tinted(.dsSuccess)))
+        .progressViewStyle(.dsLinear(tint: .dsSuccess))
       ShowcaseOptions {
         ProgressView(value: fraction) { Text(.progressSyncing) }
-          .progressViewStyle(.dsCircular(appearance: .tinted(.dsSuccess)))
+          .progressViewStyle(.dsCircular(tint: .dsSuccess))
         ProgressView { Text(.progressLoading) }
-          .progressViewStyle(.dsCircular(appearance: .tinted(.dsSuccess)))
-      }
-    }
-
-    ShowcaseGroup(title: .progressGroupCustomAppearance) {
-      ProgressView(value: fraction) { Text(.progressUploading) } currentValueLabel: {
-        Text(fraction, format: .percent.precision(.fractionLength(0)))
-      }
-      .progressViewStyle(.dsLinear(appearance: .showcaseCustom))
-      ProgressView()
-        .progressViewStyle(.dsLinear(appearance: .showcaseCustom))
-      ShowcaseOptions {
-        ProgressView(value: fraction) { Text(.progressSyncing) }
-          .progressViewStyle(.dsCircular(appearance: .showcaseCustom))
-        ProgressView { Text(.progressLoading) }
-          .progressViewStyle(.dsCircular(appearance: .showcaseCustom))
+          .progressViewStyle(.dsCircular(tint: .dsSuccess))
       }
     }
   }
@@ -167,17 +152,6 @@ struct ProgressShowcase: View {
   }
 }
 
-private extension DSProgressAppearance {
-  static let showcaseCustom = DSProgressAppearance(
-    indicator: .dsWarning,
-    track: .dsWarning.background,
-    label: .dsWarning.label,
-    value: .dsWarning,
-    spinner: .dsWarning,
-    spinnerLabel: .dsWarning.label
-  )
-}
-
 struct AppUpdateShowcase: View {
   @State private var update: DSAppUpdate?
 
@@ -195,7 +169,7 @@ struct AppUpdateShowcase: View {
       Button(.appUpdateShowOptional) {
         update = Self.storeURL.map { DSAppUpdate(isRequired: false, url: $0) }
       }
-      .buttonStyle(.dsBordered)
+      .buttonStyle(.dsSecondary)
       .buttonSizing(.flexible)
 
       Button(.appUpdateShowForced) {
