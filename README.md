@@ -137,6 +137,26 @@ Label {
 
 `alignment: .top` keeps the symbol beside the title when the description runs to several lines; by default the icon is centered.
 
+An avatar row, a person's initials or a symbol in a filled circle beside a name and a detail, is the same `Label`, as in Apple's `Label` page: the circle is part of the icon, drawn with `background(_:in:)`, and the label style only lays it out. There is no avatar type and no circle option on the style:
+
+```swift
+Label {
+  VStack(alignment: .leading) {
+    Text(name).font(.headline)
+    Text(detail).foregroundStyle(.dsLabel.secondary)
+  }
+} icon: {
+  Text(initials)
+    .font(.subheadline.weight(.bold))
+    .frame(width: .iconSizeL, height: .iconSizeL)
+    .background(.dsFill, in: .circle)
+    .accessibilityHidden(true)
+}
+.labelStyle(.ds(spacing: .spacingS))
+```
+
+For a symbol, put `Image(systemSymbol:)` in the same frame and circle.
+
 `dsAnimation(_:reduced:value:)` reads `accessibilityReduceMotion`. While it is on, it passes `reduced` to `animation(_:value:)`: `nil` by default, so the view changes without moving, or a gentle Apple animation such as `.easeInOut` for a change that should still be seen, such as an opacity fade. The Accessibility guidelines ask to reduce motion, not every change: tighter springs and fades instead of movement. A movement stays a movement with any animation, so use `reduced` for changes that do not move, and change the transition itself to turn movement into a fade. The package adds no durations or curves of its own. It covers only that modifier: `withAnimation { }` is a function, not a view, and cannot read the environment, so code that animates with it reads `accessibilityReduceMotion` itself.
 
 ## Theme and tokens

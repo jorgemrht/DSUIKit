@@ -40,6 +40,39 @@ struct LabelsShowcase: View {
         }
         .labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
       }
+
+      ShowcaseGroup(title: .labelsGroupAvatarRow) {
+        Label {
+          VStack(alignment: .leading, spacing: .spacingXXXS) {
+            Text(.labelsAvatarName)
+              .font(.headline)
+            Text(.labelsAvatarDetail)
+              .foregroundStyle(.dsLabel.secondary)
+          }
+        } icon: {
+          Text(.labelsAvatarInitials)
+            .font(.subheadline.weight(.bold))
+            .frame(width: .iconSizeL, height: .iconSizeL)
+            .background(.dsFill, in: .circle)
+            .accessibilityHidden(true)
+        }
+        .labelStyle(.ds(spacing: .spacingS))
+
+        Label {
+          VStack(alignment: .leading, spacing: .spacingXXXS) {
+            Text(.labelsSymbolTitle)
+              .font(.headline)
+            Text(.labelsSymbolDetail)
+              .foregroundStyle(.dsLabel.secondary)
+          }
+        } icon: {
+          Image(systemSymbol: .nobodyConnected)
+            .font(.title3)
+            .frame(width: .iconSizeL, height: .iconSizeL)
+            .background(.dsFill, in: .circle)
+        }
+        .labelStyle(.ds(spacing: .spacingS))
+      }
     }
   }
 }

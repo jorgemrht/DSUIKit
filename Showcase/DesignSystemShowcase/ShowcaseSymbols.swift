@@ -17,4 +17,5 @@ extension DSSystemSymbol {
   static let share = Self("square.and.arrow.up")
   static let trash = Self("trash")
   static let heart = Self("heart")
+  static let nobodyConnected = Self("person.2.slash")
 }

@@ -3307,6 +3307,60 @@
         }
       }
     },
+    "labels.avatarDetail" : {
+      "comment" : "Detail under the sample person’s name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone · watching now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone · viendo ahora"
+          }
+        }
+      }
+    },
+    "labels.avatarInitials" : {
+      "comment" : "Initials of the sample person, drawn in the avatar circle.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AG"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AG"
+          }
+        }
+      }
+    },
+    "labels.avatarName" : {
+      "comment" : "Name of the sample person in the avatar row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana García"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ana García"
+          }
+        }
+      }
+    },
     "labels.continue" : {
       "comment" : "Sample label with a chevron.",
       "extractionState" : "manual",
@@ -3375,6 +3429,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona en todos los dispositivos"
+          }
+        }
+      }
+    },
+    "labels.group.avatarRow" : {
+      "comment" : "Header of the avatar row sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avatar row"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fila con avatar"
           }
         }
       }
@@ -3501,6 +3573,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir"
+          }
+        }
+      }
+    },
+    "labels.symbolDetail" : {
+      "comment" : "Detail under the title of the avatar row sample with a symbol.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share a link to let someone in."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte un enlace para que alguien entre."
+          }
+        }
+      }
+    },
+    "labels.symbolTitle" : {
+      "comment" : "Title of the avatar row sample whose circle holds a symbol.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody connected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie conectado"
           }
         }
       }
