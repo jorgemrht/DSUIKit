@@ -20,6 +20,12 @@ struct ViewStateTests {
     }
   }
 
+  @Test func `the end of loading keeps the state of a skeleton`() throws {
+    try expectOneIdentity([true, false, true]) { isLoading, log in
+      IdentityProbe(log: log).dsSkeleton(isLoading)
+    }
+  }
+
   #if !os(watchOS)
   @Test func `disabling a menu keeps its state`() throws {
     let theme = DSTheme(colors: DSColorTheme(accentProminentLabel: .black))

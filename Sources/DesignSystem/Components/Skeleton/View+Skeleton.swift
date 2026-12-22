@@ -59,10 +59,12 @@ private struct DSSkeletonMask: View {
 
   var body: some View {
     if showsShimmer {
-      Color.black.phaseAnimator([0.0, 2.0]) { _, phase in
+      // Keyframes change only the phase. A phase animator would also animate the size of the mask when the content is
+      // laid out again, and cut the content until it catches up.
+      Color.black.keyframeAnimator(initialValue: 0.0) { _, phase in
         DSSkeletonShimmer(phase: phase)
-      } animation: { phase in
-        phase == 2 ? .linear(duration: 1.4) : nil
+      } keyframes: { _ in
+        LinearKeyframe(2, duration: 1.4)
       }
     } else {
       Color.black
