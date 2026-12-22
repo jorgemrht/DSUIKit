@@ -1,6 +1,8 @@
 import SwiftUI
 
 public struct DSAppUpdateView: View {
+  @Environment(\.openURL) private var openURL
+
   private let appUpdate: DSAppUpdate
   private let texts: DSAppUpdateTexts
   private let systemSymbol: DSSystemSymbol
@@ -43,7 +45,10 @@ public struct DSAppUpdateView: View {
 
   private var actions: some View {
     VStack(spacing: .spacingXS) {
-      Button(action: onUpdate) {
+      Button {
+        openURL(appUpdate.url)
+        onUpdate()
+      } label: {
         Text(texts.updateButtonTitle)
       }
       .buttonStyle(.dsPrimary)

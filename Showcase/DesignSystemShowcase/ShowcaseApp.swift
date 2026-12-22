@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 @main
@@ -6,10 +6,11 @@ struct ShowcaseApp: App {
   @State private var appearance = ShowcaseAppearance.system
   @State private var theme = ShowcaseTheme.default
   @State private var language = ShowcaseLanguage.system
+  @State private var selection: ShowcaseSection?
 
   var body: some Scene {
     WindowGroup {
-      ShowcaseRootView(appearance: $appearance, theme: $theme, language: $language)
+      ShowcaseRootView(appearance: $appearance, theme: $theme, language: $language, selection: $selection)
         .preferredColorScheme(appearance.colorScheme)
         .tint(.dsAccent)
         .dsTheme(theme.theme)

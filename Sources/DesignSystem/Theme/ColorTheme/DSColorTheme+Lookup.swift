@@ -38,14 +38,17 @@ extension DSColorTheme {
   }
 
   func style(for role: DSColorRole, in environment: EnvironmentValues) -> AnyShapeStyle {
+    if role.yieldsToSelection(in: environment.backgroundProminence) {
+      return Self.default.style(for: role)
+    }
     guard !environment.dsResolvingRoles.contains(role) else {
       return Self.default.style(for: role, in: environment.withoutResolvingRoles)
     }
-    let inner = environment.resolving(role)
     return switch value(for: role) {
     case let .style(.system(system)): system.shapeStyle
-    case let .style(.color(color)), let .color(color): AnyShapeStyle(color.resolve(in: inner))
-    case let .style(.role(other)): style(for: other, in: inner)
+    case let .style(.color(color)), let .color(color):
+      AnyShapeStyle(color.resolve(in: environment.resolving(role)))
+    case let .style(.role(other)): style(for: other, in: environment.resolving(role))
     case let .style(.custom(style)): style
     }
   }
@@ -76,6 +79,16 @@ extension DSColorTheme {
     case .success: successColors
     case .warning: warningColors
     case .info: infoColors
+    }
+  }
+}
+
+extension DSColorRole {
+  func yieldsToSelection(in prominence: BackgroundProminence) -> Bool {
+    guard prominence == .increased else { return false }
+    return switch self {
+    case .label, .labelSecondary, .labelTertiary, .labelQuaternary: true
+    default: false
     }
   }
 }

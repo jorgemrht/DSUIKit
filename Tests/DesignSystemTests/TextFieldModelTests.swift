@@ -1,30 +1,25 @@
-@testable import dsUIkit
+@testable import DSUIKit
 import SwiftUI
 import Synchronization
 import Testing
 
-struct ContextCase: CustomTestStringConvertible {
+struct ContextCase: Sendable {
   let state: DSTextFieldState
-  let isFocused: Bool
-  let context: DSFieldContext?
+  let result: DSValidationResult?
   let expected: DSTextFieldState
-
-  var testDescription: String {
-    "\(state) focused=\(isFocused) context=\(context == nil ? "none" : "set") → \(expected)"
-  }
 }
 
+@MainActor
 struct TextFieldModelTests {
   private let defaultAppearance = DSTextFieldAppearance.default
 
   @Test func `states and variants list every case`() {
-    #expect(DSTextFieldState.allCases == [.normal, .focused, .error])
+    #expect(DSTextFieldState.allCases == [.normal, .error])
     #expect(DSTextFieldVariant.allCases == [.automatic, .plain, .bordered])
   }
 
   @Test(arguments: [
     (DSTextFieldState.normal, true, "dsLabel.secondary", "dsLabel.secondary"),
-    (.focused, true, "dsLabel.secondary", "dsLabel.secondary"),
     (.error, true, "dsError", "dsError"),
     (.normal, false, "dsLabel.tertiary", "dsLabel.tertiary"),
     (.error, false, "dsLabel.tertiary", "dsLabel.tertiary")
@@ -56,7 +51,6 @@ struct TextFieldModelTests {
 
   @Test(arguments: [
     (DSTextFieldState.normal, "dsAccent"),
-    (.focused, "dsAccent"),
     (.error, "dsError")
   ])
   func `the field is tinted with the accent and with the error color on error`(state: DSTextFieldState, tint: String) {
@@ -87,7 +81,7 @@ struct TextFieldModelTests {
     #expect(try rgba(custom.placeholderColor(isEnabled: true)) == rgba(.gray))
     #expect(try rgba(custom.labelColor(state: .normal, isEnabled: true)) == rgba(.blue))
     #expect(try rgba(custom.supportColor(state: .normal, isEnabled: true)) == rgba(.orange))
-    #expect(try rgba(custom.tintColor(state: .focused)) == rgba(.pink))
+    #expect(try rgba(custom.tintColor(state: .normal)) == rgba(.pink))
     #expect(try rgba(custom.tintColor(state: .error)) == rgba(.brown))
   }
 
@@ -142,48 +136,39 @@ struct TextFieldModelTests {
   #endif
 
   @Test(arguments: [
-    ContextCase(state: .normal, isFocused: false, context: nil, expected: .normal),
-    ContextCase(state: .normal, isFocused: true, context: nil, expected: .focused),
-    ContextCase(
-      state: .normal,
-      isFocused: false,
-      context: DSFieldContext(result: .invalid("Wrong"), focus: .external(isFocused: false)),
-      expected: .error
-    ),
-    ContextCase(
-      state: .normal,
-      isFocused: false,
-      context: DSFieldContext(result: .valid, focus: .external(isFocused: true)),
-      expected: .focused
-    ),
-    ContextCase(
-      state: .normal,
-      isFocused: true,
-      context: DSFieldContext(result: .valid, focus: .external(isFocused: false)),
-      expected: .normal
-    ),
-    ContextCase(
-      state: .error,
-      isFocused: false,
-      context: DSFieldContext(result: .valid, focus: .external(isFocused: false)),
-      expected: .error
-    ),
-    ContextCase(
-      state: .normal,
-      isFocused: true,
-      context: DSFieldContext(result: .invalid("Wrong"), focus: .local),
-      expected: .error
-    ),
-    ContextCase(
-      state: .normal,
-      isFocused: true,
-      context: DSFieldContext(result: .valid, focus: .local),
-      expected: .focused
-    )
+    ContextCase(state: .normal, result: nil, expected: .normal),
+    ContextCase(state: .normal, result: .valid, expected: .normal),
+    ContextCase(state: .normal, result: .invalid("Wrong"), expected: .error),
+    ContextCase(state: .error, result: .valid, expected: .error)
   ])
   func `the field context decides the state of a text field`(scenario: ContextCase) {
-    #expect(scenario.state.resolved(isFocused: scenario.isFocused, in: scenario.context) == scenario.expected)
+    let context = DSFieldContext(result: scenario.result, focus: .local)
+
+    #expect(scenario.state.resolved(in: context) == scenario.expected)
   }
+
+  @Test(arguments: [
+    HintCase(announcement: "Fix it", message: nil, state: .error, hint: "Fix it"),
+    HintCase(announcement: "Fix it", message: "Wrong", state: .error, hint: nil),
+    HintCase(announcement: "Fix it", message: nil, state: .normal, hint: nil),
+    HintCase(announcement: nil, message: nil, state: .error, hint: nil)
+  ])
+  func `an error without a message is read as the field's hint`(scenario: HintCase) {
+    let hint = DSErrorHint.hint(
+      errorAnnouncement: scenario.announcement,
+      message: scenario.message,
+      state: scenario.state
+    )
+
+    #expect(hint == scenario.hint)
+  }
+}
+
+struct HintCase: Sendable {
+  let announcement: LocalizedStringResource?
+  let message: LocalizedStringResource?
+  let state: DSTextFieldState
+  let hint: LocalizedStringResource?
 }
 
 struct LimitCase {

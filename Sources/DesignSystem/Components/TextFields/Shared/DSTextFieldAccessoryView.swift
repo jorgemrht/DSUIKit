@@ -15,16 +15,11 @@ struct DSTextFieldAccessoryView: View {
         whileEditing: whileEditing,
         isFocused: isFocused
       )
-      Button(title, systemImage: systemSymbol.rawValue) {
-        action()
-      }
-      .labelStyle(.iconOnly)
-      .buttonStyle(.plain)
-      .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
-      .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
-      .opacity(showsButton ? 1 : 0)
-      .disabled(!showsButton)
-      .accessibilityHidden(!showsButton)
+      iconButton(title, systemSymbol: systemSymbol, action: action)
+        .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
+        .opacity(showsButton ? 1 : 0)
+        .disabled(!showsButton)
+        .accessibilityHidden(!showsButton)
 
     case let .systemSymbol(systemSymbol):
       Image(systemSymbol: systemSymbol)
@@ -32,10 +27,7 @@ struct DSTextFieldAccessoryView: View {
         .accessibilityHidden(true)
 
     case let .button(title, systemSymbol, action):
-      Button(title, systemImage: systemSymbol.rawValue, action: action)
-        .labelStyle(.iconOnly)
-        .buttonStyle(.plain)
-        .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
+      iconButton(title, systemSymbol: systemSymbol, action: action)
         .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
 
     case let .text(text):
@@ -43,5 +35,23 @@ struct DSTextFieldAccessoryView: View {
         .font(.body)
         .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
     }
+  }
+
+  private func iconButton(
+    _ title: LocalizedStringResource,
+    systemSymbol: DSSystemSymbol,
+    action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      Label {
+        Text(title)
+      } icon: {
+        Image(systemSymbol: systemSymbol)
+      }
+      .labelStyle(.iconOnly)
+      .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
+      .contentShape(.rect)
+    }
+    .buttonStyle(.plain)
   }
 }

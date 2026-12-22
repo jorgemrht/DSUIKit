@@ -9,7 +9,8 @@ public struct DSDivider: View {
 
   public var body: some View {
     Divider()
-      .overlay(color)
+      .opacity(0)
+      .overlay(color, ignoresSafeAreaEdges: [])
   }
 }
 

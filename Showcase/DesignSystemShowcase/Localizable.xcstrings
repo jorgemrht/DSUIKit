@@ -433,6 +433,42 @@
         }
       }
     },
+    "buttons.copied" : {
+      "comment" : "Title the copy button shows for a moment after copying.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "buttons.copyLink" : {
+      "comment" : "Title of a sample button that copies a link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar enlace"
+          }
+        }
+      }
+    },
     "buttons.delete" : {
       "comment" : "Sample button on the Buttons page. A destructive action that deletes an item.",
       "extractionState" : "manual",
@@ -483,6 +519,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamaño de control"
+          }
+        }
+      }
+    },
+    "buttons.group.copy" : {
+      "comment" : "Header of a group of samples on the Buttons page: buttons that confirm a copy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy button"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botón de copiar"
           }
         }
       }
@@ -595,6 +649,24 @@
         }
       }
     },
+    "buttons.group.menu" : {
+      "comment" : "Title of the group of menus drawn like buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menú"
+          }
+        }
+      }
+    },
     "buttons.group.symbol" : {
       "comment" : "Header of a group of samples on the Buttons page.",
       "extractionState" : "manual",
@@ -627,6 +699,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinte"
+          }
+        }
+      }
+    },
+    "buttons.menu" : {
+      "comment" : "Title of a sample menu button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones"
+          }
+        }
+      }
+    },
+    "buttons.menuAction" : {
+      "comment" : "Title of a sample action inside a menu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicar"
           }
         }
       }
@@ -793,6 +901,42 @@
         }
       }
     },
+    "cards.dropCount" : {
+      "comment" : "How many links have been dropped on the sample drop area. The placeholder is the number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links dropped: %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlaces soltados: %lld"
+          }
+        }
+      }
+    },
+    "cards.dropPrompt" : {
+      "comment" : "Instruction inside the sample drop area.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop a link here"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suelta aquí un enlace"
+          }
+        }
+      }
+    },
     "cards.group.bordered" : {
       "comment" : "Header of a card sample.",
       "extractionState" : "manual",
@@ -807,6 +951,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Con borde"
+          }
+        }
+      }
+    },
+    "cards.group.button" : {
+      "comment" : "Header of a group of samples on the Cards page: cards that are buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card button"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjeta como botón"
           }
         }
       }
@@ -879,6 +1041,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Margen interior personalizado"
+          }
+        }
+      }
+    },
+    "cards.group.dropZone" : {
+      "comment" : "Header of a group of samples on the Cards page: an area that accepts dropped links.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop zone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zona para soltar"
           }
         }
       }
@@ -1023,6 +1203,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarjeta con borde"
+          }
+        }
+      }
+    },
+    "cards.title.button" : {
+      "comment" : "Title of a sample card that is a button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap this card"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca esta tarjeta"
           }
         }
       }
@@ -3361,6 +3559,24 @@
         }
       }
     },
+    "labels.cardContent" : {
+      "comment" : "Sample body text of a card that has a header.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card content"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido de la tarjeta"
+          }
+        }
+      }
+    },
     "labels.continue" : {
       "comment" : "Sample label with a chevron.",
       "extractionState" : "manual",
@@ -3375,6 +3591,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continuar"
+          }
+        }
+      }
+    },
+    "labels.error" : {
+      "comment" : "Sample status label shown with an error icon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión"
           }
         }
       }
@@ -3433,6 +3667,42 @@
         }
       }
     },
+    "labels.figure.devices" : {
+      "comment" : "Caption of a sample number and title of a sample card header.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos"
+          }
+        }
+      }
+    },
+    "labels.figure.visits" : {
+      "comment" : "Caption under a large sample number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visits today"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visitas hoy"
+          }
+        }
+      }
+    },
     "labels.group.avatarRow" : {
       "comment" : "Header of the avatar row sample.",
       "extractionState" : "manual",
@@ -3447,6 +3717,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fila con avatar"
+          }
+        }
+      }
+    },
+    "labels.group.cardHeader" : {
+      "comment" : "Header of a group of samples on the Labels page: the header line of a card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card header"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabecera de tarjeta"
           }
         }
       }
@@ -3487,6 +3775,24 @@
         }
       }
     },
+    "labels.group.figure" : {
+      "comment" : "Header of a group of samples on the Labels page: a large value with a caption.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Figure"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cifra"
+          }
+        }
+      }
+    },
     "labels.group.iconTint" : {
       "comment" : "Header of the labels with a tinted icon.",
       "extractionState" : "manual",
@@ -3523,6 +3829,24 @@
         }
       }
     },
+    "labels.group.status" : {
+      "comment" : "Header of a group of samples on the Labels page: labels whose icon color shows a status.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado"
+          }
+        }
+      }
+    },
     "labels.group.trailingIcon" : {
       "comment" : "Header of a label sample with its icon after the title.",
       "extractionState" : "manual",
@@ -3537,6 +3861,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Icono al final"
+          }
+        }
+      }
+    },
+    "labels.info" : {
+      "comment" : "Sample status label shown with an information icon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New version available"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nueva versión disponible"
           }
         }
       }
@@ -3631,6 +3973,24 @@
         }
       }
     },
+    "loadMore.retry" : {
+      "comment" : "Button that loads the next page again after it failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        }
+      }
+    },
     "loadMore.row" : {
       "comment" : "Title of a sample list row. The variable is the row number.",
       "extractionState" : "manual",
@@ -3645,6 +4005,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fila %(number)lld"
+          }
+        }
+      }
+    },
+    "loadMore.simulateFailure" : {
+      "comment" : "Toggle that makes loading the next page of the sample list fail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fail the next page"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer fallar la siguiente página"
           }
         }
       }
@@ -3793,80 +4171,62 @@
         }
       }
     },
-    "option.fabVariant.primaryContainer" : {
-      "comment" : "Caption of a floating action button sample in the primary container colours.",
+    "option.fabTint.accent" : {
+      "comment" : "Caption of a sample floating action button tinted with the accent.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Primary container"
+            "value" : "Accent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenedor principal"
+            "value" : "Acento"
           }
         }
       }
     },
-    "option.fabVariant.secondaryContainer" : {
-      "comment" : "Caption of a floating action button sample in the secondary container colours.",
+    "option.fabTint.secondaryAccent" : {
+      "comment" : "Caption of a sample floating action button tinted with the secondary accent.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Secondary container"
+            "value" : "Secondary accent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenedor secundario"
+            "value" : "Acento secundario"
           }
         }
       }
     },
-    "option.fabVariant.tertiaryContainer" : {
-      "comment" : "Caption of a floating action button sample in the tertiary container colours.",
+    "option.fabTint.tertiaryAccent" : {
+      "comment" : "Caption of a sample floating action button tinted with the tertiary accent.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tertiary container"
+            "value" : "Tertiary accent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenedor terciario"
+            "value" : "Acento terciario"
           }
         }
       }
     },
-    "option.prominence.plain" : {
-      "comment" : "Caption of an icon button sample with the plain prominence.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plain"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sencillo"
-          }
-        }
-      }
-    },
-    "option.prominence.primary" : {
-      "comment" : "Caption of an icon button sample with the primary prominence.",
+    "option.hierarchy.primary" : {
+      "comment" : "Caption of a sample icon button with the primary hierarchy.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3883,8 +4243,8 @@
         }
       }
     },
-    "option.prominence.secondary" : {
-      "comment" : "Caption of an icon button sample with the bordered prominence.",
+    "option.hierarchy.secondary" : {
+      "comment" : "Caption of a sample icon button with the secondary hierarchy.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3897,6 +4257,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Secundario"
+          }
+        }
+      }
+    },
+    "option.hierarchy.tertiary" : {
+      "comment" : "Caption of a sample icon button with the tertiary hierarchy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tertiary"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terciario"
           }
         }
       }
@@ -4059,6 +4437,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Subiendo"
+          }
+        }
+      }
+    },
+    "qrCode.group.roundedIcon" : {
+      "comment" : "Header of a group of samples on the QR code page: rounded modules with an icon in the middle.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounded with icon"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redondeado con icono"
+          }
+        }
+      }
+    },
+    "qrCode.group.square" : {
+      "comment" : "Header of a group of samples on the QR code page: square modules.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Square"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuadrado"
+          }
+        }
+      }
+    },
+    "qrCode.label" : {
+      "comment" : "Accessibility label of the sample QR code.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link to Apple's design pages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlace a las páginas de diseño de Apple"
           }
         }
       }
@@ -4322,13 +4754,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "dsUIkit"
+            "value" : "DSUIKit"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "dsUIkit"
+            "value" : "DSUIKit"
           }
         }
       }
@@ -4621,6 +5053,24 @@
         }
       }
     },
+    "root.section.qrCode" : {
+      "comment" : "Sidebar entry and title of the page about QR codes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código QR"
+          }
+        }
+      }
+    },
     "root.section.remoteImage" : {
       "comment" : "Name of a component page in the component list and its navigation title.",
       "extractionState" : "manual",
@@ -4761,6 +5211,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tokens"
+          }
+        }
+      }
+    },
+    "root.section.welcome" : {
+      "comment" : "Sidebar entry and title of the page about the welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenida"
           }
         }
       }
@@ -5773,24 +6241,6 @@
         }
       }
     },
-    "textArea.group.focused" : {
-      "comment" : "Header of a group of samples on the Text area page.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Focused"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con foco"
-          }
-        }
-      }
-    },
     "textArea.helperText" : {
       "comment" : "Sample helper message under a text area.",
       "extractionState" : "manual",
@@ -6103,6 +6553,24 @@
         }
       }
     },
+    "textFields.custom.bordered" : {
+      "comment" : "Title of a bordered sample text field with custom colours.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bordered"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con borde"
+          }
+        }
+      }
+    },
     "textFields.custom.disabled" : {
       "comment" : "Title of a disabled tinted sample text field with custom colours.",
       "extractionState" : "manual",
@@ -6135,24 +6603,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Con borde · error"
-          }
-        }
-      }
-    },
-    "textFields.custom.focused" : {
-      "comment" : "Title of a focused bordered sample text field with custom colours.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bordered · focused"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con borde · con foco"
           }
         }
       }
@@ -6573,24 +7023,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error"
-          }
-        }
-      }
-    },
-    "textFields.state.focused" : {
-      "comment" : "Text field state picker option: the field being edited.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Focused"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con foco"
           }
         }
       }
@@ -7851,6 +8283,150 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada barra mide lo mismo que su espaciado."
+          }
+        }
+      }
+    },
+    "welcome.continue" : {
+      "comment" : "Main button of the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
+    },
+    "welcome.feature.search.detail" : {
+      "comment" : "Description of the search feature on the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find anything you have saved, even when there are many items."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra lo que hayas guardado, aunque haya muchos elementos."
+          }
+        }
+      }
+    },
+    "welcome.feature.search.title" : {
+      "comment" : "Title of a feature on the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca"
+          }
+        }
+      }
+    },
+    "welcome.feature.share.detail" : {
+      "comment" : "Description of the sharing feature on the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a link to anyone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía un enlace a quien quieras."
+          }
+        }
+      }
+    },
+    "welcome.feature.share.title" : {
+      "comment" : "Title of a feature on the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte"
+          }
+        }
+      }
+    },
+    "welcome.message" : {
+      "comment" : "Note under the features of the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this later in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podrás cambiarlo después en Ajustes."
+          }
+        }
+      }
+    },
+    "welcome.notNow" : {
+      "comment" : "Button that skips the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        }
+      }
+    },
+    "welcome.title" : {
+      "comment" : "Large title of the sample welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to the library"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida"
           }
         }
       }

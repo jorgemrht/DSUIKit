@@ -1,14 +1,21 @@
 import SwiftUI
 
 public extension View {
-  func dsFieldMessage(_ result: DSValidationResult?, appearance: DSTextFieldAppearance = .default) -> some View {
-    VStack(alignment: .leading, spacing: .spacingXXXS) {
-      self
+  func dsFieldMessage(
+    _ result: DSValidationResult?,
+    errorAnnouncement: LocalizedStringResource? = nil,
+    appearance: DSTextFieldAppearance = .default
+  ) -> some View {
+    let message = result?.message
+    let state = DSTextFieldState(result)
+
+    return VStack(alignment: .leading, spacing: .spacingXXXS) {
+      modifier(DSErrorHint(errorAnnouncement: errorAnnouncement, message: message, state: state))
 
       TextFieldSupportText(
-        message: result?.message,
-        errorAnnouncement: nil,
-        state: DSTextFieldState(result),
+        message: message,
+        errorAnnouncement: errorAnnouncement,
+        state: state,
         appearance: appearance
       )
     }

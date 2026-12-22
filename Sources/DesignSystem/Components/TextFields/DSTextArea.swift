@@ -19,7 +19,6 @@ public struct DSTextArea: View {
   @Environment(\.isEnabled) private var isEnabled
   @Environment(\.locale) private var locale
   @Environment(\.dsFieldContext) private var fieldContext
-  @FocusState private var isFocused: Bool
 
   public init(
     _ title: LocalizedStringResource? = nil,
@@ -50,8 +49,8 @@ public struct DSTextArea: View {
   }
 
   public var body: some View {
-    let resolvedState = resolvedState
-    let validationMessage = fieldContext.validationMessage
+    let resolvedState = state.resolved(in: fieldContext)
+    let message = fieldContext.validationMessage ?? message
 
     DSFieldLayout(title: title, state: resolvedState, appearance: appearance) {
       TextField(
@@ -67,11 +66,11 @@ public struct DSTextArea: View {
         DSNativeTextFieldStyle(
           variant: .bordered,
           cornerStyle: cornerStyle,
-          tint: appearance.tintColor(state: resolvedState)
+          appearance: appearance,
+          state: resolvedState
         )
       )
-      .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
-      .focused($isFocused)
+      .modifier(DSErrorHint(errorAnnouncement: errorAnnouncement, message: message, state: resolvedState))
       .onChange(of: text) { _, newValue in
         let limited = Self.limited(newValue, to: maxLength)
         if limited != newValue {
@@ -81,7 +80,7 @@ public struct DSTextArea: View {
     } support: {
       HStack(alignment: .firstTextBaseline, spacing: .spacingXXS) {
         TextFieldSupportText(
-          message: validationMessage ?? message,
+          message: message,
           errorAnnouncement: errorAnnouncement,
           state: resolvedState,
           appearance: appearance
@@ -109,10 +108,6 @@ public struct DSTextArea: View {
   static func limited(_ text: String, to maxLength: Int?) -> String {
     guard let maxLength, text.count > maxLength else { return text }
     return String(text.prefix(maxLength))
-  }
-
-  private var resolvedState: DSTextFieldState {
-    state.resolved(isFocused: isFocused, in: fieldContext)
   }
 }
 

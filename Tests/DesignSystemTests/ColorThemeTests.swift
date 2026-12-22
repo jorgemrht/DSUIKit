@@ -1,4 +1,4 @@
-@testable import dsUIkit
+@testable import DSUIKit
 import Foundation
 import SwiftUI
 import Testing
@@ -123,11 +123,11 @@ struct ColorThemeTests {
     let color = try #require(defaultTheme.color(for: scenario.role))
     #expect(defaultTheme.themeStyle(for: scenario.role) == nil)
     #expect(try isClose(rgba(color, in: .light), hex(scenario.light, opacity: scenario.opacity)))
-    #expect(try isClose(rgba(color, in: .dark), hex(scenario.dark, opacity: scenario.darkOpacity)))
+    #expect(try isClose(rgba(color, in: .dark), hex(scenario.platformDark, opacity: scenario.darkOpacity)))
   }
 
   @Test(arguments: LibraryColorCase.all)
-  func `each library color has four appearances`(scenario: LibraryColorCase) throws {
+  func `each library color has four appearances on every idiom it declares`(scenario: LibraryColorCase) throws {
     let url = URL(filePath: #filePath)
       .deletingLastPathComponent()
       .deletingLastPathComponent()
@@ -136,16 +136,22 @@ struct ColorThemeTests {
     let data = try Data(contentsOf: url)
     let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
     let entries = try #require(json["colors"] as? [[String: Any]])
-    try #require(entries.count == 4)
-    let pairs = try entries.map { try (appearanceKey($0), hexValue($0)) }
+    let pairs = try entries.map { try (catalogKey($0), hexValue($0)) }
     let byAppearance = Dictionary(pairs) { first, _ in first }
     #expect(byAppearance.count == entries.count)
-    #expect(byAppearance == [
-      "": scenario.light,
-      "dark": scenario.dark,
-      "high": scenario.increasedLight,
-      "dark+high": scenario.increasedDark
-    ])
+    var expected = [
+      "universal:": scenario.light,
+      "universal:dark": scenario.dark,
+      "universal:high": scenario.increasedLight,
+      "universal:dark+high": scenario.increasedDark
+    ]
+    if let mac = scenario.mac {
+      expected["mac:"] = scenario.light
+      expected["mac:dark"] = mac.dark
+      expected["mac:high"] = scenario.increasedLight
+      expected["mac:dark+high"] = mac.increasedDark
+    }
+    #expect(byAppearance == expected)
   }
 
   @Test(arguments: [
@@ -300,16 +306,17 @@ private func hex(_ value: String, opacity: Float) throws -> [Float] {
   ]
 }
 
-private func appearanceKey(_ entry: [String: Any]) -> String {
+private func catalogKey(_ entry: [String: Any]) throws -> String {
+  let idiom = try #require(entry["idiom"] as? String)
   let appearances = entry["appearances"] as? [[String: String]] ?? []
-  return appearances.compactMap { appearance in
+  let names = appearances.compactMap { appearance in
     switch (appearance["appearance"], appearance["value"]) {
     case ("luminosity", "dark"): "dark"
     case ("contrast", "high"): "high"
     default: nil
     }
   }
-  .joined(separator: "+")
+  return "\(idiom):\(names.joined(separator: "+"))"
 }
 
 private func hexValue(_ entry: [String: Any]) throws -> String {

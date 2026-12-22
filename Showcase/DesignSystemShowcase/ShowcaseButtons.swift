@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct ButtonsShowcase: View {
@@ -6,6 +6,7 @@ struct ButtonsShowcase: View {
     ShowcasePage {
       styles
       tints
+      menus
       shapes
       sizing
       symbolsAndStates
@@ -31,6 +32,29 @@ struct ButtonsShowcase: View {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsTertiary)
       }
     }
+  }
+
+  @ViewBuilder
+  private var menus: some View {
+    ShowcaseGroup(title: .buttonsGroupCopy) {
+      DSCopyButton(.buttonsCopyLink, copiedTitle: .buttonsCopied) {}
+        .buttonStyle(.dsSecondary)
+
+      DSCopyButton(.buttonsCopyLink, copiedTitle: .buttonsCopied) {}
+        .labelStyle(.iconOnly)
+        .buttonStyle(.dsTertiary)
+    }
+
+    #if !os(watchOS)
+    ShowcaseGroup(title: .buttonsGroupMenu) {
+      ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+        Menu(.buttonsMenu) {
+          Button(.buttonsMenuAction) {}
+        }
+        .dsMenu(hierarchy)
+      }
+    }
+    #endif
   }
 
   private var tints: some View {

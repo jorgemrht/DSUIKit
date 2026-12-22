@@ -2,11 +2,13 @@ import SwiftUI
 
 public struct DSLoadMoreRow: View {
   private let isLoading: Bool
+  private let hasFailed: Bool
   private let loadMore: @MainActor () -> Void
   @State private var isVisible = false
 
-  public init(isLoading: Bool, loadMore: @escaping @MainActor () -> Void) {
+  public init(isLoading: Bool, hasFailed: Bool, loadMore: @escaping @MainActor () -> Void) {
     self.isLoading = isLoading
+    self.hasFailed = hasFailed
     self.loadMore = loadMore
   }
 
@@ -27,19 +29,19 @@ public struct DSLoadMoreRow: View {
     .onDisappear {
       isVisible = false
     }
-    .onChange(of: isLoading) {
+    .onChange(of: [isLoading, hasFailed]) {
       requestLoadIfNeeded()
     }
   }
 }
 
 extension DSLoadMoreRow {
-  static func shouldLoad(isLoading: Bool, isVisible: Bool) -> Bool {
-    isVisible && !isLoading
+  static func shouldLoad(isLoading: Bool, hasFailed: Bool, isVisible: Bool) -> Bool {
+    isVisible && !isLoading && !hasFailed
   }
 
   private func requestLoadIfNeeded() {
-    guard Self.shouldLoad(isLoading: isLoading, isVisible: isVisible) else { return }
+    guard Self.shouldLoad(isLoading: isLoading, hasFailed: hasFailed, isVisible: isVisible) else { return }
     loadMore()
   }
 }
@@ -61,7 +63,7 @@ private extension View {
       ForEach(0 ..< 5, id: \.self) { index in
         Text(verbatim: "Row \(index)")
       }
-      DSLoadMoreRow(isLoading: true) {}
+      DSLoadMoreRow(isLoading: true, hasFailed: false) {}
     }
   }
 }

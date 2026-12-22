@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct TextFieldsShowcase: View {
@@ -72,7 +72,6 @@ struct TextFieldsShowcase: View {
         .dsTextField(
           .bordered,
           title: .textFieldsTintedAppearance,
-          state: .focused,
           appearance: .tinted(.dsSecondaryAccent)
         )
     }
@@ -87,7 +86,7 @@ struct TextFieldsShowcase: View {
           appearance: .showcaseCustom
         )
       TextField(.textFieldsPlaceholder, text: text(.customBordered))
-        .dsTextField(.bordered, title: .textFieldsCustomFocused, state: .focused, appearance: .showcaseCustom)
+        .dsTextField(.bordered, title: .textFieldsCustomBordered, appearance: .showcaseCustom)
       TextField(.textFieldsPlaceholder, text: text(.customError))
         .dsTextField(
           .bordered,
@@ -189,7 +188,6 @@ private enum TextFieldSample: Hashable {
 
 private enum TextFieldStateOption: CaseIterable, Identifiable {
   case normal
-  case focused
   case error
   case disabled
 
@@ -200,7 +198,6 @@ private enum TextFieldStateOption: CaseIterable, Identifiable {
   var title: LocalizedStringResource {
     switch self {
     case .normal: .textFieldsStateNormal
-    case .focused: .textFieldsStateFocused
     case .error: .textFieldsStateError
     case .disabled: .textFieldsStateDisabled
     }
@@ -209,7 +206,6 @@ private enum TextFieldStateOption: CaseIterable, Identifiable {
   var state: DSTextFieldState {
     switch self {
     case .normal, .disabled: .normal
-    case .focused: .focused
     case .error: .error
     }
   }

@@ -1,21 +1,28 @@
 import SwiftUI
 
 struct DSColorFamilyColors {
-  let base: Color
+  let customBase: Color?
+  let defaultBase: Color
   let background: Color?
   let label: Color?
   let prominentLabel: Color?
 
   init(
-    base: Color,
+    customBase: Color? = nil,
+    defaultBase: Color,
     background: Color? = nil,
     label: Color? = nil,
     prominentLabel: Color? = nil
   ) {
-    self.base = base
+    self.customBase = customBase
+    self.defaultBase = defaultBase
     self.background = background
     self.label = label
     self.prominentLabel = prominentLabel
+  }
+
+  var base: Color {
+    customBase ?? defaultBase
   }
 
   func color(for member: DSColorFamily.Member) -> Color {

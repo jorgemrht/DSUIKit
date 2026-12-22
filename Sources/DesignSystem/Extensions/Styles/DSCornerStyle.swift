@@ -7,6 +7,8 @@ public enum DSCornerStyle: Sendable, Hashable {
 }
 
 extension DSCornerStyle {
+  static let card = Self.fixed(.cornerRadiusL)
+
   static func resolved(
     _ explicit: DSCornerStyle?,
     inherited: DSCornerStyle?,

@@ -1,4 +1,4 @@
-@testable import dsUIkit
+@testable import DSUIKit
 import SwiftUI
 import Testing
 
@@ -69,5 +69,24 @@ struct CardModelTests {
 
   @Test func `the grouped appearance fills cards with the grouped background`() {
     #expect(described(DSCardAppearance.grouped.filledContainer) == "dsGroupedBackground.secondary")
+  }
+
+  @Test(arguments: [DSCardVariant.filled, .elevated, .bordered])
+  func `a tinted card paints the surface of every opaque variant`(variant: DSCardVariant) {
+    #expect(described(DSCardAppearance.tinted(.dsInfo).containerColor(for: variant)) == "dsInfo")
+  }
+
+  @Test func `only a tinted appearance tints glass`() {
+    #expect(DSCardAppearance.default.glassTint == nil)
+    #expect(DSCardAppearance.grouped.glassTint == nil)
+    #expect(DSCardAppearance.tinted(.dsInfo).glassTint.map(described) == "dsInfo")
+  }
+
+  @Test func `an appearance that sets one color keeps the default for the others`() {
+    let appearance = DSCardAppearance(border: .dsError)
+
+    #expect(described(appearance.filledContainer) == "dsBackground.secondary")
+    #expect(described(appearance.container) == "dsGroupedBackground.secondary")
+    #expect(described(appearance.border) == "dsError")
   }
 }

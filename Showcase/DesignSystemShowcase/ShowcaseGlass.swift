@@ -1,9 +1,9 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct GlassShowcase: View {
   var body: some View {
-    ShowcasePage(background: glassBackground) {
+    ShowcasePage(background: LinearGradient.showcaseGlassBackdrop) {
       #if os(visionOS)
       Text(.glassUnavailable)
       #else
@@ -14,9 +14,11 @@ struct GlassShowcase: View {
       #endif
     }
   }
+}
 
-  private var glassBackground: LinearGradient {
-    LinearGradient(
+extension LinearGradient {
+  static var showcaseGlassBackdrop: Self {
+    Self(
       colors: [.dsInfoBackground, .dsSuccessBackground, .dsWarningBackground],
       startPoint: .topLeading,
       endPoint: .bottomTrailing
@@ -38,9 +40,9 @@ private extension GlassShowcase {
   var icons: some View {
     ShowcaseGroup(title: .glassGroupIcon) {
       ShowcaseOptions {
-        ForEach(DSIconButtonProminence.allCases, id: \.self) { prominence in
-          ShowcaseOption(title: prominence.title) {
-            Button(.glassSearch, systemSymbol: .search) {}.buttonStyle(.dsGlassIcon(prominence: prominence))
+        ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+          ShowcaseOption(title: hierarchy.title) {
+            Button(.glassSearch, systemSymbol: .search) {}.buttonStyle(.dsGlassIcon(hierarchy: hierarchy))
           }
         }
         ShowcaseOption(title: .optionDisabled) {
@@ -51,10 +53,10 @@ private extension GlassShowcase {
 
     ShowcaseGroup(title: .glassGroupDestructiveRole) {
       ShowcaseOptions {
-        ForEach(DSIconButtonProminence.allCases, id: \.self) { prominence in
-          ShowcaseOption(title: prominence.title) {
+        ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+          ShowcaseOption(title: hierarchy.title) {
             Button(.glassDelete, systemSymbol: .trash, role: .destructive) {}
-              .buttonStyle(.dsGlassIcon(prominence: prominence))
+              .buttonStyle(.dsGlassIcon(hierarchy: hierarchy))
           }
         }
       }
@@ -99,9 +101,9 @@ private extension GlassShowcase {
   var fabs: some View {
     ShowcaseGroup(title: .glassGroupFab) {
       ShowcaseOptions {
-        ForEach(DSFABVariant.allCases, id: \.self) { variant in
-          ShowcaseOption(title: variant.title) {
-            Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB(variant: variant))
+        ForEach(ShowcaseFABTint.allCases) { tint in
+          ShowcaseOption(title: tint.title) {
+            Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB(tint: tint.style))
           }
         }
         ShowcaseOption(title: .optionDisabled) {

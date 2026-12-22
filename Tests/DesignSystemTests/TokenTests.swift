@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 import Testing
 
@@ -33,18 +33,12 @@ struct TokenTests {
     #endif
   }
 
-  @Test func `the large icon is bigger than the medium one`() {
-    #expect(CGFloat.iconSizeM < .iconSizeL)
+  @Test func `icon sizes grow from small to large`() {
+    #expect([CGFloat.iconSizeS, .iconSizeM, .iconSizeL] == [16, 24, 36])
   }
 
   @Test(arguments: [
-    (Double.opacityDisabled, 0.38),
-    (Double.opacityDisabledSubtle, 0.12),
-    (Double.opacityDisabledOutline, 0.24),
-    (Double.opacityDisabledFill, 0.04),
     (Double.opacityPressedContent, 0.70),
-    (Double.opacityPressedOverlay, 0.10),
-    (Double.opacityPressedFill, 0.08),
     (Double.opacityDisabledControl, 0.5)
   ])
   func `opacity tokens keep their state values`(token: Double, expected: Double) {

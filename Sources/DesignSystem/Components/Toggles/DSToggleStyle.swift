@@ -3,6 +3,7 @@ import SwiftUI
 public struct DSToggleStyle: ToggleStyle {
   let variant: DSToggleVariant
   let tint: AnyShapeStyle
+  let mark: DSOnTintShapeStyle
 
   public func makeBody(configuration: Configuration) -> some View {
     switch variant {
@@ -21,7 +22,7 @@ public struct DSToggleStyle: ToggleStyle {
       } label: {
         configuration.label
       }
-      .buttonStyle(DSCheckboxButtonStyle(isOn: configuration.isOn, tint: tint))
+      .buttonStyle(DSCheckboxButtonStyle(isOn: configuration.isOn, tint: tint, mark: mark))
       .accessibilityAddTraits(.isToggle)
       #endif
     }
@@ -39,7 +40,7 @@ public extension ToggleStyle where Self == DSToggleStyle {
   }
 
   static func dsSwitch(tint: some ShapeStyle = .dsAccent) -> Self {
-    .init(variant: .switch, tint: AnyShapeStyle(tint))
+    .init(variant: .switch, tint: AnyShapeStyle(tint), mark: .init(tint: tint))
   }
 
   static var dsCheckbox: Self {
@@ -47,7 +48,7 @@ public extension ToggleStyle where Self == DSToggleStyle {
   }
 
   static func dsCheckbox(tint: some ShapeStyle = .dsAccent) -> Self {
-    .init(variant: .checkbox, tint: AnyShapeStyle(tint))
+    .init(variant: .checkbox, tint: AnyShapeStyle(tint), mark: .init(tint: tint))
   }
 }
 

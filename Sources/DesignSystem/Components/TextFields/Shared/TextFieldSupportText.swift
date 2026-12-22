@@ -22,3 +22,23 @@ struct TextFieldSupportText: View {
     return errorAnnouncement != message
   }
 }
+
+struct DSErrorHint: ViewModifier {
+  let errorAnnouncement: LocalizedStringResource?
+  let message: LocalizedStringResource?
+  let state: DSTextFieldState
+
+  func body(content: Content) -> some View {
+    let hint = Self.hint(errorAnnouncement: errorAnnouncement, message: message, state: state)
+
+    content.accessibilityHint(Text(hint ?? ""), isEnabled: hint != nil)
+  }
+
+  static func hint(
+    errorAnnouncement: LocalizedStringResource?,
+    message: LocalizedStringResource?,
+    state: DSTextFieldState
+  ) -> LocalizedStringResource? {
+    state == .error && message == nil ? errorAnnouncement : nil
+  }
+}

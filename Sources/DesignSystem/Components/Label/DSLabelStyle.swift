@@ -3,20 +3,34 @@ import SwiftUI
 public struct DSLabelStyle: LabelStyle {
   let iconEdge: HorizontalEdge
   let spacing: CGFloat
-  var alignment = VerticalAlignment.center
+  var alignment = VerticalAlignment.firstTextBaseline
   var iconTint: AnyShapeStyle?
 
   public func makeBody(configuration: Configuration) -> some View {
-    HStack(alignment: alignment, spacing: spacing) {
-      switch iconEdge {
-      case .leading:
-        icon(configuration)
+    if usesSystemLayout {
+      Label {
         configuration.title
-      case .trailing:
-        configuration.title
+      } icon: {
         icon(configuration)
       }
+      .labelStyle(.titleAndIcon)
+      .labelIconToTitleSpacing(spacing)
+    } else {
+      HStack(alignment: alignment, spacing: spacing) {
+        switch iconEdge {
+        case .leading:
+          icon(configuration)
+          configuration.title
+        case .trailing:
+          configuration.title
+          icon(configuration)
+        }
+      }
     }
+  }
+
+  var usesSystemLayout: Bool {
+    iconEdge == .leading && alignment == .firstTextBaseline
   }
 
   @ViewBuilder
@@ -37,7 +51,7 @@ public extension LabelStyle where Self == DSLabelStyle {
   static func ds(
     iconEdge: HorizontalEdge = .leading,
     spacing: CGFloat = .spacingXXS,
-    alignment: VerticalAlignment = .center
+    alignment: VerticalAlignment = .firstTextBaseline
   ) -> Self {
     .init(iconEdge: iconEdge, spacing: spacing, alignment: alignment)
   }
@@ -45,10 +59,18 @@ public extension LabelStyle where Self == DSLabelStyle {
   static func ds(
     iconEdge: HorizontalEdge = .leading,
     spacing: CGFloat = .spacingXXS,
-    alignment: VerticalAlignment = .center,
+    alignment: VerticalAlignment = .firstTextBaseline,
     iconTint: some ShapeStyle
   ) -> Self {
     .init(iconEdge: iconEdge, spacing: spacing, alignment: alignment, iconTint: AnyShapeStyle(iconTint))
+  }
+
+  static func ds(
+    status: DSBannerVariant,
+    spacing: CGFloat = .spacingXXS,
+    alignment: VerticalAlignment = .firstTextBaseline
+  ) -> Self {
+    .ds(spacing: spacing, alignment: alignment, iconTint: status.symbol)
   }
 }
 

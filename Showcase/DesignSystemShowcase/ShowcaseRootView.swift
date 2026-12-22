@@ -1,11 +1,11 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct ShowcaseRootView: View {
   @Binding var appearance: ShowcaseAppearance
   @Binding var theme: ShowcaseTheme
   @Binding var language: ShowcaseLanguage
-  @State private var selection: ShowcaseSection?
+  @Binding var selection: ShowcaseSection?
 
   var body: some View {
     NavigationSplitView {
@@ -39,7 +39,11 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
   case loading
   case progress
   case appUpdate
+  case welcome
   case remoteImage
+  #if !os(watchOS)
+  case qrCode
+  #endif
 
   var id: Self {
     self
@@ -69,7 +73,11 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     case .loading: .rootSectionLoading
     case .progress: .rootSectionProgress
     case .appUpdate: .rootSectionAppUpdate
+    case .welcome: .rootSectionWelcome
     case .remoteImage: .rootSectionRemoteImage
+    #if !os(watchOS)
+    case .qrCode: .rootSectionQrCode
+    #endif
     }
   }
 
@@ -98,7 +106,11 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     case .loading: LoadingShowcase()
     case .progress: ProgressShowcase()
     case .appUpdate: AppUpdateShowcase()
+    case .welcome: WelcomeShowcase()
     case .remoteImage: RemoteImageShowcase()
+    #if !os(watchOS)
+    case .qrCode: QRCodeShowcase()
+    #endif
     }
   }
 }

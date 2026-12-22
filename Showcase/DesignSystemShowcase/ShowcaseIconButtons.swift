@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct IconAndFABShowcase: View {
@@ -13,9 +13,9 @@ struct IconAndFABShowcase: View {
   private var iconButtons: some View {
     ShowcaseGroup(title: .iconButtonsGroupIconButton) {
       ShowcaseOptions {
-        ForEach(DSIconButtonProminence.allCases, id: \.self) { prominence in
-          ShowcaseOption(title: prominence.title) {
-            DSIconButton(.iconButtonsSearch, systemSymbol: .search, prominence: prominence) {}
+        ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+          ShowcaseOption(title: hierarchy.title) {
+            DSIconButton(.iconButtonsSearch, systemSymbol: .search, hierarchy: hierarchy) {}
           }
         }
         ShowcaseOption(title: .optionDisabled) {
@@ -26,9 +26,9 @@ struct IconAndFABShowcase: View {
 
     ShowcaseGroup(title: .iconButtonsGroupDestructiveRole) {
       ShowcaseOptions {
-        ForEach(DSIconButtonProminence.allCases, id: \.self) { prominence in
-          ShowcaseOption(title: prominence.title) {
-            DSIconButton(.iconButtonsDelete, systemSymbol: .trash, prominence: prominence, role: .destructive) {}
+        ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+          ShowcaseOption(title: hierarchy.title) {
+            DSIconButton(.iconButtonsDelete, systemSymbol: .trash, hierarchy: hierarchy, role: .destructive) {}
           }
         }
       }
@@ -36,7 +36,7 @@ struct IconAndFABShowcase: View {
 
     ShowcaseGroup(title: .iconButtonsGroupTint) {
       Button(.iconButtonsFavorite, systemSymbol: .heart) {}
-        .buttonStyle(.dsIcon(prominence: .secondary, tint: .dsWarning))
+        .buttonStyle(.dsIcon(hierarchy: .secondary, tint: .dsWarning))
     }
 
     ShowcaseGroup(title: .iconButtonsGroupIconButtonControlSize) {
@@ -44,7 +44,7 @@ struct IconAndFABShowcase: View {
         ForEach(ShowcaseControlSize.allCases) { size in
           ShowcaseOption(title: size.title) {
             Button(role: .close) {}
-              .buttonStyle(.dsIcon(prominence: .secondary))
+              .buttonStyle(.dsIcon(hierarchy: .secondary))
               .controlSize(size.controlSize)
           }
         }
@@ -56,9 +56,9 @@ struct IconAndFABShowcase: View {
   private var fabs: some View {
     ShowcaseGroup(title: .iconButtonsGroupFab) {
       ShowcaseOptions {
-        ForEach(DSFABVariant.allCases, id: \.self) { variant in
-          ShowcaseOption(title: variant.title) {
-            Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(variant: variant))
+        ForEach(ShowcaseFABTint.allCases) { tint in
+          ShowcaseOption(title: tint.title) {
+            Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(tint: tint.style))
           }
         }
         ShowcaseOption(title: .optionDisabled) {

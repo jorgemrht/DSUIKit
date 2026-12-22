@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import Foundation
 import SwiftUI
 

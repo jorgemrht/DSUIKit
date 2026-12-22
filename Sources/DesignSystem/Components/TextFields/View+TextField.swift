@@ -60,7 +60,7 @@ private struct DSTextFieldModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     let variant = variant ?? inheritedVariant
-    let resolvedState = state.resolved(isFocused: isFocused, in: fieldContext)
+    let resolvedState = state.resolved(in: fieldContext)
     let isEditing = fieldContext.isFocused(local: isFocused)
     let validationMessage = fieldContext.validationMessage
 
@@ -94,10 +94,22 @@ private struct DSTextFieldModifier: ViewModifier {
       .modifier(DSNativeTextFieldStyle(
         variant: variant,
         cornerStyle: cornerStyle,
-        tint: appearance.tintColor(state: state)
+        appearance: appearance,
+        state: state
       ))
-      .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
       .accessibilityLabel(title.map { Text($0) } ?? Text(verbatim: ""), isEnabled: title != nil)
+      #if os(macOS)
+      .transformEnvironment(\.labelsVisibility) { visibility in
+        if title != nil {
+          visibility = .hidden
+        }
+      }
+      #endif
+      .modifier(DSErrorHint(
+        errorAnnouncement: errorAnnouncement,
+        message: fieldContext.validationMessage ?? message,
+        state: state
+      ))
       .focused($isFocused)
   }
 }

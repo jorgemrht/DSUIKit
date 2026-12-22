@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import Foundation
 
 struct LengthTokenSample: Identifiable {
@@ -43,6 +43,7 @@ struct LengthTokenSample: Identifiable {
   ]
 
   static let iconSize = [
+    Self(name: ".iconSizeS", value: .iconSizeS),
     Self(name: ".iconSizeM", value: .iconSizeM),
     Self(name: ".iconSizeL", value: .iconSizeL)
   ]

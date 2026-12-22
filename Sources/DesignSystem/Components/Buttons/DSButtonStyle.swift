@@ -2,17 +2,42 @@ import SwiftUI
 
 public struct DSButtonStyle: PrimitiveButtonStyle {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
+  @Environment(\.dsTheme) private var theme
 
   let kind: DSButtonKind
-  let tint: AnyShapeStyle
+  var tint: DSTint?
   var cornerStyle: DSCornerStyle?
   var isIconOnly = false
 
   public func makeBody(configuration: Configuration) -> some View {
-    kind.styled(Button(configuration))
-      .tint(configuration.role == .destructive ? AnyShapeStyle(.dsError) : tint)
+    let resolvedTint = DSTint.resolved(tint, role: configuration.role)
+
+    kind.styled(button(configuration, foreground: theme.colors.prominentLabel(on: resolvedTint.family, kind)))
+      .tint(resolvedTint.style)
       .buttonBorderShape(borderShape)
       .labelStyle(iconOnly: isIconOnly)
+  }
+
+  var keepsMinimumSize: Bool {
+    isIconOnly && kind == .borderless
+  }
+
+  @ViewBuilder
+  private func button(_ configuration: Configuration, foreground: Color?) -> some View {
+    if keepsMinimumSize {
+      Button(role: configuration.role, action: configuration.trigger) {
+        configuration.label
+          .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
+          .contentShape(.rect)
+      }
+    } else if let foreground {
+      Button(role: configuration.role, action: configuration.trigger) {
+        configuration.label
+          .modifier(DSEnabledForeground(color: foreground))
+      }
+    } else {
+      Button(configuration)
+    }
   }
 
   private var borderShape: ButtonBorderShape {
@@ -23,6 +48,13 @@ public struct DSButtonStyle: PrimitiveButtonStyle {
   }
 }
 
+extension DSColorTheme {
+  func prominentLabel(on family: DSColorFamily?, _ kind: DSButtonKind) -> Color? {
+    guard kind.isProminent, let family else { return nil }
+    return colors(of: family).prominentLabel
+  }
+}
+
 enum DSButtonKind: CaseIterable {
   case prominent
   case bordered
@@ -30,9 +62,13 @@ enum DSButtonKind: CaseIterable {
   case glass
   case glassProminent
 
+  var isProminent: Bool {
+    self == .prominent || self == .glassProminent
+  }
+
   @MainActor
   @ViewBuilder
-  func styled(_ button: Button<PrimitiveButtonStyleConfiguration.Label>) -> some View {
+  func styled(_ button: some View) -> some View {
     switch self {
     case .prominent:
       button.buttonStyle(.borderedProminent)
@@ -72,72 +108,81 @@ public extension PrimitiveButtonStyle where Self == DSButtonStyle {
     .dsPrimary()
   }
 
-  static func dsPrimary(tint: some ShapeStyle = .dsAccent, cornerStyle: DSCornerStyle? = nil) -> Self {
-    .init(kind: .prominent, tint: AnyShapeStyle(tint), cornerStyle: cornerStyle)
+  static func dsPrimary(tint: some ShapeStyle = DSAutomaticShapeStyle(), cornerStyle: DSCornerStyle? = nil) -> Self {
+    .init(kind: .prominent, tint: DSTint(tint), cornerStyle: cornerStyle)
   }
 
   static var dsSecondary: Self {
     .dsSecondary()
   }
 
-  static func dsSecondary(tint: some ShapeStyle = .dsAccent, cornerStyle: DSCornerStyle? = nil) -> Self {
-    .init(kind: .bordered, tint: AnyShapeStyle(tint), cornerStyle: cornerStyle)
+  static func dsSecondary(tint: some ShapeStyle = DSAutomaticShapeStyle(), cornerStyle: DSCornerStyle? = nil) -> Self {
+    .init(kind: .bordered, tint: DSTint(tint), cornerStyle: cornerStyle)
   }
 
   static var dsTertiary: Self {
     .dsTertiary()
   }
 
-  static func dsTertiary(tint: some ShapeStyle = .dsAccent) -> Self {
-    .init(kind: .borderless, tint: AnyShapeStyle(tint))
+  static func dsTertiary(tint: some ShapeStyle = DSAutomaticShapeStyle()) -> Self {
+    .init(kind: .borderless, tint: DSTint(tint))
   }
 
   static var dsGlass: Self {
     .dsGlass()
   }
 
-  static func dsGlass(tint: some ShapeStyle = .dsAccent, cornerStyle: DSCornerStyle? = nil) -> Self {
-    .init(kind: .glass, tint: AnyShapeStyle(tint), cornerStyle: cornerStyle)
+  static func dsGlass(tint: some ShapeStyle = DSAutomaticShapeStyle(), cornerStyle: DSCornerStyle? = nil) -> Self {
+    .init(kind: .glass, tint: DSTint(tint), cornerStyle: cornerStyle)
   }
 
   static var dsGlassProminent: Self {
     .dsGlassProminent()
   }
 
-  static func dsGlassProminent(tint: some ShapeStyle = .dsAccent, cornerStyle: DSCornerStyle? = nil) -> Self {
-    .init(kind: .glassProminent, tint: AnyShapeStyle(tint), cornerStyle: cornerStyle)
+  static func dsGlassProminent(
+    tint: some ShapeStyle = DSAutomaticShapeStyle(),
+    cornerStyle: DSCornerStyle? = nil
+  ) -> Self {
+    .init(kind: .glassProminent, tint: DSTint(tint), cornerStyle: cornerStyle)
   }
 
   static var dsIcon: Self {
     .dsIcon()
   }
 
-  static func dsIcon(prominence: DSIconButtonProminence = .plain, tint: some ShapeStyle = .dsAccent) -> Self {
-    .init(kind: prominence.kind, tint: AnyShapeStyle(tint), isIconOnly: true)
+  static func dsIcon(
+    hierarchy: DSButtonHierarchy = .tertiary,
+    tint: some ShapeStyle = DSAutomaticShapeStyle()
+  ) -> Self {
+    .init(kind: hierarchy.kind, tint: DSTint(tint), isIconOnly: true)
   }
 
   static var dsGlassIcon: Self {
     .dsGlassIcon()
   }
 
-  static func dsGlassIcon(prominence: DSIconButtonProminence = .plain, tint: some ShapeStyle = .dsAccent) -> Self {
-    .init(kind: prominence.glassKind, tint: AnyShapeStyle(tint), isIconOnly: true)
+  static func dsGlassIcon(
+    hierarchy: DSButtonHierarchy = .tertiary,
+    tint: some ShapeStyle = DSAutomaticShapeStyle()
+  ) -> Self {
+    .init(kind: hierarchy.glassKind, tint: DSTint(tint), isIconOnly: true)
   }
 
   static var dsFAB: Self {
     .dsFAB()
   }
 
-  static func dsFAB(variant: DSFABVariant = .primaryContainer) -> Self {
-    .init(kind: .prominent, tint: AnyShapeStyle(variant.tint), isIconOnly: true)
+  static func dsFAB(tint: some ShapeStyle = DSAutomaticShapeStyle()) -> Self {
+    .init(kind: .prominent, tint: DSTint(tint), isIconOnly: true)
   }
 
   static var dsGlassFAB: Self {
     .dsGlassFAB()
   }
 
-  static func dsGlassFAB(variant: DSFABVariant = .primaryContainer) -> Self {
-    .init(kind: .glassProminent, tint: AnyShapeStyle(variant.tint), isIconOnly: true)
+  static func dsGlassFAB(tint: some ShapeStyle = DSAutomaticShapeStyle()) -> Self {
+    .init(kind: .glassProminent, tint: DSTint(tint), isIconOnly: true)
   }
 }
 

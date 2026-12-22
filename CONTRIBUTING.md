@@ -1,4 +1,4 @@
-# Contributing to dsUIkit
+# Contributing to DSUIKit
 
 Contributions are welcome: bug reports, fixes, accessibility improvements and new components. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -13,7 +13,7 @@ Open an issue before writing a new component or changing the public API, so the 
 1. Fork the repository and create a branch from `main`.
 2. Make the change and add or update the tests.
 3. Follow the style of the code around your change: 2 spaces and 120 columns. The SwiftFormat and SwiftLint configurations are kept outside the repository, and the maintainer formats and lints every change before merging.
-4. Run the tests: `xcodebuild test -scheme dsUIkit -destination 'platform=macOS'`.
+4. Run the tests: `xcodebuild test -scheme DSUIKit -destination 'platform=macOS'`.
 5. Open a pull request that says what changed and why.
 
 ## What a change has to respect

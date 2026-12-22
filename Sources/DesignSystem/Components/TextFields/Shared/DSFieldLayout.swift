@@ -27,14 +27,17 @@ struct DSFieldLayout<Field: View, Support: View>: View {
 
 struct DSNativeTextFieldStyle: ViewModifier {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
+  @Environment(\.isEnabled) private var isEnabled
 
   let variant: DSTextFieldVariant
   let cornerStyle: DSCornerStyle?
-  let tint: DSAppearanceColor
+  let appearance: DSTextFieldAppearance
+  let state: DSTextFieldState
 
   func body(content: Content) -> some View {
     styled(content)
-      .tint(tint)
+      .tint(appearance.tintColor(state: state))
+      .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
   }
 
   @ViewBuilder

@@ -12,11 +12,12 @@ public struct DSCardAppearance: Sendable {
   public let container: DSAppearanceColor
   public let border: DSAppearanceColor
   public let shadow: DSShadow
+  private(set) var glassTint: DSAppearanceColor?
 
   public init(
-    filledContainer: some ShapeStyle,
-    container: some ShapeStyle,
-    border: some ShapeStyle,
+    filledContainer: some ShapeStyle = DSBackgroundShapeStyle.dsBackground.secondary,
+    container: some ShapeStyle = DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary,
+    border: some ShapeStyle = DSSeparatorShapeStyle.dsSeparator,
     shadow: DSShadow = .raised
   ) {
     self.filledContainer = DSAppearanceColor(filledContainer)
@@ -25,15 +26,13 @@ public struct DSCardAppearance: Sendable {
     self.shadow = shadow
   }
 
-  public static let `default` = tinted(.dsBackground.secondary)
-  public static let grouped = tinted(.dsGroupedBackground.secondary)
+  public static let `default` = Self()
+  public static let grouped = Self(filledContainer: DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary)
 
   public static func tinted(_ color: some ShapeStyle) -> Self {
-    Self(
-      filledContainer: color,
-      container: .dsGroupedBackground.secondary,
-      border: .dsSeparator
-    )
+    var appearance = Self(filledContainer: color, container: color)
+    appearance.glassTint = DSAppearanceColor(color)
+    return appearance
   }
 
   func containerColor(for variant: DSCardVariant) -> DSAppearanceColor {

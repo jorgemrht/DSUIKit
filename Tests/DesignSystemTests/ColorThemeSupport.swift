@@ -1,4 +1,4 @@
-@testable import dsUIkit
+@testable import DSUIKit
 import SwiftUI
 import Testing
 
@@ -69,6 +69,7 @@ struct LibraryColorCase: CustomTestStringConvertible {
   let increasedDark: String
   let opacity: Float
   let darkOpacity: Float
+  var mac: (dark: String, increasedDark: String)?
 
   static let all = [
     Self(
@@ -79,7 +80,8 @@ struct LibraryColorCase: CustomTestStringConvertible {
       increasedLight: "EBEBF0",
       increasedDark: "000000",
       opacity: 1,
-      darkOpacity: 1
+      darkOpacity: 1,
+      mac: (dark: "1E1E1E", increasedDark: "1E1E1E")
     ),
     Self(
       role: .groupedBackgroundSecondary,
@@ -89,7 +91,8 @@ struct LibraryColorCase: CustomTestStringConvertible {
       increasedLight: "FFFFFF",
       increasedDark: "242426",
       opacity: 1,
-      darkOpacity: 1
+      darkOpacity: 1,
+      mac: (dark: "2C2C2E", increasedDark: "363638")
     ),
     Self(
       role: .separatorOpaque,
@@ -152,6 +155,14 @@ struct LibraryColorCase: CustomTestStringConvertible {
       darkOpacity: 0.48
     )
   ]
+
+  var platformDark: String {
+    #if os(macOS)
+    mac?.dark ?? dark
+    #else
+    dark
+    #endif
+  }
 
   var testDescription: String {
     asset

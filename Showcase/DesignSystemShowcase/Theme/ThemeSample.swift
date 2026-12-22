@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 enum ThemeSample: CaseIterable, Identifiable {

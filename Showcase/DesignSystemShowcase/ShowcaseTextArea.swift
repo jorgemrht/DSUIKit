@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct TextAreaShowcase: View {
@@ -51,10 +51,6 @@ struct TextAreaShowcase: View {
       )
     }
 
-    ShowcaseGroup(title: .textAreaGroupFocused) {
-      DSTextArea(.textAreaComment, text: text(.focused), prompt: .textAreaPlaceholder, state: .focused)
-    }
-
     ShowcaseGroup(title: .textAreaGroupDisabled) {
       DSTextArea(.textAreaComment, text: text(.disabled), prompt: .textAreaPlaceholder)
         .disabled(true)
@@ -75,7 +71,6 @@ struct TextAreaShowcase: View {
         .textAreaTintedAppearance,
         text: text(.appearance),
         prompt: .textAreaPlaceholder,
-        state: .focused,
         appearance: .tinted(.dsSecondaryAccent)
       )
     }
@@ -101,7 +96,6 @@ private enum TextAreaSample: Hashable {
   case notes
   case defaultCounter
   case error
-  case focused
   case disabled
   case capsule
   case fixed

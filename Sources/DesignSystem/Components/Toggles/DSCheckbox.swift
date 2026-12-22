@@ -7,6 +7,7 @@ struct DSCheckboxButtonStyle: ButtonStyle {
 
   let isOn: Bool
   let tint: AnyShapeStyle
+  let mark: DSOnTintShapeStyle
 
   func makeBody(configuration: Configuration) -> some View {
     HStack(spacing: .spacingS) {
@@ -33,7 +34,7 @@ struct DSCheckboxButtonStyle: ButtonStyle {
       .overlay {
         DSCheckmark()
           .trim(from: 0, to: isOn ? 1 : 0)
-          .stroke(.dsAccent.prominentLabel, style: StrokeStyle(lineWidth: side / 11, lineCap: .round, lineJoin: .round))
+          .stroke(mark, style: StrokeStyle(lineWidth: side / 11, lineCap: .round, lineJoin: .round))
           .padding(side * 0.22)
       }
       .frame(width: side, height: side)

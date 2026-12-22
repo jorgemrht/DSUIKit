@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct RemoteImageShowcase: View {
@@ -44,3 +44,30 @@ struct RemoteImageShowcase: View {
 
   private static let side: CGFloat = 120
 }
+
+#if !os(watchOS)
+struct QRCodeShowcase: View {
+  private static let link = "https://developer.apple.com/design"
+
+  var body: some View {
+    ShowcasePage {
+      ShowcaseGroup(title: .qrCodeGroupSquare) {
+        DSQRCode(Self.link, label: .qrCodeLabel)
+          .frame(maxWidth: Self.side)
+      }
+
+      ShowcaseGroup(title: .qrCodeGroupRoundedIcon) {
+        DSQRCode(Self.link, label: .qrCodeLabel, variant: .rounded) {
+          Image(systemSymbol: .star)
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(.black)
+        }
+        .frame(maxWidth: Self.side)
+      }
+    }
+  }
+
+  private static let side: CGFloat = 200
+}
+#endif

@@ -104,43 +104,50 @@ public struct DSColorTheme: Sendable {
     separatorStyle = DSThemeStyle(separator, default: .separator)
     self.separatorOpaque = separatorOpaque ?? DSLibraryColor.separatorOpaque
     accentColors = DSColorFamilyColors(
-      base: accent ?? .accentColor,
+      customBase: accent,
+      defaultBase: .accentColor,
       background: accentBackground,
       label: accentLabel,
       prominentLabel: accentProminentLabel
     )
     secondaryAccentColors = DSColorFamilyColors(
-      base: secondaryAccent ?? .accentColor,
+      customBase: secondaryAccent,
+      defaultBase: .accentColor,
       background: secondaryAccentBackground,
       label: secondaryAccentLabel,
       prominentLabel: secondaryAccentProminentLabel
     )
     tertiaryAccentColors = DSColorFamilyColors(
-      base: tertiaryAccent ?? .accentColor,
+      customBase: tertiaryAccent,
+      defaultBase: .accentColor,
       background: tertiaryAccentBackground,
       label: tertiaryAccentLabel,
       prominentLabel: tertiaryAccentProminentLabel
     )
     errorColors = DSColorFamilyColors(
-      base: error ?? .red,
+      customBase: error,
+      defaultBase: .red,
       background: errorBackground,
       label: errorLabel,
       prominentLabel: errorProminentLabel
     )
     successColors = DSColorFamilyColors(
-      base: success ?? .green,
+      customBase: success,
+      defaultBase: .green,
       background: successBackground,
       label: successLabel,
       prominentLabel: successProminentLabel
     )
     warningColors = DSColorFamilyColors(
-      base: warning ?? .orange,
+      customBase: warning,
+      defaultBase: .orange,
       background: warningBackground,
       label: warningLabel,
       prominentLabel: warningProminentLabel
     )
     infoColors = DSColorFamilyColors(
-      base: info ?? .blue,
+      customBase: info,
+      defaultBase: .blue,
       background: infoBackground,
       label: infoLabel,
       prominentLabel: infoProminentLabel

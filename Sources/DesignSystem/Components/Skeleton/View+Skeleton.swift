@@ -43,8 +43,15 @@ private struct DSSkeletonModifier: ViewModifier {
       .colorMultiply(state.tint)
       .disabled(state.isDisabled)
       .accessibilityHidden(state.isAccessibilityHidden)
-      .mask { DSSkeletonMask(showsShimmer: state.showsShimmer) }
+      .mask {
+        DSSkeletonMask(showsShimmer: state.showsShimmer)
+          .padding(isLoading ? -.spacingM : -.unclippedMaskOutset)
+      }
   }
+}
+
+private extension CGFloat {
+  static let unclippedMaskOutset: CGFloat = 1000
 }
 
 private struct DSSkeletonMask: View {

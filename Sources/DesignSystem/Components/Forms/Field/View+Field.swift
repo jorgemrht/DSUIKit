@@ -72,7 +72,7 @@ private extension View {
       #if DEBUG
       assertionFailure(message)
       #else
-      Logger(subsystem: "dsUIkit", category: "Forms").fault("\(message, privacy: .public)")
+      Logger(subsystem: "DSUIKit", category: "Forms").fault("\(message, privacy: .public)")
       #endif
     }
   }
@@ -98,8 +98,10 @@ private struct DSFocusModifier<Field: Hashable & CaseIterable>: ViewModifier {
   let order: [Field]
   let focus: FocusState<Field?>.Binding
   var result: DSValidationResult?
-  var beforeAdvance: () -> Bool = { true }
+  var beforeAdvance: () -> DSValidationResult = { .valid }
   let onSubmit: () -> Void
+
+  @Environment(\.locale) private var locale
 
   private var next: Field? {
     order.element(after: field)
@@ -114,7 +116,8 @@ private struct DSFocusModifier<Field: Hashable & CaseIterable>: ViewModifier {
   }
 
   private func submit() {
-    guard beforeAdvance() else {
+    if case let .invalid(message) = beforeAdvance() {
+      message.announce(in: locale)
       return
     }
     if let next {
@@ -142,7 +145,7 @@ private struct DSFieldModifier<Field: Hashable & CaseIterable, Validator: DSVali
           order: form.order,
           focus: focus,
           result: form.validation.wrappedValue[field],
-          beforeAdvance: { validate().isValid },
+          beforeAdvance: { validate() },
           onSubmit: onSubmit
         )
       )

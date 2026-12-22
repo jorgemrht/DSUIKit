@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct TogglesShowcase: View {
@@ -64,7 +64,7 @@ struct TogglesShowcase: View {
         Circle()
           .fill(.dsAccent)
           .frame(width: .controlSizeS, height: .controlSizeS)
-          .opacity(isMoved ? 1 : .opacityDisabled)
+          .opacity(isMoved ? 1 : .opacityDisabledControl)
           .dsAnimation(.smooth, reduced: .easeInOut, value: isMoved)
           .accessibilityHidden(true)
       }

@@ -1,4 +1,4 @@
-@testable import dsUIkit
+@testable import DSUIKit
 import SwiftUI
 import Testing
 

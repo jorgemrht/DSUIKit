@@ -6,6 +6,7 @@ public extension CGFloat {
   static let controlSizeL: CGFloat = platformControlSize + 12
   static let controlSizeXL: CGFloat = platformControlSize + 24
 
+  static let iconSizeS: CGFloat = 16
   static let iconSizeM: CGFloat = 24
   static let iconSizeL: CGFloat = 36
 }

@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* dsUIkit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000007 /* dsUIkit */; };
-		A10000000000000000000025 /* dsUIkit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000007 /* dsUIkit */; };
-		A10000000000000000000045 /* dsUIkit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000007 /* dsUIkit */; };
+		A10000000000000000000001 /* DSUIKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000007 /* DSUIKit */; };
+		A10000000000000000000025 /* DSUIKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000007 /* DSUIKit */; };
+		A10000000000000000000045 /* DSUIKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000007 /* DSUIKit */; };
 		A10000000000000000000060 /* DSTheme+Custom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000063 /* DSTheme+Custom.swift */; };
 		A10000000000000000000061 /* DSTheme+Custom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000063 /* DSTheme+Custom.swift */; };
 		A10000000000000000000062 /* DSTheme+Custom.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000063 /* DSTheme+Custom.swift */; };
@@ -43,7 +43,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000001 /* dsUIkit in Frameworks */,
+				A10000000000000000000001 /* DSUIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -51,7 +51,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000025 /* dsUIkit in Frameworks */,
+				A10000000000000000000025 /* DSUIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -59,7 +59,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000045 /* dsUIkit in Frameworks */,
+				A10000000000000000000045 /* DSUIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,7 +107,7 @@
 			);
 			name = DesignSystemShowcase;
 			packageProductDependencies = (
-				A10000000000000000000007 /* dsUIkit */,
+				A10000000000000000000007 /* DSUIKit */,
 			);
 			productName = DesignSystemShowcase;
 			productReference = A10000000000000000000002 /* DesignSystemShowcase.app */;
@@ -130,7 +130,7 @@
 			);
 			name = DesignSystemShowcaseTV;
 			packageProductDependencies = (
-				A10000000000000000000007 /* dsUIkit */,
+				A10000000000000000000007 /* DSUIKit */,
 			);
 			productName = DesignSystemShowcaseTV;
 			productReference = A10000000000000000000020 /* DesignSystemShowcaseTV.app */;
@@ -153,7 +153,7 @@
 			);
 			name = DesignSystemShowcaseWatch;
 			packageProductDependencies = (
-				A10000000000000000000007 /* dsUIkit */,
+				A10000000000000000000007 /* DSUIKit */,
 			);
 			productName = DesignSystemShowcaseWatch;
 			productReference = A10000000000000000000040 /* DesignSystemShowcaseWatch.app */;
@@ -514,10 +514,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		A10000000000000000000007 /* dsUIkit */ = {
+		A10000000000000000000007 /* DSUIKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A1000000000000000000000D /* XCLocalSwiftPackageReference ".." */;
-			productName = dsUIkit;
+			productName = DSUIKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

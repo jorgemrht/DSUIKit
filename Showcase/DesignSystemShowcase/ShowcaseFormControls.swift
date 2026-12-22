@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import Observation
 import SwiftUI
 

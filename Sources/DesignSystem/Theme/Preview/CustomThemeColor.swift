@@ -1,6 +1,6 @@
 #if DEBUG || SHOWCASE
 #if SHOWCASE
-import dsUIkit
+import DSUIKit
 #endif
 import SwiftUI
 

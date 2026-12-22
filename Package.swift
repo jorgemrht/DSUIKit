@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-  name: "dsUIkit",
+  name: "DSUIKit",
   platforms: [
     .iOS(.v27),
     .macOS(.v27),
@@ -13,19 +13,19 @@ let package = Package(
   ],
   products: [
     .library(
-      name: "dsUIkit",
-      targets: ["dsUIkit"]
+      name: "DSUIKit",
+      targets: ["DSUIKit"]
     )
   ],
   targets: [
     .target(
-      name: "dsUIkit",
+      name: "DSUIKit",
       path: "Sources/DesignSystem",
       resources: [.process("Theme/Resources")]
     ),
     .testTarget(
       name: "DesignSystemTests",
-      dependencies: ["dsUIkit"]
+      dependencies: ["DSUIKit"]
     )
   ]
 )

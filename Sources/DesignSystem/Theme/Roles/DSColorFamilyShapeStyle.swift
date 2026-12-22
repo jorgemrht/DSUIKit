@@ -54,3 +54,10 @@ public extension ShapeStyle where Self == DSColorFamilyShapeStyle {
     Self(family: .info, member: .base)
   }
 }
+
+extension DSColorFamily {
+  init?(tint: some ShapeStyle) {
+    guard let style = tint as? DSColorFamilyShapeStyle, style.member == .base else { return nil }
+    self = style.family
+  }
+}

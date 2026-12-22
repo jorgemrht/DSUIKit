@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct BannersShowcase: View {
@@ -185,5 +185,26 @@ struct AppUpdateShowcase: View {
       onUpdate: { update = nil },
       onDismiss: { update = nil }
     )
+  }
+}
+
+struct WelcomeShowcase: View {
+  var body: some View {
+    DSWelcomeView(title: .welcomeTitle, message: .welcomeMessage) {
+      Image(systemSymbol: .star)
+        .font(.largeTitle)
+        .foregroundStyle(.dsAccent)
+        .accessibilityHidden(true)
+    } features: {
+      DSFeatureRow(title: .welcomeFeatureShareTitle, detail: .welcomeFeatureShareDetail, systemSymbol: .share)
+      DSFeatureRow(title: .welcomeFeatureSearchTitle, detail: .welcomeFeatureSearchDetail, systemSymbol: .search)
+    } actions: {
+      Button(.welcomeNotNow) {}
+        .buttonStyle(.dsGlass)
+      Button(.welcomeContinue) {}
+        .buttonStyle(.dsGlassProminent)
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(.dsBackground)
   }
 }

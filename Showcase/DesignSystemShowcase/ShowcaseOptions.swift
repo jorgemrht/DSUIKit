@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct ShowcaseOptions<Content: View>: View {
@@ -55,22 +55,38 @@ enum ShowcaseControlSize: CaseIterable, Identifiable {
   }
 }
 
-extension DSIconButtonProminence {
+extension DSButtonHierarchy {
   var title: LocalizedStringResource {
     switch self {
-    case .plain: .optionProminencePlain
-    case .secondary: .optionProminenceSecondary
-    case .primary: .optionProminencePrimary
+    case .primary: .optionHierarchyPrimary
+    case .secondary: .optionHierarchySecondary
+    case .tertiary: .optionHierarchyTertiary
     }
   }
 }
 
-extension DSFABVariant {
+enum ShowcaseFABTint: CaseIterable, Identifiable {
+  case accent
+  case secondaryAccent
+  case tertiaryAccent
+
+  var id: Self {
+    self
+  }
+
+  var style: DSColorFamilyShapeStyle {
+    switch self {
+    case .accent: .dsAccent
+    case .secondaryAccent: .dsSecondaryAccent
+    case .tertiaryAccent: .dsTertiaryAccent
+    }
+  }
+
   var title: LocalizedStringResource {
     switch self {
-    case .primaryContainer: .optionFabVariantPrimaryContainer
-    case .secondaryContainer: .optionFabVariantSecondaryContainer
-    case .tertiaryContainer: .optionFabVariantTertiaryContainer
+    case .accent: .optionFabTintAccent
+    case .secondaryAccent: .optionFabTintSecondaryAccent
+    case .tertiaryAccent: .optionFabTintTertiaryAccent
     }
   }
 }

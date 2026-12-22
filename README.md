@@ -1,4 +1,4 @@
-# dsUIkit
+# DSUIKit
 
 A SwiftUI design system for Apple platforms: themed components, a color theme built on Apple's own color hierarchy, and tokens for spacing, size, shape and opacity. Every component follows Apple's own patterns (styles, modifiers and environment values), so it reads like SwiftUI.
 
@@ -37,19 +37,19 @@ A SwiftUI design system for Apple platforms: themed components, a color theme bu
 
 | Platform | Minimum | Swift | Installation |
 | --- | --- | --- | --- |
-| iOS, iPadOS, Mac Catalyst | 27 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
-| macOS | 27 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
-| tvOS, watchOS, visionOS | 27 | 6.4 (Xcode 27) | [Swift Package Manager](#installation) |
+| iOS, iPadOS, Mac Catalyst | 27 | 6.4 (Xcode 27.1) | [Swift Package Manager](#installation) |
+| macOS | 27 | 6.4 (Xcode 27.1) | [Swift Package Manager](#installation) |
+| tvOS, watchOS, visionOS | 27 | 6.4 (Xcode 27.1) | [Swift Package Manager](#installation) |
 
 The library targets version 27 of every platform it supports, and nothing in it is written for an older system. It is written in Swift 6.4, which is the toolchain that builds the package.
 
 ## Installation
 
-In Xcode choose *File > Add Package Dependencies* and enter `https://github.com/jorgemrht/dsUIkit-ios`. In a `Package.swift`, add the dependency and the product:
+In Xcode choose *File > Add Package Dependencies* and enter `https://github.com/jorgemrht/DSUIKit`. In a `Package.swift`, add the dependency and the product:
 
 ```swift
-.package(url: "https://github.com/jorgemrht/dsUIkit-ios", from: "3.0.0")
-.product(name: "dsUIkit", package: "dsUIkit-ios")
+.package(url: "https://github.com/jorgemrht/DSUIKit", from: "3.0.0")
+.product(name: "DSUIKit", package: "DSUIKit")
 ```
 
 ## Components
@@ -60,10 +60,13 @@ Every name uses the `DS` or `ds` prefix. Styles apply with the matching SwiftUI 
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsPrimary`, `dsSecondary`, `dsTertiary` | Apple's `.borderedProminent`, `.bordered` and `.borderless` with the theme's tint | tint, corner style; the `.destructive` role tints with the error color |
+| `dsPrimary`, `dsSecondary`, `dsTertiary` | Apple's `.borderedProminent`, `.bordered` and `.borderless` with the theme's tint | tint, corner style (not on `dsTertiary`); the `.destructive` role tints with the error color unless you pass a tint |
 | `dsGlass`, `dsGlassProminent` | Apple's `.glass` and `.glassProminent` with the theme's tint | tint, corner style |
-| `dsIcon`, `DSIconButton`, `dsGlassIcon` | Icon-only circular button on the same native styles | prominence (plain, secondary, primary), tint; the `.destructive` role tints with the error color |
-| `dsFAB`, `dsGlassFAB` | Floating action button: a prominent circular button | variant (primary, secondary or tertiary accent) |
+| `dsIcon`, `DSIconButton`, `dsGlassIcon` | Icon-only circular button on the same native styles | hierarchy (primary, secondary, tertiary), tint |
+| `dsFAB`, `dsGlassFAB` | Floating action button: a prominent circular button | tint |
+| `dsMenu` | A `Menu` with the look of a button hierarchy; not on watchOS | hierarchy, tint |
+| `DSCopyButton` | Button that confirms a copy for a moment | titles, symbols, action |
+| `dsCard` (`buttonStyle`) | A card that is a button; Apple's `.card` on tvOS | variant, corner style, padding, appearance, border |
 | `DSGlassButtonGroup` | Groups glass buttons so they merge and morph | spacing |
 
 Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, focus and hover are the system's on each platform: set them with `controlSize` and `buttonSizing`. On visionOS, where buttons are already glass, the glass styles use `.bordered` and `.borderedProminent`, and `DSGlassButtonGroup` is not available.
@@ -74,10 +77,10 @@ Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, foc
 | --- | --- | --- |
 | `dsTextField`, `dsTextFieldVariant` | Apple's `.automatic`, `.plain` or `.bordered` text field style on a `TextField` or `SecureField`, with a title, a message and accessories around it | variant (automatic, plain, bordered), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
 | `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system symbol, button, text |
-| `DSTextArea` | Multi-line input: a vertical `TextField` in Apple's `.bordered` style | prompt, minimum lines, maximum length, character count, state, corner style, appearance |
+| `DSTextArea` | Multi-line input: a vertical `TextField` in Apple's `.bordered` style; not on tvOS or watchOS | prompt, minimum lines, maximum length, character count, state, corner style, appearance |
 | `dsSwitch`, `dsCheckbox` | Apple's `.switch`, and `.checkbox` on macOS, with the theme's tint; the other platforms have no checkbox, so the package draws one | tint |
 
-Field state is `normal`, `focused` or `error`.
+Field state is `normal` or `error`; the system draws the focus. On macOS, Return submits a `DSTextArea` and Option-Return adds a line, as in any native text field.
 
 ### Forms
 
@@ -111,17 +114,21 @@ Validation rules come from the app. The library runs them and shows the result u
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered, glass on Apple's Liquid Glass), corner style, padding, appearance, 1 pt border, interactive glass |
-| `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, vertical alignment (centered by default), icon tint |
+| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered, glass on Apple's Liquid Glass), corner style, padding, appearance, 1 pt border, interactive glass (no effect on visionOS) |
+| `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, vertical alignment (first line by default), icon tint or status |
+| `dsFigure`, `dsCardHeader` (`labeledContentStyle`) | A large value with its caption; the header line of a card | system symbol on `dsFigure` |
+| `DSWelcomeView`, `DSFeatureRow` | Welcome or What's New screen | header, features, message, actions |
+| `DSQRCode` | QR code, dark on white; not on watchOS | square or rounded modules, centre icon |
+| `dsDropZone` | Dashed area that accepts a drop; not on tvOS or watchOS | type, enabled, corner style, padding |
 | `DSDivider` | Divider in the theme separator role | color (any shape style) |
-| `DSLoadMoreRow` | Last row of a paginated list | loading state, load action |
+| `DSLoadMoreRow` | Last row of a paginated list; after a failure it waits until the app clears it | loading state, failure state, load action |
 | `dsScreenScroll` | Makes a screen scroll only when its content is taller than the screen | none |
 | `dsPadding`, `dsListBackgroundColor`, `dsKeepsClearOfFold` | Spacing, list background and fold avoidance | tokens, shape style |
 | `DSRemoteImage` | Asynchronous image with a failure state | content mode, failure symbol, accessibility label |
 | `DSSystemSymbol` | Typed SF Symbol name | none |
 | `dsAnimation` | `animation(_:value:)` that does not animate, or animates gently, while Reduce Motion is on | an Apple animation, such as `.snappy` or `.smooth`; an optional `reduced` animation; the value to watch |
 
-A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(iconTint: .dsWarning))`. A feature row, the symbol with a title and a description under it of a welcome or What's New screen, is also a native `Label`, whose title holds both texts; SwiftUI has no other type for it:
+A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(status: .warning))`. `DSFeatureRow`, the symbol with a title and a description under it of a welcome screen, is a native `Label` whose title holds both texts. A row with other content is built the same way:
 
 ```swift
 Label {
@@ -135,7 +142,7 @@ Label {
 .labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
 ```
 
-`alignment: .top` keeps the symbol beside the title when the description runs to several lines; by default the icon is centered.
+`alignment: .top` keeps the symbol at the top of the title when the description runs to several lines; by default the icon is aligned with the first line, as the system's `Label` does.
 
 An avatar row, a person's initials or a symbol in a filled circle beside a name and a detail, is the same `Label`, as in Apple's `Label` page: the circle is part of the icon, drawn with `background(_:in:)`, and the label style only lays it out. There is no avatar type and no circle option on the style:
 
@@ -200,10 +207,10 @@ The full guide, with every role, what each component uses, contrast and the two 
 | Token | Values |
 | --- | --- |
 | Spacing | `spacingXXXXS` to `spacingXXL` |
-| Size | `controlSizeS` to `controlSizeXL`, starting at each platform's default control size (44 pt on iOS, iPadOS and watchOS, 28 pt on macOS, 66 pt on tvOS, 60 pt on visionOS); `iconSizeM`, `iconSizeL` |
+| Size | `controlSizeS` to `controlSizeXL`, starting at each platform's default control size (44 pt on iOS, iPadOS and watchOS, 28 pt on macOS, 66 pt on tvOS, 60 pt on visionOS); `iconSizeS`, `iconSizeM`, `iconSizeL` |
 | Corner radius | `cornerRadiusNone` to `cornerRadiusXXL` |
 | Corner style | `capsule`, `fixed(_:)`, `concentric(minimum:)` |
-| Opacity | disabled, disabled subtle, disabled outline, disabled fill, disabled control, pressed content, pressed overlay |
+| Opacity | disabled control, pressed content |
 | Shadow | `raised`, `floating`, both in the theme's `.dsShadow` color |
 
 ## Conventions
@@ -214,8 +221,8 @@ The full guide, with every role, what each component uses, contrast and the two 
 | Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons, and fields, text areas and cards below it. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to `dsCard` always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
-| Texts and symbols | The package defines no text and no symbol. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every `DSSystemSymbol`. |
-| Accessibility | Controls Apple has are Apple's, with their accessibility. The few the package draws, such as the checkbox outside macOS, keep the behavior of the control they stand for. Animations stop with Reduce Motion. |
+| Texts and symbols | The package defines no text, and its only symbols are the defaults of `DSCopyButton`, which the app can replace. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every other `DSSystemSymbol`. |
+| Accessibility | Controls Apple has are Apple's, with their accessibility. The few the package draws, such as the checkbox outside macOS, keep the behavior of the control they stand for. The skeleton shimmer and `dsAnimation` follow Reduce Motion. |
 
 ## Example project
 
@@ -228,8 +235,8 @@ Opening the package folder only shows the library scheme, which cannot be run.
 Unit tests use Swift Testing and cover tokens, theme resolution and component models. They check which role paints each part of a component, not resolved colors, and they do not render views.
 
 ```sh
-xcodebuild test -scheme dsUIkit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
-xcodebuild test -scheme dsUIkit -destination 'platform=macOS'
+xcodebuild test -scheme DSUIKit -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+xcodebuild test -scheme DSUIKit -destination 'platform=macOS'
 ```
 
 ## Contributing
@@ -238,4 +245,4 @@ Contributions are welcome. Read [CONTRIBUTING](CONTRIBUTING.md) before opening a
 
 ## License
 
-dsUIkit is released under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
+DSUIKit is released under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.

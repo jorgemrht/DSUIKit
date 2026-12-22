@@ -1,6 +1,6 @@
 # The color theme
 
-This guide explains how dsUIkit colors its components: the roles of the theme, where each role starts, how an app sets them, and which roles each component uses.
+This guide explains how DSUIKit colors its components: the roles of the theme, where each role starts, how an app sets them, and which roles each component uses.
 
 - [How color works on Apple platforms](#how-color-works-on-apple-platforms)
 - [How the theme is organized](#how-the-theme-is-organized)
@@ -109,7 +109,7 @@ DSTheme                          what dsTheme(_:) puts in the environment
 | Piece | What it is | What it implies |
 | --- | --- | --- |
 | `DSTheme` | The whole theme. Today it holds the colors. | One value an app declares once, as a `static let`, and installs with `dsTheme(_:)`. |
-| `DSColorTheme` | The value of each of the 51 roles. Every role is optional in its initializer. | A role the app leaves out keeps its default (see [Defaults](#defaults)). Its values can be read back by name. |
+| `DSColorTheme` | The value of each of the 51 roles. Every role is optional in its initializer. | A role the app leaves out keeps its default (see the table below). Its values can be read back by name. |
 | `dsTheme(_:)` and `dsTheme` | A modifier, and the environment value it sets. | The theme reaches every view below it. A screen or a single view can use its own theme. |
 | The role styles (`DSLabelShapeStyle`…) | Shape styles, written like SwiftUI's: `.dsFill.secondary` reads like `.fill.secondary`. | A role holds no color. When SwiftUI draws it, it reads the theme from the environment and draws that theme's value for the role. A change of theme, appearance or contrast redraws it with no code. |
 | A role's value | One of three kinds: an Apple style such as `.primary` or `.fill`, a `Color`, or any other shape style the app passes. | An Apple style adapts on its own: hierarchy, vibrancy over materials, sheets in Dark Mode. A `Color` is fixed for each appearance and works in APIs that take only colors. |
@@ -122,7 +122,7 @@ How a color reaches the screen: a component paints with a role, such as `.foregr
 
 ## Defaults
 
-No role is required. 37 roles start as Apple's own value, a SwiftUI style or a system color (the seven soft backgrounds are their family's base at 12 % in light and 24 % in dark), so an app that sets nothing looks like an Apple app. The 14 roles SwiftUI has no value for start with the package's 8 color sets, each with a light, a dark and an Increase Contrast version of both: the two grouped backgrounds, the opaque separator, the three inverse roles and the dimming layer, taken from Apple's iOS 27 UI kit, and one prominent label shared by the seven families.
+No role is required. 37 roles start as Apple's own value, a SwiftUI style or a system color (the seven soft backgrounds are their family's base at 12 % in light and 24 % in dark), so an app that sets nothing looks like an Apple app. The 14 roles SwiftUI has no value for start with the package's 8 color sets, each with a light, a dark and an Increase Contrast version of both: the two grouped backgrounds, the opaque separator, the three inverse roles and the dimming layer, taken from Apple's iOS 27 UI kit except in Dark Mode on macOS (see the table below), and one prominent label shared by the seven families.
 
 | Role | Default |
 | --- | --- |
@@ -152,9 +152,16 @@ The package's own values:
 | `.dsDimming` | black at 20 % | black at 48 % | black at 20 % | black at 48 % |
 | `.prominentLabel` of every family | #FFFFFF | #FFFFFF | #FFFFFF | #000000 |
 
+On macOS the two grouped backgrounds are dark gray in Dark Mode instead of black, starting at the gray of a system window, so a grouped screen sits in its window and its blocks still stand out:
+
+| Role on macOS | Dark | Increase Contrast, dark |
+| --- | --- | --- |
+| `.dsGroupedBackground` | #1E1E1E | #1E1E1E |
+| `.dsGroupedBackground.secondary` | #2C2C2E | #363638 |
+
 The prominent label turns black in Dark Mode with Increase Contrast, as the Human Interface Guidelines show for the label of the Done button, because the system colors get lighter there: white on the accent of Increase Contrast in Dark Mode, #85CAFF, measured 1.77:1 in the iOS 27.2 simulator, and black on it 11.89:1.
 
-The accent starts as `Color.accentColor`, the AccentColor of the app's asset catalog. `tint(_:)` does not change it: set `accent` in the theme. On macOS the accent color the person picks in System Settings replaces it, unless they pick Multicolor. With the default theme the three accents are the same color, so the three FAB variants look alike until the app sets them.
+The accent starts as `Color.accentColor`, the AccentColor of the app's asset catalog. `tint(_:)` does not change it: set `accent` in the theme, and `dsTheme(_:)` also applies it as the `tint` of the system's controls. Because the tint is only applied when there is an `accent`, swapping at runtime between a theme that sets it and one that does not rebuilds the views below `dsTheme(_:)`: keep the state that must survive, such as the navigation selection, above it. On macOS the accent color the person picks in System Settings replaces it, unless they pick Multicolor. With the default theme the three accents are the same color, until the app sets them.
 
 ## Setting roles
 
@@ -220,7 +227,9 @@ Give every color you set four values: light, dark, and an Increase Contrast vers
 
 The Accessibility guidelines give the minimums Accessibility Inspector checks: 4.5:1 for text up to 17 pt, and 3:1 for text of 18 pt or bold. The Dark Mode guidelines ask, for custom foreground and background colors, to strive for 7:1, especially in small text.
 
-Some of Apple's defaults sit below those figures in some appearances, and the package keeps them because they are Apple's: white on the green and orange system colors, for example, or the secondary label on a white background. A brand that needs more sets its own `.prominentLabel` or label colors.
+Some of Apple's defaults sit below those figures in some appearances, and the package keeps them because they are Apple's: white on the green and orange system colors, for example, or the secondary label on a white background. A brand that needs more sets its own colors.
+
+A `.prominentLabel` the theme sets is drawn on the prominent buttons and menus of its family, on the accent ones when no tint is passed, and on the error ones for a destructive role. A button tinted with a plain color keeps the system's label.
 
 - White on the blue and red system colors is about 3.5:1 with Apple's own values: 3.52:1 on blue #0088FF and 3.57:1 on red #FF383C in light, 3.23:1 and 3.43:1 on #0091FF and #FF4245 in dark (the values of the Color guidelines' table, WCAG 2 formula). That meets the Accessibility guidelines' 3:1 for bold text and text of 18 pt or more, which is what a button title is, not the 4.5:1 for regular body text. With Increase Contrast the system values reach 4.57:1 and 4.56:1 in light; in dark they get lighter and the prominent label turns black.
 - System controls apply their own extra contrast to a tint when Increase Contrast is on, as the Color guidelines describe for system colors: a picker tinted with the custom example theme's accent #E12E11 draws #B4250E in light with Increase Contrast, and one tinted #E8755E draws #FF947E in dark (measured in the iOS 27.2 simulator). The package's components draw the theme's color as given, so give every custom color its Increase Contrast versions.
@@ -230,18 +239,25 @@ Some of Apple's defaults sit below those figures in some appearances, and the pa
 
 | Component | Roles |
 | --- | --- |
-| `dsPrimary`, `dsSecondary`, `dsTertiary` | Apple's `.borderedProminent`, `.bordered` and `.borderless`, tinted with `.dsAccent` or the tint you pass; the destructive role tints with `.dsError`. Pressed, unavailable, focus and hover states are the system's. |
+| `dsPrimary`, `dsSecondary`, `dsTertiary`, `dsMenu` | Apple's `.borderedProminent`, `.bordered` and `.borderless`, tinted with `.dsAccent` or the tint you pass; the destructive role tints with `.dsError` unless you pass a tint; the prominent ones draw the family's `.prominentLabel` when the theme sets it. Pressed, unavailable, focus and hover states are the system's. |
 | `dsGlass`, `dsGlassProminent` | Apple's `.glass` and `.glassProminent`, tinted the same way; on visionOS, where buttons are already glass, `.bordered` and `.borderedProminent` |
-| `dsIcon`, `DSIconButton`, `dsGlassIcon` | The same styles with a circular border shape and only the icon: plain `.borderless` (glass: `.glass`), secondary `.bordered` (glass: `.glass`), primary `.borderedProminent` (glass: `.glassProminent`) |
-| `dsFAB`, `dsGlassFAB` | `.borderedProminent` or `.glassProminent`, circular, tinted with `.dsAccent`, `.dsSecondaryAccent` or `.dsTertiaryAccent` |
+| `dsIcon`, `DSIconButton`, `dsGlassIcon` | The same styles with a circular border shape and only the icon: tertiary `.borderless` (glass: `.glass`), secondary `.bordered` (glass: `.glass`), primary `.borderedProminent` (glass: `.glassProminent`) |
+| `dsFAB`, `dsGlassFAB` | `.borderedProminent` or `.glassProminent`, circular, tinted with `.dsAccent` or the tint you pass |
+| `DSCopyButton` | no role: the style you give it |
+| `.buttonStyle(.dsCard())` | as `dsCard`; on tvOS, Apple's `.card` |
 | `dsSwitch` | Apple's `.switch`, tinted with `.dsAccent` or the tint you pass |
-| `dsCheckbox` | Apple's `.checkbox` on macOS. iOS, iPadOS, tvOS, watchOS and visionOS have no checkbox, so the package draws one: the tint when on, `.dsLabel.tertiary` frame when off, check mark `.dsAccent.prominentLabel`, label `.dsLabel`, unavailable at 50 % with the label in `.dsLabel.tertiary` |
+| `dsCheckbox` | Apple's `.checkbox` on macOS. iOS, iPadOS, tvOS, watchOS and visionOS have no checkbox, so the package draws one: the tint when on, `.dsLabel.tertiary` frame when off, check mark in the `.prominentLabel` of the tint's family, or black or white by contrast for any other color, label `.dsLabel`, unavailable at 50 % with the label in `.dsLabel.tertiary` |
 | `dsTextField`, `DSTextArea`, `dsFieldMessage` | The field is Apple's `.automatic`, `.plain` or `.bordered` style, tinted with `.dsAccent`, or `.dsError` in the error state; text `.dsLabel`; prompt of the text area `.dsPlaceholder`; title, message, symbol and accessories `.dsLabel.secondary`; error `.dsError`; unavailable `.dsLabel.tertiary` |
 | `DSBanner`, `dsBanner` | `.dsSuccess`, `.dsWarning`, `.dsError` or `.dsInfo`: `.background` on `.dsBackground`, the symbol in the color itself, text and close button in `.label` |
-| `dsCard` | filled: `.dsBackground.secondary`, or `.dsGroupedBackground.secondary` with the `grouped` appearance; elevated: `.dsGroupedBackground.secondary` with `.dsShadow`; bordered: `.dsGroupedBackground.secondary` with `.dsSeparator`; glass: Apple's Liquid Glass (`glassEffect`, and `glassBackgroundEffect` on visionOS, where a concentric card uses a rounded rectangle of its minimum radius because the effect needs an insettable shape), interactive when asked; any variant with `showsBorder` draws a 1 pt `.dsSeparator` border |
+| `dsCard` | with a `tinted` appearance, its color in every variant, and in the glass tint outside visionOS when it is a color; otherwise filled: `.dsBackground.secondary`, or `.dsGroupedBackground.secondary` with the `grouped` appearance; elevated: `.dsGroupedBackground.secondary` with `.dsShadow`; bordered: `.dsGroupedBackground.secondary` with `.dsSeparator`; glass: Apple's Liquid Glass (`glassEffect`, and `glassBackgroundEffect` on visionOS, where a concentric card uses a rounded rectangle of its minimum radius because the effect needs an insettable shape), interactive when asked; any variant with `showsBorder` draws a 1 pt `.dsSeparator` border |
 | `dsCircular`, `dsLinear` | Apple's `.circular` and `.linear`, tinted with `.dsAccent` or the tint you pass |
+| `ds(status:)` | the icon in `.dsSuccess`, `.dsWarning`, `.dsError` or `.dsInfo` |
+| `dsFigure`, `dsCardHeader` | caption and header `.dsLabel.secondary` |
+| `DSWelcomeView`, `DSFeatureRow` | message and detail `.dsLabel.secondary`, symbol `.dsAccent` |
+| `dsDropZone` | dashed border `.dsLabel.secondary`, `.dsAccent` while a drop is over it |
+| `DSQRCode` | no role: black on white |
 | `DSFormStyle` | Apple's `.grouped` form with the system's background; when the theme sets `groupedBackground`, the form paints it instead (outside tvOS, where the system keeps its own background), controls tinted with `.dsAccent`; rows, headers, footers, `LabeledContent` and `DatePicker` are the system's |
-| `dsLoading` | `.dsDimming`; indicator `.dsLabel.secondary` on an elevated card |
+| `dsLoading` | `.dsDimming`; on an elevated card, the indicator in `.dsAccent` and the system's message text |
 | `DSDivider` | `.dsSeparator`, or the style you pass |
 | `DSRemoteImage` | failure symbol `.dsLabel.secondary` |
 | `DSAppUpdateView` | `.dsBackground`; symbol `.dsAccent`; its buttons as `dsPrimary` and `dsTertiary` |
@@ -249,21 +265,14 @@ Some of Apple's defaults sit below those figures in some appearances, and the pa
 | `dsSkeleton` | no role: the view in grayscale, multiplied by the color you pass to `.tinted(_:)` |
 | `dsListBackgroundColor` | the style you pass |
 
-### Roles no component uses yet
+### Roles the components leave free
 
-40 roles are used by at least one component. These 11 are free for the app's own views:
+26 roles are drawn by the components on their own. 7 more are drawn only when you pass their family as a tint: `.dsSecondaryAccent`, `.dsTertiaryAccent`, their prominent labels, and the prominent labels of success, warning and info. The other 18 are free for the app's own views:
 
-- `.dsLabel.quaternary`
-- `.dsLink`
-- `.dsBackground.tertiary`
-- `.dsFill.secondary`
-- `.dsFill.quinary`
-- `.dsSuccess.prominentLabel`
-- `.dsWarning.prominentLabel`
-- `.dsInfo.prominentLabel`
-- `.dsInverseBackground`
-- `.dsInverseLabel`
-- `.dsInverseAccent`
+- `.dsLabel.quaternary`, `.dsLink`, `.dsBackground.tertiary`, `.dsSeparator.opaque`
+- `.dsFill`, `.dsFill.secondary`, `.dsFill.tertiary`, `.dsFill.quaternary`, `.dsFill.quinary`
+- `.dsInverseBackground`, `.dsInverseLabel`, `.dsInverseAccent`
+- `.background` and `.label` of `.dsAccent`, `.dsSecondaryAccent` and `.dsTertiaryAccent`
 
 ## Examples
 
@@ -356,15 +365,16 @@ Where Apple's iOS 27 UI kit draws a component in a way the Human Interface Guide
 
 - **Native controls**: buttons, glass buttons, switches, the macOS checkbox, progress views, text fields, the text area, forms, their rows and dividers are Apple's own controls and styles, so each platform draws them its own way, with the system's sizes, pressed, unavailable, focus and hover states. The package only tints them with the theme and, for buttons, sets the border shape: `capsule` and `fixed` map to `ButtonBorderShape.capsule` and `.roundedRectangle(radius:)`, and `concentric` to a rounded rectangle of its minimum radius, because `ButtonBorderShape` has no concentric shape. Text fields take `TextInputBorderShape`: `capsule` is `.capsule`, and `fixed` and `concentric` are `.roundedRectangle`, whose radius is the system's. Rows of a `.ds` form keep the system's row background; set `listRowBackground(_:)` on them to change it.
 - **Focus on the checkbox**: the checkbox the package draws outside macOS shows the system hover and focus effect, shaped like the control.
-- **Check mark**: outside macOS, the checkbox draws its check mark in `.dsAccent.prominentLabel`, which turns black in Dark Mode with Increase Contrast.
+- **Check mark**: outside macOS, the checkbox draws its check mark in the `.prominentLabel` of its tint's family, which by default turns black in Dark Mode with Increase Contrast.
+- **Selected rows**: on a background of increased prominence, such as a focused selected row, the four label roles take Apple's hierarchical styles instead of the theme's colors.
 - **Update screen**: `DSAppUpdateView` draws its symbol in `.dsAccent` and puts its buttons at the bottom, full width and large, the primary above the dismiss button, as the kit's empty states do. The title, the message and their layout stay the system's `ContentUnavailableView`. `dsAppUpdate` presents it with `fullScreenCover`, and on macOS, which has no full-screen cover, as a form-sized `sheet`; a required update cannot be dismissed with a gesture or the remote (`interactiveDismissDisabled`). The system presentation keeps focus, the keyboard and VoiceOver inside the screen.
 - **Checkbox size**: outside macOS, `dsCheckbox` is a 22 pt square with a 1.5 pt border, the size and line of the kit's list selection control; the square grows with Dynamic Type. The square shape is the one of the macOS `.checkbox` (Toggles guidelines), which is the only native checkbox.
 - **Clear button**: the clear button of `dsTextField` shows only while its field is being edited and has text, as `UITextField.ViewMode.whileEditing`. `DSTextFieldAccessory.clear(_:title:systemSymbol:whileEditing:)` with `whileEditing: false` shows it whenever the field has text.
-- **Cards on a grouped background**: `dsCardAppearance(.grouped)` on a screen with `.dsGroupedBackground` fills every card below it with `.dsGroupedBackground.secondary`, as the kit draws grouped content. An appearance passed to `dsCard` still wins. `DSFormStyle` draws its sections with the grouped appearance unless `dsCardAppearance(_:)` sets another one above the form.
+- **Cards on a grouped background**: `dsCardAppearance(.grouped)` on a screen with `.dsGroupedBackground` fills every card below it with `.dsGroupedBackground.secondary`, as the kit draws grouped content. An appearance passed to `dsCard` still wins. The sections of a `.ds` form are Apple's and do not use `DSCardAppearance`.
 
 ## The theme and Apple's UI kit
 
-The theme follows the structure, the names and the values of Apple's iOS 27 UI kit. Its neutrals are the kit's groups and levels: Labels, Backgrounds, Backgrounds Grouped, Fills and Separators. Their defaults are Apple's own values, through SwiftUI's styles, and the kit's values for the 7 neutral and special roles SwiftUI has no style for. The prominent label of the families, the eighth color set, follows the Human Interface Guidelines instead: white, black in Dark Mode with Increase Contrast.
+The theme follows the structure, the names and the values of Apple's iOS 27 UI kit. Its neutrals are the kit's groups and levels: Labels, Backgrounds, Backgrounds Grouped, Fills and Separators. Their defaults are Apple's own values, through SwiftUI's styles, and the kit's values for the 7 neutral and special roles SwiftUI has no style for. The exception is the two grouped backgrounds in Dark Mode on macOS, which are the package's own dark grays instead of the kit's black and #1C1C1E. The prominent label of the families, the eighth color set, follows the Human Interface Guidelines instead: white, black in Dark Mode with Increase Contrast.
 
 The theme also names what the kit draws without a name: the brand and status families with their pieces (the soft background, the label on it and the label on a solid fill), the inverse roles, the dimming layer and the shadow.
 
@@ -372,7 +382,7 @@ The kit shows each color in light and dark. In the package those are the appeara
 
 Two things depend on the context and are checked on screen, not in the unit tests:
 
-- Roles that keep Apple's styles take whatever the system draws in each context, the elevated backgrounds of a sheet in Dark Mode included. The package's grouped backgrounds are color sets, and a color set has no elevated variant, so `.dsGroupedBackground` stays black and `.dsGroupedBackground.secondary` stays #1C1C1E inside a sheet in Dark Mode, where Apple's own grouped backgrounds get lighter. A screen presented as a sheet in Dark Mode that should look elevated sets its own grouped backgrounds or uses `.dsBackground`.
+- Roles that keep Apple's styles take whatever the system draws in each context, the elevated backgrounds of a sheet in Dark Mode included. The package's grouped backgrounds are color sets, and a color set has no elevated variant, so `.dsGroupedBackground` stays black and `.dsGroupedBackground.secondary` stays #1C1C1E inside a sheet in Dark Mode (#1E1E1E and #2C2C2E on macOS), where Apple's own grouped backgrounds get lighter. A screen presented as a sheet in Dark Mode that should look elevated sets its own grouped backgrounds or uses `.dsBackground`.
 - Vibrancy over materials and over glass. Apple's hierarchical styles, the defaults of `.dsLabel` and its levels, `.dsFill` and `.dsSeparator`, become vibrant over a material. A role that resolves to a fixed `Color`, such as a family, its pieces, the inverse roles or a label or fill the app sets to a color, is drawn as that color and is not vibrant.
 
 ## Sources

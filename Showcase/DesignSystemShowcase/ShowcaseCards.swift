@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct CardsShowcase: View {
@@ -35,14 +35,36 @@ struct CardsShowcase: View {
       }
       .padding(.spacingS)
       .background(
-        LinearGradient(
-          colors: [.dsInfoBackground, .dsSuccessBackground, .dsWarningBackground],
-          startPoint: .topLeading,
-          endPoint: .bottomTrailing
-        ),
+        LinearGradient.showcaseGlassBackdrop,
         in: .rect(cornerRadius: .cornerRadiusXL)
       )
     }
+
+    ShowcaseGroup(title: .cardsGroupButton) {
+      VStack(spacing: .spacingS) {
+        Button {} label: {
+          card(.cardsTitleButton)
+        }
+        .buttonStyle(.dsCard)
+
+        Button {} label: {
+          card(.cardsTitleButton)
+        }
+        .buttonStyle(.dsCard(.glass, showsBorder: true))
+
+        Button {} label: {
+          card(.cardsTitleButton)
+        }
+        .buttonStyle(.dsCard(.bordered))
+        .disabled(true)
+      }
+    }
+
+    #if !os(tvOS) && !os(watchOS)
+    ShowcaseGroup(title: .cardsGroupDropZone) {
+      DropZoneSample()
+    }
+    #endif
 
     ShowcaseGroup(title: .cardsGroupInheritedVariant) {
       VStack(spacing: .spacingS) {
@@ -111,6 +133,24 @@ struct CardsShowcase: View {
     .frame(maxWidth: .infinity, alignment: .leading)
   }
 }
+
+#if !os(tvOS) && !os(watchOS)
+private struct DropZoneSample: View {
+  @State private var droppedCount = 0
+
+  var body: some View {
+    VStack(spacing: .spacingXXS) {
+      Text(.cardsDropPrompt)
+      Text(.cardsDropCount(droppedCount))
+        .foregroundStyle(.dsLabel.secondary)
+    }
+    .frame(maxWidth: .infinity)
+    .dsDropZone(for: URL.self) { urls, _ in
+      droppedCount += urls.count
+    }
+  }
+}
+#endif
 
 private extension DSCardAppearance {
   static let showcaseCustom = DSCardAppearance(

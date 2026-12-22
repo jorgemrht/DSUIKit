@@ -1,4 +1,4 @@
-import dsUIkit
+import DSUIKit
 import SwiftUI
 
 struct LabelsShowcase: View {
@@ -26,19 +26,49 @@ struct LabelsShowcase: View {
           .labelStyle(.ds(iconTint: .dsSuccess))
       }
 
-      ShowcaseGroup(title: .labelsGroupFeatureRow) {
-        Label {
-          VStack(alignment: .leading, spacing: .spacingXXXS) {
-            Text(.labelsFeatureTitle)
-              .font(.headline)
-            Text(.labelsFeatureDescription)
-              .foregroundStyle(.dsLabel.secondary)
-          }
-        } icon: {
-          Image(systemSymbol: .star)
-            .font(.title)
+      ShowcaseGroup(title: .labelsGroupStatus) {
+        Label { Text(.labelsReady) } icon: { Image(systemSymbol: .success) }
+          .labelStyle(.ds(status: .success))
+        Label { Text(.labelsWarning) } icon: { Image(systemSymbol: .warning) }
+          .labelStyle(.ds(status: .warning))
+        Label { Text(.labelsError) } icon: { Image(systemSymbol: .offline) }
+          .labelStyle(.ds(status: .error))
+        Label { Text(.labelsInfo) } icon: { Image(systemSymbol: .info) }
+          .labelStyle(.ds(status: .info))
+      }
+
+      ShowcaseGroup(title: .labelsGroupFigure) {
+        LabeledContent {
+          Text(128, format: .number)
+        } label: {
+          Text(.labelsFigureVisits)
         }
-        .labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
+        .labeledContentStyle(.dsFigure)
+
+        LabeledContent {
+          Text(3, format: .number)
+        } label: {
+          Text(.labelsFigureDevices)
+        }
+        .labeledContentStyle(.dsFigure(systemSymbol: .devices))
+      }
+
+      ShowcaseGroup(title: .labelsGroupCardHeader) {
+        VStack(alignment: .leading, spacing: .spacingXS) {
+          LabeledContent {
+            Text(3, format: .number)
+          } label: {
+            Label { Text(.labelsFigureDevices) } icon: { Image(systemSymbol: .devices) }
+          }
+          .labeledContentStyle(.dsCardHeader)
+
+          Text(.labelsCardContent)
+        }
+        .dsCard(.bordered)
+      }
+
+      ShowcaseGroup(title: .labelsGroupFeatureRow) {
+        DSFeatureRow(title: .labelsFeatureTitle, detail: .labelsFeatureDescription, systemSymbol: .star)
       }
 
       ShowcaseGroup(title: .labelsGroupAvatarRow) {
@@ -209,19 +239,29 @@ struct DividersShowcase: View {
 struct LoadMoreShowcase: View {
   @State private var count = 12
   @State private var isLoading = false
+  @State private var hasFailed = false
+  @State private var simulatesFailure = false
 
   private let pageSize = 8
   private let limit = 40
 
   var body: some View {
     List {
+      Toggle(.loadMoreSimulateFailure, isOn: $simulatesFailure)
+
       ForEach(0 ..< count, id: \.self) { index in
         Text(.loadMoreRow(number: index + 1))
       }
 
       if count < limit {
-        DSLoadMoreRow(isLoading: isLoading) {
+        DSLoadMoreRow(isLoading: isLoading, hasFailed: hasFailed) {
           loadNextPage()
+        }
+
+        if hasFailed {
+          Button(.loadMoreRetry) {
+            loadNextPage()
+          }
         }
       }
     }
@@ -230,9 +270,14 @@ struct LoadMoreShowcase: View {
 
   private func loadNextPage() {
     isLoading = true
+    hasFailed = false
     Task {
       try? await Task.sleep(for: .seconds(1))
-      count = min(count + pageSize, limit)
+      if simulatesFailure {
+        hasFailed = true
+      } else {
+        count = min(count + pageSize, limit)
+      }
       isLoading = false
     }
   }
