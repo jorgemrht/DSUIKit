@@ -105,19 +105,3 @@ struct ButtonOverlapTests {
     return log.frames
   }
 }
-
-private final class FrameLog {
-  var frames: [String: CGRect] = [:]
-}
-
-private extension View {
-  /// `onGeometryChange` does not run inside an `ImageRenderer`.
-  func logsFrame(_ name: String, in log: FrameLog) -> some View {
-    background {
-      GeometryReader { proxy in
-        let _ = log.frames[name] = proxy.frame(in: .global)
-        Color.clear
-      }
-    }
-  }
-}

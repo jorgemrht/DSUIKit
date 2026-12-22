@@ -29,13 +29,16 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
       page
       #if !os(watchOS)
       VStack(spacing: .spacingM) {
+        // The margin is inside: the scroll view would cut a wide symbol, which extends past its column.
         ScrollView {
           information
+            .padding(.horizontal, .spacingXL)
         }
         .frame(minHeight: minimumScrollHeight, idealHeight: minimumScrollHeight)
         buttons
+          .padding(.horizontal, .spacingXL)
       }
-      .padding(.spacingXL)
+      .padding(.vertical, .spacingXL)
       #endif
       ScrollView {
         page

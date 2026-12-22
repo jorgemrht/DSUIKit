@@ -98,3 +98,19 @@ extension DSSystemSymbol {
   static let testMoon = Self("moon")
   static let testUpdate = Self("arrow.down.app")
 }
+
+final class FrameLog {
+  var frames: [String: CGRect] = [:]
+}
+
+extension View {
+  /// `onGeometryChange` does not run inside an `ImageRenderer`.
+  func logsFrame(_ name: String, in log: FrameLog) -> some View {
+    background {
+      GeometryReader { proxy in
+        let _ = log.frames[name] = proxy.frame(in: .global)
+        Color.clear
+      }
+    }
+  }
+}

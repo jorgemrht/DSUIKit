@@ -145,7 +145,7 @@ Validation rules come from the app. The library runs them and shows the result u
 | `DSSystemSymbol` | Typed SF Symbol name | none |
 | `dsAnimation` | `animation(_:value:)` that does not animate, or animates gently, while Reduce Motion is on | an Apple animation, such as `.snappy` or `.smooth`; an optional `reduced` animation; the value to watch |
 
-A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(status: .warning))`. `DSFeatureRow`, the symbol with a title and a description under it of a welcome screen, is a native `Label` whose title holds both texts. A row with other content is built the same way:
+A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(status: .warning))`. `DSFeatureRow`, the symbol with a title and a description under it of a welcome screen, is a native `Label` whose title holds both texts. Its symbol goes above the texts with an accessibility text size and on the watch. A row with other content is built the same way:
 
 ```swift
 Label {
