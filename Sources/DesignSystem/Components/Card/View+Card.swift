@@ -22,24 +22,24 @@ public extension View {
     showsBorder: Bool = false,
     isInteractive: Bool = false
   ) -> some View {
-    modifier(
-      DSCardModifier(
-        variant: variant,
-        cornerStyle: cornerStyle,
-        padding: padding,
-        appearance: appearance,
-        showsBorder: showsBorder,
-        isInteractive: isInteractive
-      )
+    DSCard(
+      content: self,
+      variant: variant,
+      cornerStyle: cornerStyle,
+      padding: padding,
+      appearance: appearance,
+      showsBorder: showsBorder,
+      isInteractive: isInteractive
     )
   }
 }
 
-private struct DSCardModifier: ViewModifier {
+private struct DSCard<Content: View>: View {
   @Environment(\.dsCardVariant) private var inheritedVariant
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsCardAppearance) private var inheritedAppearance
 
+  let content: Content
   let variant: DSCardVariant?
   let cornerStyle: DSCornerStyle?
   let padding: CGFloat
@@ -47,7 +47,7 @@ private struct DSCardModifier: ViewModifier {
   let showsBorder: Bool
   let isInteractive: Bool
 
-  func body(content: Content) -> some View {
+  var body: some View {
     let variant = variant ?? inheritedVariant
     let appearance = appearance ?? inheritedAppearance ?? .default
     let cornerStyle = DSCornerStyle.resolved(
@@ -79,7 +79,7 @@ private struct DSCardModifier: ViewModifier {
       )
       .overlay {
         if isGlass, let border {
-          cornerStyle.shape.stroke(border, lineWidth: 1)
+          cornerStyle.border(border, style: StrokeStyle(lineWidth: 1))
         }
       }
   }
@@ -94,6 +94,20 @@ private extension View {
   ) -> some View {
     #if os(visionOS)
     glassBackgroundEffect(in: cornerStyle.glassShape, displayMode: isShown ? .always : .never)
+    #elseif os(macOS)
+    Group(subviews: self) { cards in
+      ForEach(cards) { card in
+        ZStack {
+          Group(subviews: card) { content in
+            if isShown {
+              content.glassEffect(.regular.tint(tint).interactive(isInteractive), in: cornerStyle.shape)
+            } else {
+              content
+            }
+          }
+        }
+      }
+    }
     #else
     glassEffect(isShown ? .regular.tint(tint).interactive(isInteractive) : .identity, in: cornerStyle.shape)
     #endif

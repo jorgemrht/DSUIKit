@@ -32,19 +32,19 @@ struct DSDropZoneModifier<Item: Transferable>: ViewModifier {
   let action: ([Item], DropSession) -> Void
 
   func body(content: Content) -> some View {
-    let shape = DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .card).shape
+    let cornerStyle = DSCornerStyle.resolved(cornerStyle, inherited: inheritedCornerStyle, default: .card)
 
     content
       .padding(padding)
       .overlay {
-        shape
-          .stroke(
+        cornerStyle
+          .border(
             isTargeted ? AnyShapeStyle(.dsAccent) : AnyShapeStyle(.dsLabel.secondary),
             style: StrokeStyle(lineWidth: 1.5, dash: [5])
           )
           .allowsHitTesting(false)
       }
-      .contentShape(shape)
+      .contentShape(cornerStyle.shape)
       .dropDestination(for: Item.self, isEnabled: isEnabled, action: action)
       .onDropSessionUpdated { session in
         isTargeted = DSDropZonePhase.isTargeted(session.phase)

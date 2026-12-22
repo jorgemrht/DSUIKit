@@ -19,6 +19,14 @@ public struct DSFormValidation<Field: Hashable & CaseIterable>: Equatable {
     order.first { results[$0].isInvalid }
   }
 
+  func firstBlocking(in order: [Field]) -> Field? {
+    firstInvalid(in: order) ?? firstInvalid
+  }
+
+  public func allValid(in fields: [Field]) -> Bool {
+    fields.allSatisfy { results[$0]?.isValid == true }
+  }
+
   @MainActor
   @discardableResult
   public mutating func validate<Validator: DSValidator>(

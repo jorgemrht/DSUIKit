@@ -6,6 +6,8 @@ public struct DSBanner: View {
   private let variant: DSBannerVariant
   private let onDismiss: (@MainActor () -> Void)?
 
+  @Environment(\.locale) private var locale
+
   public init(
     _ message: LocalizedStringResource,
     variant: DSBannerVariant,
@@ -37,6 +39,9 @@ public struct DSBanner: View {
       }
     }
     .dsBanner(variant)
+    .onChange(of: message, initial: true) {
+      message.announce(in: locale)
+    }
   }
 
   private var isDismissible: Bool {

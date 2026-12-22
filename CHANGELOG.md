@@ -59,17 +59,18 @@ Every entry compares with 2.2.0.
 
 **Forms and controls**
 
-- `dsForm`, `dsField`, `dsValidated`, `dsFieldMessage`, `DSValidator`, `DSValidation`, `DSFormValidation`, and `DSFormStyle` (`.ds`), Apple's grouped form. When Return is blocked by an invalid value, VoiceOver reads the message.
+- `dsForm`, `dsField`, `dsValidated`, `dsFieldMessage`, `DSValidator`, `DSValidation`, `DSFormValidation`, and `DSFormStyle` (`.ds`), Apple's grouped form. When Return is blocked by an invalid value, VoiceOver reads the message; on the last field, Return moves the focus to the first invalid field instead of submitting.
+- `DSFormValidation.allValid(in:)`: true only when every field in the list has a valid result, so a form nobody has touched is not valid.
 - `dsSwitch` and `dsCheckbox` (Apple's `.checkbox` on macOS; the other platforms have none, so the package draws it).
 - `dsCircular` and `dsLinear`.
 
 **Content and layout**
 
 - `dsCard` with the variants `filled`, `elevated`, `bordered` and `glass`, `DSCardAppearance` (`default`, `grouped`, `tinted(_:)`), a border and interactive glass; `dsCardVariant(_:)` and `dsCardAppearance(_:)` for a container.
-- `.labelStyle(.ds)`, with icon edge, spacing, alignment, icon tint and `.ds(status:)`.
+- `.labelStyle(.ds)`, with icon edge, spacing, alignment, icon tint and `.ds(status:)`. The icon stays on the first line by default; pass `.center` when it stands for the whole text and `.top` when it is larger than the text.
 - `.labeledContentStyle(.dsFigure)`, a large value with its caption, and `.dsCardHeader`.
 - `DSWelcomeView` and `DSFeatureRow`.
-- `DSQRCode(_:label:variant:icon:)`. Not on watchOS.
+- `DSQRCode(_:label:variant:cornerVariant:appearance:failureSymbol:icon:cornerIcon:)`, with square, rounded or circular modules, corners with their own frame and center, `DSQRCodeAppearance` for the colors of the modules, the corners and the background, and a symbol for a text too long for a code. Not on watchOS.
 - `dsDropZone(for:isEnabled:action:)`. Not on tvOS or watchOS.
 - `DSDivider`, `DSRemoteImage`, `DSLoadMoreRow(isLoading:hasFailed:loadMore:)`, `dsScreenScroll()`, `dsKeepsClearOfFold()`.
 - `dsCornerStyle(_:)` with `capsule`, `fixed(_:)` and `concentric(minimum:)`.
@@ -78,7 +79,7 @@ Every entry compares with 2.2.0.
 
 **Feedback**
 
-- `DSBanner` and `dsBanner(_:)`, `dsLoading(_:message:)`, `dsSkeleton(_:appearance:)`, `DSAppUpdateView` and `dsAppUpdate(_:texts:systemSymbol:onUpdate:onDismiss:)`. The update button opens the URL of `DSAppUpdate` and then calls `onUpdate`.
+- `DSBanner`, which VoiceOver reads when it appears and when its message changes, and `dsBanner(_:)`, `dsLoading(_:message:)`, `dsSkeleton(_:appearance:)`, `DSAppUpdateView` and `dsAppUpdate(_:texts:systemSymbol:onUpdate:onDismiss:)`. The update button opens the URL of `DSAppUpdate` and then calls `onUpdate`.
 
 **Theme and tokens**
 

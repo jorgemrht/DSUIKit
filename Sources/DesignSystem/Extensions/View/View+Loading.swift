@@ -27,7 +27,7 @@ private struct DSLoadingModifier: ViewModifier {
             .transition(.opacity)
           }
         }
-        .animation(.default, value: isLoading)
+        .dsAnimation(.default, reduced: .easeInOut, value: isLoading)
       }
   }
 

@@ -8,13 +8,12 @@ struct DSCornerSurface: View {
   var shadow: DSShadow?
 
   var body: some View {
-    let shape = cornerStyle.shape
-    shape
+    cornerStyle.shape
       .fill(fill)
       .dsShadow(shadow)
       .overlay {
         if let outline {
-          shape.stroke(outline, lineWidth: lineWidth)
+          cornerStyle.border(outline, style: StrokeStyle(lineWidth: lineWidth))
         }
       }
   }

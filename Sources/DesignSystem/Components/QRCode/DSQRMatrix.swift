@@ -56,30 +56,35 @@ struct DSQRMatrix: Equatable, Sendable {
     return [(0, 0), (0, far), (far, 0)]
   }
 
-  @concurrent
-  static func generate(_ text: String, correction: DSQRCorrection) async -> Self? {
-    make(text, correction: correction)
+  func finderCenter(at origin: (row: Int, column: Int), in rect: CGRect) -> CGRect {
+    frame(row: origin.row + 2, column: origin.column + 2, span: 3, in: rect)
   }
 
-  nonisolated static func make(_ text: String, correction: DSQRCorrection) -> Self? {
+  static func make(_ text: String, correction: DSQRCorrection) -> Self? {
     let filter = CIFilter.qrCodeGenerator()
     filter.message = Data(text.utf8)
     filter.correctionLevel = correction.rawValue
-    guard let image = filter.outputImage else { return nil }
+    guard let output = filter.outputImage,
+          let image = output.cgImage ?? context.createCGImage(output, from: output.extent)
+    else { return nil }
 
-    let width = Int(image.extent.width)
-    var pixels = [UInt8](repeating: 0, count: width * width)
-    pixels.withUnsafeMutableBytes { buffer in
-      guard let base = buffer.baseAddress else { return }
-      context.render(
-        image,
-        toBitmap: base,
-        rowBytes: width,
-        bounds: image.extent,
-        format: .L8,
-        colorSpace: CGColorSpace(name: CGColorSpace.linearGray)
-      )
+    let width = image.width
+    var pixels = [UInt8](repeating: 255, count: width * width)
+    let isDrawn = pixels.withUnsafeMutableBytes { buffer in
+      guard let bitmap = CGContext(
+        data: buffer.baseAddress,
+        width: width,
+        height: width,
+        bitsPerComponent: 8,
+        bytesPerRow: width,
+        space: CGColorSpaceCreateDeviceGray(),
+        bitmapInfo: CGImageAlphaInfo.none.rawValue
+      ) else { return false }
+      bitmap.interpolationQuality = .none
+      bitmap.draw(image, in: CGRect(x: 0, y: 0, width: width, height: width))
+      return true
     }
+    guard isDrawn else { return nil }
 
     let side = width - 2
     guard side > 0 else { return nil }

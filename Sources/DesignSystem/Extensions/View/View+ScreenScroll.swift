@@ -25,7 +25,7 @@ private struct DSScreenScrollModifier: ViewModifier {
       Text(verbatim: "Title")
         .font(.largeTitle)
       Spacer()
-      Button("Continue") {}
+      Button {} label: { Text(verbatim: "Continue") }
         .buttonStyle(.dsPrimary)
     }
     .padding(.spacingS)

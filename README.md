@@ -88,12 +88,29 @@ Field state is `normal` or `error`; the system draws the focus. On macOS, Return
 | --- | --- | --- |
 | `DSFormStyle` (`.ds`) | Apple's grouped form, with the system background unless the theme sets a grouped background | none |
 | `dsForm` | Gives the fields below it the validation and, when it receives a focus binding, the focus and an optional keyboard toolbar (iOS only) | validation, focus, focus order, keyboard toolbar texts |
-| `dsField` | Moves the focus to the next field on Return and validates when the field changes or loses focus; needs a `dsForm` with a focus binding | field, value, validator, submit action |
+| `dsField` | Moves the focus to the next field on Return and validates when the field changes or loses focus; Return on the last field submits only when no field is invalid; needs a `dsForm` with a focus binding | field, value, validator, submit action |
 | `dsValidated`, `dsFieldMessage` | Validation and message for controls without focus, such as a picker; a form made only of these uses `dsForm(validation:)` | field, value, validator, result |
 | `DSValidator`, `DSValidation`, `DSValidationResult` | The rule the app supplies and its result | message as a localized resource |
-| `DSFormValidation` | Results of every field, held by the app | first invalid field, has errors |
+| `DSFormValidation` | Results of every field, held by the app | first invalid field, has errors, all valid |
 
 `dsForm` follows the declaration order of the field enum for Return and for the keyboard toolbar. When the enum also has cases for controls that do not take focus, such as pickers, pass `order` with only the cases that do; otherwise Return on the last text field moves the focus to a control that has none. `DSFormValidation.firstInvalid` also follows declaration order, and `firstInvalid(in:)` takes the same `order`.
+
+On the last field, Return does not call `onSubmit` while a field is invalid: it moves the focus to the first invalid field and VoiceOver reads its message. An invalid control that takes no focus, such as a picker, only has its message read.
+
+A field that has not been validated yet has no result, so it is neither valid nor invalid: `hasErrors` is `false` in an untouched form, and Return on the last field does call `onSubmit`. Validate every field before sending, from the submit button and from `onSubmit` alike, and check them with `allValid(in:)`, which is true only when every field in the list has a valid result. Pass only the fields that have a validator, because the others never have a result; an empty list is valid.
+
+```swift
+private func submit() {
+  validation.validate(.name, value: name, using: nameRule)
+  validation.validate(.email, value: email, using: emailRule)
+
+  guard validation.allValid(in: [.name, .email]) else {
+    focus = validation.firstInvalid
+    return
+  }
+  send()
+}
+```
 
 Apply `dsField`, `dsValidated` and `dsFieldMessage` to the control itself, not to a container, because the field context is inherited by everything below the view that sets it. A field whose enum type differs from the one given to `dsForm` does nothing: it stops in debug builds and logs a fault in release builds.
 
@@ -103,7 +120,7 @@ Validation rules come from the app. The library runs them and shows the result u
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `DSBanner` | Message anchored to an edge | variant (success, warning, error, info), system symbol, optional dismiss |
+| `DSBanner` | Message anchored to an edge; VoiceOver reads it when it appears and when its message changes | variant (success, warning, error, info), system symbol, optional dismiss |
 | `dsBanner` | The banner look for any view | variant |
 | `dsCircular`, `dsLinear` | Apple's `.circular` and `.linear` with the theme's tint | tint |
 | `dsLoading` | Blocks a screen with a progress card | optional message |
@@ -118,7 +135,7 @@ Validation rules come from the app. The library runs them and shows the result u
 | `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, vertical alignment (first line by default), icon tint or status |
 | `dsFigure`, `dsCardHeader` (`labeledContentStyle`) | A large value with its caption; the header line of a card | system symbol on `dsFigure` |
 | `DSWelcomeView`, `DSFeatureRow` | Welcome or What's New screen | header, features, message, actions |
-| `DSQRCode` | QR code, dark on white; not on watchOS | square or rounded modules, centre icon |
+| `DSQRCode` | QR code, black on white by default; not on watchOS | square, rounded or circular modules, corner variant, appearance (modules, corners, background), failure symbol, centre icon, corner icon |
 | `dsDropZone` | Dashed area that accepts a drop; not on tvOS or watchOS | type, enabled, corner style, padding |
 | `DSDivider` | Divider in the theme separator role | color (any shape style) |
 | `DSLoadMoreRow` | Last row of a paginated list; after a failure it waits until the app clears it | loading state, failure state, load action |
@@ -142,7 +159,15 @@ Label {
 .labelStyle(.ds(spacing: .spacingS, alignment: .top, iconTint: .dsAccent))
 ```
 
-`alignment: .top` keeps the symbol at the top of the title when the description runs to several lines; by default the icon is aligned with the first line, as the system's `Label` does.
+The icon stays on the first line by default, on either edge, as in the system's `Label`. When the text takes several lines, `alignment` moves it:
+
+| Alignment | Use it for |
+| --- | --- |
+| `.firstTextBaseline` (default) | an icon the size of the text, which reads as part of the first line |
+| `.center` | an icon that stands for the whole text, such as an avatar or a trailing checkmark or chevron |
+| `.top` | an icon larger than the text, such as the symbol of a feature row |
+
+Set the font on the `Label`, not only on its title: `Label { … } icon: { … }.labelStyle(.ds(iconEdge: .trailing)).font(.caption)`. The first line aligns the baselines, so an icon that keeps a larger font than the title sits higher than the text; with the same font it is centered on the capital letters. When the two fonts must differ, pass `.center`.
 
 An avatar row, a person's initials or a symbol in a filled circle beside a name and a detail, is the same `Label`, as in Apple's `Label` page: the circle is part of the icon, drawn with `background(_:in:)`, and the label style only lays it out. There is no avatar type and no circle option on the style:
 
@@ -164,6 +189,24 @@ Label {
 
 For a symbol, put `Image(systemSymbol:)` in the same frame and circle.
 
+`DSQRCode` takes its colors from `appearance`. The default is black on white, whatever the theme and in Dark Mode too. `.init(corners: Color("Brand"))` colors only the three corners, and without `corners` they follow `modules`. Keep dark modules and corners on a light background, with strong contrast: some readers do not read a light code on a dark background. Use colors with one value for light and dark: a role or a system color such as `.indigo` gets lighter in Dark Mode. Smart Invert leaves the code as it is. A code holds up to 2,331 bytes of text, or 1,273 with an icon, which needs a higher error correction; a longer text shows `failureSymbol`, or an empty space without one, and VoiceOver skips it.
+
+Its three corners can be customized too. `cornerVariant` sets the shape of their frame, which otherwise follows the modules (rounded for circular ones), and `cornerIcon` puts any view in place of their center, in the corner color unless it sets its own:
+
+```swift
+extension DSSystemSymbol {
+  static let heart = Self("heart.fill")
+}
+
+DSQRCode(link, label: .sessionLink, variant: .circular, cornerVariant: .rounded) {
+  Image(.logo).resizable()
+} cornerIcon: {
+  Image(systemSymbol: .heart).resizable()
+}
+```
+
+A reader finds the code by its corners: a dark frame, a light gap and a dark center. The package always draws the frame; make the corner icon solid, dark and resizable, so that it fills its space, and scan the result before shipping it.
+
 `dsAnimation(_:reduced:value:)` reads `accessibilityReduceMotion`. While it is on, it passes `reduced` to `animation(_:value:)`: `nil` by default, so the view changes without moving, or a gentle Apple animation such as `.easeInOut` for a change that should still be seen, such as an opacity fade. The Accessibility guidelines ask to reduce motion, not every change: tighter springs and fades instead of movement. A movement stays a movement with any animation, so use `reduced` for changes that do not move, and change the transition itself to turn movement into a fade. The package adds no durations or curves of its own. It covers only that modifier: `withAnimation { }` is a function, not a view, and cannot read the environment, so code that animates with it reads `accessibilityReduceMotion` itself.
 
 ## Theme and tokens
@@ -173,7 +216,7 @@ For a symbol, put `Image(systemSymbol:)` in the same frame and circle.
 Components paint only with the roles of the theme. A role is named the way SwiftUI names its own styles, a group and below it a level, so `.dsFill.secondary` reads like `.fill.secondary`, and it works wherever SwiftUI takes a style:
 
 ```swift
-Text("Subtitle")
+Text(.subtitle)
   .foregroundStyle(.dsLabel.secondary)
 
 RoundedRectangle(cornerRadius: .cornerRadiusM)
@@ -217,7 +260,7 @@ The full guide, with every role, what each component uses, contrast and the two 
 
 | Convention | How it works |
 | --- | --- |
-| Appearance | Buttons, toggles and progress are Apple's controls and take a `tint`. Cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
+| Appearance | Buttons, toggles and progress are Apple's controls and take a `tint`. Cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. The QR code has only `.default`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
 | Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons, and fields, text areas and cards below it. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to `dsCard` always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |

@@ -3703,6 +3703,60 @@
         }
       }
     },
+    "labels.group.alignment.center" : {
+      "comment" : "Header of a sample label with several lines whose icon is centered.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several lines · center"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varias líneas · centro"
+          }
+        }
+      }
+    },
+    "labels.group.alignment.firstLine" : {
+      "comment" : "Header of a sample label with several lines whose icon stays on the first line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several lines · first line (default)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varias líneas · primera línea (por defecto)"
+          }
+        }
+      }
+    },
+    "labels.group.alignment.top" : {
+      "comment" : "Header of a sample label with several lines whose icon is at the top.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several lines · top"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varias líneas · arriba"
+          }
+        }
+      }
+    },
     "labels.group.avatarRow" : {
       "comment" : "Header of the avatar row sample.",
       "extractionState" : "manual",
@@ -3879,6 +3933,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nueva versión disponible"
+          }
+        }
+      }
+    },
+    "labels.longText" : {
+      "comment" : "Sample label text long enough to take several lines on every device.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone with the link can open the session, see what is on the screen and take control until you close it on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cualquiera con el enlace puede abrir la sesión, ver lo que hay en pantalla y tomar el control hasta que la cierres en este dispositivo."
           }
         }
       }
@@ -4441,6 +4513,60 @@
         }
       }
     },
+    "qrCode.group.circular" : {
+      "comment" : "Header of a group of samples on the QR code page: circular modules.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circular"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circular"
+          }
+        }
+      }
+    },
+    "qrCode.group.colors" : {
+      "comment" : "Header of a group of samples on the QR code page: codes with custom colors.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colors"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colores"
+          }
+        }
+      }
+    },
+    "qrCode.group.corners" : {
+      "comment" : "Header of a group of samples on the QR code page: corners with their own shape and center.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corners"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquinas"
+          }
+        }
+      }
+    },
     "qrCode.group.roundedIcon" : {
       "comment" : "Header of a group of samples on the QR code page: rounded modules with an icon in the middle.",
       "extractionState" : "manual",
@@ -4473,6 +4599,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuadrado"
+          }
+        }
+      }
+    },
+    "qrCode.group.tooLong" : {
+      "comment" : "Header of a sample on the QR code page: a text too long for a code, which shows a symbol instead.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text too long"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto demasiado largo"
           }
         }
       }

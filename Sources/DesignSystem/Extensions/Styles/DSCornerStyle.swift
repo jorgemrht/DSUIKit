@@ -25,12 +25,32 @@ extension DSCornerStyle {
     }
   }
 
+  @ViewBuilder
+  func border(_ content: some ShapeStyle, style: StrokeStyle) -> some View {
+    switch self {
+    case .capsule:
+      Capsule().strokeBorder(content, style: style)
+    case let .fixed(radius):
+      RoundedRectangle(cornerRadius: radius).strokeBorder(content, style: style)
+    case .concentric:
+      shape.stroke(content, style: style.doubled).clipShape(shape)
+    }
+  }
+
   var buttonBorderShape: ButtonBorderShape {
     switch self {
     case .capsule: .capsule
     case let .fixed(radius): .roundedRectangle(radius: radius)
     case let .concentric(minimum): .roundedRectangle(radius: minimum)
     }
+  }
+}
+
+private extension StrokeStyle {
+  var doubled: Self {
+    var style = self
+    style.lineWidth *= 2
+    return style
   }
 }
 

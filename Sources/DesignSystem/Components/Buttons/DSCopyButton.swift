@@ -40,7 +40,7 @@ public struct DSCopyButton: View {
           .contentTransition(.symbolEffect(.replace))
       }
     }
-    .animation(.default, value: isCopied)
+    .dsAnimation(.default, value: isCopied)
     .task(id: copyCount) {
       guard copyCount != shownCount else { return }
       do {

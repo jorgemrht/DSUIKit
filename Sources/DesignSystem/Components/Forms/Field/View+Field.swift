@@ -27,7 +27,7 @@ public extension View {
     onSubmit: @escaping () -> Void = {}
   ) -> some View {
     dsResolvedFocus(field) { content, form, focus in
-      content.modifier(DSFocusModifier(field: field, order: form.order, focus: focus, onSubmit: onSubmit))
+      content.modifier(DSFocusModifier(field: field, form: form, focus: focus, onSubmit: onSubmit))
     }
   }
 
@@ -95,16 +95,16 @@ private struct DSFormResolver<Field: Hashable & CaseIterable, Source: View, Resu
 
 private struct DSFocusModifier<Field: Hashable & CaseIterable>: ViewModifier {
   let field: Field
-  let order: [Field]
+  let form: DSResolvedForm<Field>
   let focus: FocusState<Field?>.Binding
   var result: DSValidationResult?
-  var beforeAdvance: () -> DSValidationResult = { .valid }
+  var validate: () -> DSValidationResult = { .valid }
   let onSubmit: () -> Void
 
   @Environment(\.locale) private var locale
 
   private var next: Field? {
-    order.element(after: field)
+    form.order.element(after: field)
   }
 
   func body(content: Content) -> some View {
@@ -116,12 +116,18 @@ private struct DSFocusModifier<Field: Hashable & CaseIterable>: ViewModifier {
   }
 
   private func submit() {
-    if case let .invalid(message) = beforeAdvance() {
-      message.announce(in: locale)
-      return
-    }
+    let result = validate()
     if let next {
-      focus.wrappedValue = next
+      if let message = result.message {
+        message.announce(in: locale)
+      } else {
+        focus.wrappedValue = next
+      }
+    } else if let invalid = form.validation.wrappedValue.firstBlocking(in: form.order) {
+      if form.order.contains(invalid) {
+        focus.wrappedValue = invalid
+      }
+      form.validation.wrappedValue[invalid]?.message?.announce(in: locale, priority: .high)
     } else {
       onSubmit()
     }
@@ -142,10 +148,10 @@ private struct DSFieldModifier<Field: Hashable & CaseIterable, Validator: DSVali
       .modifier(
         DSFocusModifier(
           field: field,
-          order: form.order,
+          form: form,
           focus: focus,
           result: form.validation.wrappedValue[field],
-          beforeAdvance: { validate() },
+          validate: { validate() },
           onSubmit: onSubmit
         )
       )

@@ -19,6 +19,21 @@ struct LabelsShowcase: View {
           .labelStyle(.ds(iconEdge: .trailing, spacing: .spacingS))
       }
 
+      ShowcaseGroup(title: .labelsGroupAlignmentFirstLine) {
+        Label { Text(.labelsLongText) } icon: { Image(systemSymbol: .info) }
+          .labelStyle(.ds)
+      }
+
+      ShowcaseGroup(title: .labelsGroupAlignmentCenter) {
+        Label { Text(.labelsLongText) } icon: { Image(systemSymbol: .info).font(.title) }
+          .labelStyle(.ds(alignment: .center))
+      }
+
+      ShowcaseGroup(title: .labelsGroupAlignmentTop) {
+        Label { Text(.labelsLongText) } icon: { Image(systemSymbol: .info).font(.title) }
+          .labelStyle(.ds(alignment: .top))
+      }
+
       ShowcaseGroup(title: .labelsGroupIconTint) {
         Label { Text(.labelsWarning) } icon: { Image(systemSymbol: .warning) }
           .labelStyle(.ds(iconTint: .dsWarning))

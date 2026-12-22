@@ -5,72 +5,113 @@ import SwiftUI
 public enum DSQRCodeVariant: Sendable, CaseIterable {
   case square
   case rounded
+  case circular
 }
 
-public struct DSQRCode<Icon: View>: View {
+extension DSQRCodeVariant {
+  var defaultCorner: Self {
+    self == .square ? .square : .rounded
+  }
+}
+
+public struct DSQRCode<Icon: View, CornerIcon: View>: View {
   private let text: String
   private let label: LocalizedStringResource
   private let variant: DSQRCodeVariant
+  private let cornerVariant: DSQRCodeVariant
+  private let appearance: DSQRCodeAppearance
+  private let failureSymbol: DSSystemSymbol?
   private let icon: Icon
-
-  @State private var matrix: DSQRMatrix?
+  private let cornerIcon: CornerIcon
 
   public init(
     _ text: String,
     label: LocalizedStringResource,
     variant: DSQRCodeVariant = .square,
-    @ViewBuilder icon: () -> Icon
+    cornerVariant: DSQRCodeVariant? = nil,
+    appearance: DSQRCodeAppearance = .default,
+    failureSymbol: DSSystemSymbol? = nil,
+    @ViewBuilder icon: () -> Icon = { EmptyView() },
+    @ViewBuilder cornerIcon: () -> CornerIcon = { EmptyView() }
   ) {
     self.text = text
     self.label = label
     self.variant = variant
+    self.cornerVariant = cornerVariant ?? variant.defaultCorner
+    self.appearance = appearance
+    self.failureSymbol = failureSymbol
     self.icon = icon()
+    self.cornerIcon = cornerIcon()
   }
 
   private var hasIcon: Bool {
     Icon.self != EmptyView.self
   }
 
+  private var hasCornerIcon: Bool {
+    CornerIcon.self != EmptyView.self
+  }
+
   public var body: some View {
+    let matrix = DSQRCache.shared.matrix(for: text, correction: hasIcon ? .high : .medium)
+
     ZStack {
-      Color.white
-
       if let matrix {
-        DSQRModules(matrix: matrix, variant: variant, leavesRoomForIcon: hasIcon)
-          .fill(.black)
+        code(matrix)
+      } else {
+        Color.clear
 
-        if variant == .rounded {
-          DSQRFinders(matrix: matrix)
-            .fill(.black, style: FillStyle(eoFill: true))
-        }
-
-        if hasIcon {
-          GeometryReader { proxy in
-            let unit = matrix.unit(in: CGRect(origin: .zero, size: proxy.size))
-            let side = DSQRMatrix.iconShare * CGFloat(matrix.side) * unit
-
-            icon
-              .frame(width: side, height: side)
-              .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
-          }
+        if let failureSymbol {
+          Image(systemSymbol: failureSymbol)
+            .font(.largeTitle)
+            .foregroundStyle(.dsLabel.secondary)
         }
       }
     }
     .aspectRatio(1, contentMode: .fit)
     .clipShape(.rect(cornerRadius: .cornerRadiusL))
+    .accessibilityIgnoresInvertColors(matrix != nil)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(Text(label))
     .accessibilityAddTraits(.isImage)
-    .task(id: text) {
-      matrix = await DSQRMatrix.generate(text, correction: hasIcon ? .high : .medium)
-    }
+    .accessibilityHidden(matrix == nil)
   }
-}
 
-public extension DSQRCode where Icon == EmptyView {
-  init(_ text: String, label: LocalizedStringResource, variant: DSQRCodeVariant = .square) {
-    self.init(text, label: label, variant: variant) {
-      EmptyView()
+  @ViewBuilder
+  private func code(_ matrix: DSQRMatrix) -> some View {
+    Rectangle()
+      .fill(appearance.background)
+
+    DSQRModules(matrix: matrix, variant: variant, leavesRoomForIcon: hasIcon)
+      .fill(appearance.modules)
+
+    DSQRFinders(matrix: matrix, variant: cornerVariant, leavesRoomForIcon: hasCornerIcon)
+      .fill(appearance.corners, style: FillStyle(eoFill: true))
+
+    if hasCornerIcon {
+      GeometryReader { proxy in
+        let rect = CGRect(origin: .zero, size: proxy.size)
+
+        ForEach(matrix.finderOrigins.indices, id: \.self) { index in
+          let frame = matrix.finderCenter(at: matrix.finderOrigins[index], in: rect)
+
+          cornerIcon
+            .foregroundStyle(appearance.corners)
+            .frame(width: frame.width, height: frame.height)
+            .position(x: frame.midX, y: frame.midY)
+        }
+      }
+    }
+
+    if hasIcon {
+      GeometryReader { proxy in
+        let unit = matrix.unit(in: CGRect(origin: .zero, size: proxy.size))
+        let side = DSQRMatrix.iconShare * CGFloat(matrix.side) * unit
+
+        icon
+          .frame(width: side, height: side)
+          .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+      }
     }
   }
 }
@@ -81,10 +122,7 @@ struct DSQRModules: Shape {
   let leavesRoomForIcon: Bool
 
   func draws(row: Int, column: Int) -> Bool {
-    guard matrix.isDark(row: row, column: column) else { return false }
-    if variant == .rounded, matrix.isFinder(row: row, column: column) {
-      return false
-    }
+    guard matrix.isDark(row: row, column: column), !matrix.isFinder(row: row, column: column) else { return false }
     return !(leavesRoomForIcon && matrix.isUnderIcon(row: row, column: column))
   }
 
@@ -103,6 +141,8 @@ struct DSQRModules: Shape {
             cornerSize: CGSize(width: unit * 0.32, height: unit * 0.32),
             style: .continuous
           )
+        case .circular:
+          path.addEllipse(in: module.insetBy(dx: unit * 0.04, dy: unit * 0.04))
         }
       }
     }
@@ -110,20 +150,31 @@ struct DSQRModules: Shape {
   }
 }
 
-private struct DSQRFinders: Shape {
+struct DSQRFinders: Shape {
   let matrix: DSQRMatrix
+  let variant: DSQRCodeVariant
+  let leavesRoomForIcon: Bool
 
   func path(in rect: CGRect) -> Path {
     let unit = matrix.unit(in: rect)
+    let radii = leavesRoomForIcon ? [2.2, 1.4] : [2.2, 1.4, 0.9]
     var path = Path()
     for origin in matrix.finderOrigins {
       let outer = matrix.frame(row: origin.row, column: origin.column, span: DSQRMatrix.finderSide, in: rect)
-      for (ring, corner) in [2.2, 1.4, 0.9].enumerated() {
-        path.addRoundedRect(
-          in: outer.insetBy(dx: CGFloat(ring) * unit, dy: CGFloat(ring) * unit),
-          cornerSize: CGSize(width: corner * unit, height: corner * unit),
-          style: .continuous
-        )
+      for (ring, radius) in radii.enumerated() {
+        let frame = outer.insetBy(dx: CGFloat(ring) * unit, dy: CGFloat(ring) * unit)
+        switch variant {
+        case .square:
+          path.addRect(frame)
+        case .rounded:
+          path.addRoundedRect(
+            in: frame,
+            cornerSize: CGSize(width: radius * unit, height: radius * unit),
+            style: .continuous
+          )
+        case .circular:
+          path.addEllipse(in: frame)
+        }
       }
     }
     return path
@@ -131,16 +182,32 @@ private struct DSQRFinders: Shape {
 }
 
 #if DEBUG
+private extension DSSystemSymbol {
+  static let failure = Self("qrcode")
+  static let star = Self("star.fill")
+  static let heart = Self("heart.fill")
+}
+
 #Preview("QR codes") {
   DSThemePreview {
     HStack(spacing: .spacingM) {
       DSQRCode("https://apple.com", label: "Link to the website")
       DSQRCode("https://apple.com", label: "Link to the website", variant: .rounded) {
-        Image(systemName: "star.fill")
+        Image(systemSymbol: .star)
           .resizable()
           .scaledToFit()
           .foregroundStyle(.black)
       }
+      DSQRCode(
+        "https://apple.com",
+        label: "Link to the website",
+        appearance: .init(corners: Color(red: 0.2, green: 0.15, blue: 0.55))
+      )
+      DSQRCode("https://apple.com", label: "Link to the website", variant: .circular, cornerIcon: {
+        Image(systemSymbol: .heart)
+          .resizable()
+      })
+      DSQRCode(String(repeating: "a", count: 5000), label: "Link to the website", failureSymbol: .failure)
     }
   }
 }

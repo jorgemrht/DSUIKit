@@ -56,8 +56,12 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
           .accessibilityAddTraits(.isHeader)
       }
 
-      VStack(alignment: .leading, spacing: .spacingM) {
-        features
+      Group(subviews: features) { subviews in
+        if !subviews.isEmpty {
+          VStack(alignment: .leading, spacing: .spacingM) {
+            subviews
+          }
+        }
       }
 
       if let message {
@@ -71,21 +75,27 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
 }
 
 #if DEBUG
+private extension DSSystemSymbol {
+  static let sparkles = Self("sparkles")
+  static let bolt = Self("bolt")
+  static let lock = Self("lock")
+}
+
 #Preview("Welcome") {
   DSThemePreview {
     DSWelcomeView(title: "Welcome", message: "You can change this later in Settings.") {
-      Image(systemName: "sparkles")
+      Image(systemSymbol: .sparkles)
         .font(.largeTitle)
     } features: {
       DSFeatureRow(
         title: "Fast",
         detail: "Everything opens at once.",
-        systemSymbol: DSSystemSymbol("bolt")
+        systemSymbol: .bolt
       )
       DSFeatureRow(
         title: "Private",
         detail: "Your data stays on this device.",
-        systemSymbol: DSSystemSymbol("lock")
+        systemSymbol: .lock
       )
     } actions: {
       Button {} label: { Text(verbatim: "Not now") }

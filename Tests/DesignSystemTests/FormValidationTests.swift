@@ -25,6 +25,18 @@ struct FirstInvalidOrderCase {
   let expected: TestField?
 }
 
+struct AllValidCase {
+  let results: [TestField: Bool]
+  let fields: [TestField]
+  let expected: Bool
+}
+
+struct FirstBlockingCase {
+  let invalid: [TestField]
+  let order: [TestField]
+  let expected: TestField?
+}
+
 struct AllRulesCase {
   let value: String
   let expected: DSValidationResult
@@ -89,6 +101,37 @@ struct FormValidationTests {
     let validation = Self.validation(invalid: scenario.invalid)
 
     #expect(validation.firstInvalid(in: scenario.order) == scenario.expected)
+  }
+
+  @MainActor
+  @Test(arguments: [
+    AllValidCase(results: [:], fields: [.name, .email], expected: false),
+    AllValidCase(results: [.name: true], fields: [.name, .email], expected: false),
+    AllValidCase(results: [.name: true, .email: false], fields: [.name, .email], expected: false),
+    AllValidCase(results: [.name: true, .email: true], fields: [.name, .email], expected: true),
+    AllValidCase(results: [.name: true, .email: false], fields: [.name], expected: true),
+    AllValidCase(results: [:], fields: [], expected: true)
+  ])
+  func `fields are all valid only when each one has a valid result`(scenario: AllValidCase) {
+    var validation = DSFormValidation<TestField>()
+    for (field, isValid) in scenario.results {
+      validation.validate(field, value: "", using: DSValidation { _ in isValid ? .valid : .invalid("Invalid") })
+    }
+
+    #expect(validation.allValid(in: scenario.fields) == scenario.expected)
+  }
+
+  @MainActor
+  @Test(arguments: [
+    FirstBlockingCase(invalid: [], order: [.name, .password], expected: nil),
+    FirstBlockingCase(invalid: [.name, .password], order: [.password, .name], expected: .password),
+    FirstBlockingCase(invalid: [.name, .email], order: [.password, .email], expected: .email),
+    FirstBlockingCase(invalid: [.email], order: [.name, .password], expected: .email)
+  ])
+  func `an invalid field out of the focus order blocks the form after the others`(scenario: FirstBlockingCase) {
+    let validation = Self.validation(invalid: scenario.invalid)
+
+    #expect(validation.firstBlocking(in: scenario.order) == scenario.expected)
   }
 
   @MainActor

@@ -41,7 +41,7 @@ final class SignUpModel {
     validation.validate(.name, value: name, using: nameRule)
     validation.validate(.email, value: email, using: emailRule)
     validation.validate(.password, value: password, using: passwordRule)
-    isSubmitted = !validation.hasErrors
+    isSubmitted = validation.allValid(in: [.name, .email, .password])
     return validation.firstInvalid
   }
 }

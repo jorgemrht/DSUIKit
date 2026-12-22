@@ -12,11 +12,13 @@ extension DSSystemSymbol {
   static let warning = Self("exclamationmark.triangle")
   static let offline = Self("wifi.slash")
   static let info = Self("info.circle")
+  static let qrCode = Self("qrcode")
   static let star = Self("star")
   static let chevron = Self("chevron.right")
   static let share = Self("square.and.arrow.up")
   static let trash = Self("trash")
   static let heart = Self("heart")
+  static let filledHeart = Self("heart.fill")
   static let devices = Self("iphone")
   static let nobodyConnected = Self("person.2.slash")
 }

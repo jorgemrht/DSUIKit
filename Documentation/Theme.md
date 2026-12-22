@@ -31,7 +31,7 @@ The theme mixes two ways of arranging color, both Apple's.
 A role is written the way SwiftUI writes its own styles, so `.dsFill.secondary` reads like `.fill.secondary`, and it works wherever SwiftUI takes a style:
 
 ```swift
-Text("Subtitle")
+Text(.subtitle)
   .foregroundStyle(.dsLabel.secondary)
 
 RoundedRectangle(cornerRadius: .cornerRadiusM)
@@ -255,7 +255,7 @@ A `.prominentLabel` the theme sets is drawn on the prominent buttons and menus o
 | `dsFigure`, `dsCardHeader` | caption and header `.dsLabel.secondary` |
 | `DSWelcomeView`, `DSFeatureRow` | message and detail `.dsLabel.secondary`, symbol `.dsAccent` |
 | `dsDropZone` | dashed border `.dsLabel.secondary`, `.dsAccent` while a drop is over it |
-| `DSQRCode` | no role: black on white |
+| `DSQRCode` | no role: black on white in light and dark, unless its `appearance` sets others; `failureSymbol` in `.dsLabel.secondary` |
 | `DSFormStyle` | Apple's `.grouped` form with the system's background; when the theme sets `groupedBackground`, the form paints it instead (outside tvOS, where the system keeps its own background), controls tinted with `.dsAccent`; rows, headers, footers, `LabeledContent` and `DatePicker` are the system's |
 | `dsLoading` | `.dsDimming`; on an elevated card, the indicator in `.dsAccent` and the system's message text |
 | `DSDivider` | `.dsSeparator`, or the style you pass |

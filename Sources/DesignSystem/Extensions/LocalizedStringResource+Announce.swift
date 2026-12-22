@@ -2,9 +2,14 @@ import SwiftUI
 
 extension LocalizedStringResource {
   @MainActor
-  func announce(in locale: Locale) {
+  func announce(
+    in locale: Locale,
+    priority: AttributeScopes.AccessibilityAttributes.AnnouncementPriorityAttribute.Value = .default
+  ) {
     var message = self
     message.locale = locale
-    AccessibilityNotification.Announcement(AttributedString(localized: message)).post()
+    var announcement = AttributedString(localized: message)
+    announcement.accessibilitySpeechAnnouncementPriority = priority
+    AccessibilityNotification.Announcement(announcement).post()
   }
 }
