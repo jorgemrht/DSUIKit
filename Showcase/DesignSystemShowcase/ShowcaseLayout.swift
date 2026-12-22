@@ -314,9 +314,9 @@ struct CornerStyleShowcase: View {
       VStack(alignment: .leading, spacing: .spacingS) {
         Button(.cornerStylePrimary) {}
           .buttonStyle(.dsPrimary)
+        #if os(macOS)
         TextField(.cornerStyleName, text: $text)
           .dsTextField(.bordered, title: .cornerStyleBordered)
-        #if !os(tvOS) && !os(watchOS)
         DSTextArea(.cornerStyleNotes, text: $area)
         #endif
         Text(.cornerStyleCard)

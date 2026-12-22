@@ -6133,38 +6133,20 @@
         }
       }
     },
-    "textArea.corner.concentric" : {
-      "comment" : "Title of a sample text area with corners concentric with its container.",
+    "textArea.corner.rounded" : {
+      "comment" : "Title of a sample text area whose corners are the system's rounded rectangle.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concentric"
+            "value" : "Rounded rectangle"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concéntrico"
-          }
-        }
-      }
-    },
-    "textArea.corner.fixed" : {
-      "comment" : "Title of a sample text area with fixed-radius corners.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fixed"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fijo"
+            "value" : "Rectángulo redondeado"
           }
         }
       }
@@ -6589,38 +6571,20 @@
         }
       }
     },
-    "textFields.corner.concentric" : {
-      "comment" : "Title of a sample text field with corners concentric with its container.",
+    "textFields.corner.rounded" : {
+      "comment" : "Title of a sample text field whose corners are the system's rounded rectangle.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concentric"
+            "value" : "Rounded rectangle"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concéntrico"
-          }
-        }
-      }
-    },
-    "textFields.corner.fixed" : {
-      "comment" : "Title of a sample text field with fixed-radius corners.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fixed"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fijo"
+            "value" : "Rectángulo redondeado"
           }
         }
       }
@@ -7221,6 +7185,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simple"
+          }
+        }
+      }
+    },
+    "textFields.variantsOnTV" : {
+      "comment" : "Note at the top of the Text fields page on tvOS. A variant is one of the text field styles: automatic, plain or bordered.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On tvOS, Apple draws every variant the same way."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tvOS, Apple dibuja igual todas las variantes."
           }
         }
       }

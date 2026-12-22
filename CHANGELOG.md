@@ -27,7 +27,7 @@ Every entry compares with 2.2.0.
 - `TextFieldStyle` is replaced by a modifier: `.textFieldStyle(.JdsBorderedTextField(title:))` becomes `.dsTextField(.bordered, title:)`, on Apple's own `.automatic`, `.plain` or `.bordered` style.
 - `presentation:` is the variant: `JdsTextFieldPresentation` is `DSTextFieldVariant` with `automatic` (the default), `plain` and `bordered`. `tinted` and `underlined` are removed.
 - `symbol:` is `systemSymbol:`. In the accessory, `.systemImage` is `.systemSymbol`, `.button(title:symbol:action:)` takes `systemSymbol:`, and `.clear(_:)` needs `title:` and `systemSymbol:`.
-- `cornerRadius:` is `cornerStyle:`.
+- `cornerRadius:` is `cornerStyle:`, and it shows only on macOS, as a capsule or the system's rounded rectangle: Apple's field has no radius to set, and the other platforms choose its shape.
 - `JdsTextArea` is `DSTextArea`, a native vertical `TextField`: `placeholder:` is `prompt:` and `minHeight:` is `minLines:`. It is not available on tvOS or watchOS. On macOS, Return now submits it and Option-Return adds a line; in 2.2.0, Return added the line.
 - VoiceOver no longer adds its own "Error:" text: pass `errorAnnouncement:`.
 - `JdsTextFieldState.focused` is removed: the states are `normal` and `error`, and the system draws the focus.

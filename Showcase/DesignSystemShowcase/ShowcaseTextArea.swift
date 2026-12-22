@@ -59,12 +59,12 @@ struct TextAreaShowcase: View {
 
   @ViewBuilder
   private var styles: some View {
+    #if os(macOS)
     ShowcaseGroup(title: .textAreaGroupCornerStyle) {
       DSTextArea(.textAreaCornerCapsule, text: text(.capsule), minLines: 2, cornerStyle: .capsule)
-      DSTextArea(.textAreaCornerFixed, text: text(.fixed), cornerStyle: .fixed(.cornerRadiusXS))
-      DSTextArea(.textAreaCornerConcentric, text: text(.concentric), cornerStyle: .concentric())
-        .showcaseConcentricContainer()
+      DSTextArea(.textAreaCornerRounded, text: text(.rounded), minLines: 2, cornerStyle: .fixed(.cornerRadiusM))
     }
+    #endif
 
     ShowcaseGroup(title: .textAreaGroupAppearance) {
       DSTextArea(
@@ -98,8 +98,7 @@ private enum TextAreaSample: Hashable {
   case error
   case disabled
   case capsule
-  case fixed
-  case concentric
+  case rounded
   case appearance
   case custom
 }

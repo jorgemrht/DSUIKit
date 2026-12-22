@@ -20,6 +20,9 @@ public struct DSTextArea: View {
   @Environment(\.locale) private var locale
   @Environment(\.dsFieldContext) private var fieldContext
 
+  /// - Parameter cornerStyle: The shape of the border. It shows only on macOS: on the other platforms Apple's
+  ///   `.bordered` does not follow `textInputBorderShape(_:)`. `fixed` and `concentric` are the system's rounded
+  ///   rectangle, which takes no radius.
   public init(
     _ title: LocalizedStringResource? = nil,
     text: Binding<String>,

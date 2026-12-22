@@ -75,12 +75,12 @@ Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, foc
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsTextField`, `dsTextFieldVariant` | Apple's `.automatic`, `.plain` or `.bordered` text field style on a `TextField` or `SecureField`, with a title, a message and accessories around it | variant (automatic, plain, bordered), title, message, system symbol, accessory, state, error announcement, corner style, appearance |
+| `dsTextField`, `dsTextFieldVariant` | Apple's `.automatic`, `.plain` or `.bordered` text field style on a `TextField` or `SecureField`, with a title, a message and accessories around it | variant (automatic, plain, bordered), title, message, system symbol, accessory, state, error announcement, corner style (shows on macOS only), appearance |
 | `DSTextFieldAccessory` | Trailing element of a field | clear button (while editing, or always), system symbol, button, text |
-| `DSTextArea` | Multi-line input: a vertical `TextField` in Apple's `.bordered` style; not on tvOS or watchOS | prompt, minimum lines, maximum length, character count, state, corner style, appearance |
+| `DSTextArea` | Multi-line input: a vertical `TextField` in Apple's `.bordered` style; not on tvOS or watchOS | prompt, minimum lines, maximum length, character count, state, corner style (shows on macOS only), appearance |
 | `dsSwitch`, `dsCheckbox` | Apple's `.switch`, and `.checkbox` on macOS, with the theme's tint; the other platforms have no checkbox, so the package makes one with SF Symbols; it shows the on, off and mixed states | tint |
 
-Field state is `normal` or `error`; the system draws the focus. On macOS, Return submits a `DSTextArea` and Option-Return adds a line, as in any native text field.
+Field state is `normal` or `error`; the system draws the focus. On tvOS, where Apple's `.bordered` draws nothing, the `bordered` variant uses `.automatic`; Apple gives every field a background there, so the three variants look the same. The corner style of a field is Apple's `textInputBorderShape(_:)`, which only macOS draws: a capsule or the system's rounded rectangle, which takes no radius, so `fixed` and `concentric` look the same. On the other platforms the system chooses the shape. On macOS, Return submits a `DSTextArea` and Option-Return adds a line, as in any native text field.
 
 ### Forms
 
@@ -261,7 +261,7 @@ The full guide, with every role, what each component uses, contrast and the two 
 | Convention | How it works |
 | --- | --- |
 | Appearance | Buttons, toggles and progress are Apple's controls and take a `tint`. Cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. The QR code has only `.default`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
-| Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons, and fields, text areas and cards below it. A value passed to a component always wins. |
+| Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons and cards below it and, on macOS, of fields and text areas. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to `dsCard` always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
 | Texts and symbols | The package defines no text, and its only symbols are the defaults of `DSCopyButton`, which the app can replace. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every other `DSSystemSymbol`. |

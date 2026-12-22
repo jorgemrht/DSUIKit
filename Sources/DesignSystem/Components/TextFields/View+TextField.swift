@@ -3,6 +3,7 @@ import SwiftUI
 public enum DSTextFieldVariant: Sendable, CaseIterable {
   case automatic
   case plain
+  /// Apple's `.bordered`. On tvOS, where Apple's draws nothing, it is `.automatic`, which already has a background.
   case bordered
 }
 
@@ -15,6 +16,12 @@ public extension View {
     environment(\.dsTextFieldVariant, variant)
   }
 
+  /// Styles a `TextField` or `SecureField` with one of Apple's text field styles and puts a title, a message and
+  /// accessories around it.
+  ///
+  /// - Parameter cornerStyle: The shape of the field's border. It shows only on macOS: on the other platforms Apple's
+  ///   styles do not follow `textInputBorderShape(_:)`. `fixed` and `concentric` are the system's rounded rectangle,
+  ///   which takes no radius.
   func dsTextField(
     _ variant: DSTextFieldVariant? = nil,
     title: LocalizedStringResource? = nil,

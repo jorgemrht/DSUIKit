@@ -59,6 +59,7 @@ public extension EnvironmentValues {
 }
 
 public extension View {
+  /// Sets the corners of the buttons, cards, fields and text areas below. Fields and text areas follow it only on macOS.
   func dsCornerStyle(_ style: DSCornerStyle?) -> some View {
     environment(\.dsCornerStyle, style)
   }

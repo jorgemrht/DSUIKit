@@ -11,6 +11,10 @@ struct TextFieldsShowcase: View {
 
   var body: some View {
     ShowcasePage {
+      #if os(tvOS)
+      ShowcaseCaption(.textFieldsVariantsOnTV)
+      #endif
+
       ShowcaseGroup(title: .textFieldsGroupPlain) {
         TextField(.textFieldsName, text: $plain)
           .dsTextField(.plain, title: .textFieldsName, message: .textFieldsHelperText)
@@ -49,10 +53,13 @@ struct TextFieldsShowcase: View {
 
       variantsByState
       accessories
+      #if os(macOS)
       cornerStyles
+      #endif
 
       appearances
 
+      #if !os(tvOS)
       ShowcaseGroup(title: .textFieldsGroupInheritedVariant) {
         VStack(alignment: .leading, spacing: .spacingS) {
           TextField(.textFieldsName, text: text(.inheritedName))
@@ -62,6 +69,7 @@ struct TextFieldsShowcase: View {
         }
         .dsTextFieldVariant(.bordered)
       }
+      #endif
     }
   }
 
@@ -110,7 +118,7 @@ struct TextFieldsShowcase: View {
       }
       .showcaseSegmentedPicker()
 
-      ForEach(DSTextFieldVariant.allCases, id: \.self) { variant in
+      ForEach(DSTextFieldVariant.samples, id: \.self) { variant in
         TextField(.textFieldsPlaceholder, text: text(.variant(variant)))
           .dsTextField(variant, title: variant.title, message: .textFieldsHelperText, state: state.state)
           .disabled(state == .disabled)
@@ -149,19 +157,17 @@ struct TextFieldsShowcase: View {
     }
   }
 
+  #if os(macOS)
   private var cornerStyles: some View {
     ShowcaseGroup(title: .textFieldsGroupCornerStyle) {
       TextField(.textFieldsPlaceholder, text: text(.capsule))
         .dsTextField(.bordered, title: .textFieldsCornerCapsule, cornerStyle: .capsule)
 
-      TextField(.textFieldsPlaceholder, text: text(.fixed))
-        .dsTextField(.bordered, title: .textFieldsCornerFixed, cornerStyle: .fixed(.cornerRadiusXS))
-
-      TextField(.textFieldsPlaceholder, text: text(.concentric))
-        .dsTextField(.bordered, title: .textFieldsCornerConcentric, cornerStyle: .concentric())
-        .showcaseConcentricContainer()
+      TextField(.textFieldsPlaceholder, text: text(.rounded))
+        .dsTextField(.bordered, title: .textFieldsCornerRounded, cornerStyle: .fixed(.cornerRadiusM))
     }
   }
+  #endif
 
   private func text(_ sample: TextFieldSample) -> Binding<String> {
     $texts[text: sample]
@@ -175,8 +181,7 @@ private enum TextFieldSample: Hashable {
   case textAccessory
   case clearAlways
   case capsule
-  case fixed
-  case concentric
+  case rounded
   case appearance
   case customTinted
   case customBordered
@@ -212,6 +217,15 @@ private enum TextFieldStateOption: CaseIterable, Identifiable {
 }
 
 private extension DSTextFieldVariant {
+  /// Apple draws the variants alike on tvOS.
+  static var samples: [Self] {
+    #if os(tvOS)
+    [.automatic]
+    #else
+    allCases
+    #endif
+  }
+
   var title: LocalizedStringResource {
     switch self {
     case .automatic: .textFieldsVariantAutomatic

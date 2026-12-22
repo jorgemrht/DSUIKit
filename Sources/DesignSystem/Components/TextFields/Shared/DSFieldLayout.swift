@@ -35,9 +35,18 @@ struct DSNativeTextFieldStyle: ViewModifier {
   let state: DSTextFieldState
 
   func body(content: Content) -> some View {
-    styled(content)
+    shaped(content)
       .tint(appearance.tintColor(state: state))
       .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
+  }
+
+  @ViewBuilder
+  private func shaped(_ content: Content) -> some View {
+    if let shape = (cornerStyle ?? inheritedCornerStyle)?.textInputBorderShape {
+      styled(content).textInputBorderShape(shape)
+    } else {
+      styled(content)
+    }
   }
 
   @ViewBuilder
@@ -48,13 +57,12 @@ struct DSNativeTextFieldStyle: ViewModifier {
     case .plain:
       content.textFieldStyle(.plain)
     case .bordered:
-      if let shape = (cornerStyle ?? inheritedCornerStyle)?.textInputBorderShape {
-        content
-          .textFieldStyle(.bordered)
-          .textInputBorderShape(shape)
-      } else {
-        content.textFieldStyle(.bordered)
-      }
+      #if os(tvOS)
+      // Apple's `.bordered` draws nothing on tvOS 27, not even the text.
+      content.textFieldStyle(.automatic)
+      #else
+      content.textFieldStyle(.bordered)
+      #endif
     }
   }
 }
