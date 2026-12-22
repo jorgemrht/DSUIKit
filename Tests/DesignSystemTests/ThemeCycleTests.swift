@@ -4,9 +4,9 @@ import Testing
 
 struct ThemeCycleTests {
   @Test(arguments: [
-    (DSColorFamily.accent, Color.accentColor),
-    (.secondaryAccent, .accentColor),
-    (.tertiaryAccent, .accentColor),
+    (DSColorFamily.accent, DSLibraryColor.accent),
+    (.secondaryAccent, DSLibraryColor.accent),
+    (.tertiaryAccent, DSLibraryColor.accent),
     (.error, .red),
     (.success, .green),
     (.warning, .orange),
@@ -20,7 +20,7 @@ struct ThemeCycleTests {
 
   @Test func `two families set to each other fall back to apple's color`() {
     let theme = DSTheme(colors: DSColorTheme(accent: .dsSecondaryAccent, secondaryAccent: .dsAccent))
-    #expect(rgba(.dsAccent, theme: theme) == rgba(.accentColor))
+    #expect(rgba(.dsAccent, theme: theme) == rgba(DSLibraryColor.accent))
   }
 
   @Test(arguments: [(ColorScheme.light, Float(0.12)), (.dark, 0.24)])

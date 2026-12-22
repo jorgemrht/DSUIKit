@@ -17,7 +17,7 @@ private struct DSForm: View {
     Form(configuration)
       .formStyle(.grouped)
       .dsGroupedBackground(isSet: theme.colors.setsGroupedBackground)
-      .tint(.dsAccent)
+      .tint(theme.colors.accent)
   }
 }
 

@@ -155,9 +155,9 @@ struct ColorThemeTests {
   }
 
   @Test(arguments: [
-    (DSColorFamily.accent, Color.accentColor),
-    (.secondaryAccent, .accentColor),
-    (.tertiaryAccent, .accentColor),
+    (DSColorFamily.accent, DSLibraryColor.accent),
+    (.secondaryAccent, DSLibraryColor.accent),
+    (.tertiaryAccent, DSLibraryColor.accent),
     (.error, .red),
     (.success, .green),
     (.warning, .orange),

@@ -1,6 +1,11 @@
 import SwiftUI
 
 enum DSLibraryColor {
+  #if os(macOS)
+  static let accent = Color(DSMacAccentStyle())
+  #else
+  static let accent = Color.accentColor
+  #endif
   static let groupedBackground = Color(ColorResource.dsGroupedBackground)
   static let groupedBackgroundSecondary = Color(ColorResource.dsGroupedBackgroundSecondary)
   static let separatorOpaque = Color(ColorResource.dsSeparatorOpaque)

@@ -105,21 +105,21 @@ public struct DSColorTheme: Sendable {
     self.separatorOpaque = separatorOpaque ?? DSLibraryColor.separatorOpaque
     accentColors = DSColorFamilyColors(
       customBase: accent,
-      defaultBase: .accentColor,
+      defaultBase: DSLibraryColor.accent,
       background: accentBackground,
       label: accentLabel,
       prominentLabel: accentProminentLabel
     )
     secondaryAccentColors = DSColorFamilyColors(
       customBase: secondaryAccent,
-      defaultBase: .accentColor,
+      defaultBase: DSLibraryColor.accent,
       background: secondaryAccentBackground,
       label: secondaryAccentLabel,
       prominentLabel: secondaryAccentProminentLabel
     )
     tertiaryAccentColors = DSColorFamilyColors(
       customBase: tertiaryAccent,
-      defaultBase: .accentColor,
+      defaultBase: DSLibraryColor.accent,
       background: tertiaryAccentBackground,
       label: tertiaryAccentLabel,
       prominentLabel: tertiaryAccentProminentLabel
