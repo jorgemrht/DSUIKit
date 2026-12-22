@@ -15,6 +15,7 @@ struct TogglesShowcase: View {
   var body: some View {
     ShowcasePage {
       ShowcaseGroup(title: .togglesGroupSwitch) {
+        ShowcaseCaption(.togglesSwitchCaption)
         Toggle(isOn: $notifications) { Text(.togglesNotifications) }
           .toggleStyle(.dsSwitch)
         Toggle(isOn: $airplane) { Text(.togglesAirplaneMode) }
@@ -62,7 +63,7 @@ struct TogglesShowcase: View {
 
       ShowcaseGroup(title: .togglesGroupTint) {
         Toggle(isOn: $tintedSwitch) { Text(.togglesTintedSwitch) }
-          .toggleStyle(.dsSwitch(tint: .dsSuccess))
+          .toggleStyle(.dsSwitch(tint: .dsInfo))
         Toggle(isOn: $tintedCheckbox) { Text(.togglesTintedCheckbox) }
           .toggleStyle(.dsCheckbox(tint: .dsSuccess))
       }

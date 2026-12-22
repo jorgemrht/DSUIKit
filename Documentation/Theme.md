@@ -165,6 +165,8 @@ The prominent label turns black in Dark Mode with Increase Contrast, as the Huma
 
 The accent starts as `Color.accentColor`, the AccentColor of the app's asset catalog. `tint(_:)` does not change it: set `accent` in the theme, and `dsTheme(_:)` also applies it as the `tint` of the system's controls. Because the tint is only applied when there is an `accent`, swapping at runtime between a theme that sets it and one that does not rebuilds the views below `dsTheme(_:)`: keep the state that must survive, such as the navigation selection, above it. On macOS the accent color the person picks in System Settings replaces it, unless they pick Multicolor. With the default theme the three accents are the same color, until the app sets them.
 
+A switch follows the tint around it, as Apple's does. Do not add `.tint(.dsAccent)` above a whole app: `dsTheme(_:)` already tints with the `accent` a theme sets, and with a theme that sets none it only takes away Apple's own color of the switch, which on watchOS becomes a gray close to the one it has when off.
+
 ## Setting roles
 
 `DSColorTheme` takes any of the 51 roles as an optional `Color`; a role left out keeps its default. `dsTheme(_:)` installs the theme for the view tree below, so a whole app, one screen or one view can use its own theme.
@@ -250,7 +252,7 @@ On visionOS the system fills every button that has a border with its tint and dr
 | `dsFAB`, `dsGlassFAB` | `.borderedProminent` or `.glassProminent`, circular, tinted with `.dsAccent` or the tint you pass |
 | `DSCopyButton` | no role: the style you give it |
 | `.buttonStyle(.dsCard())` | as `dsCard`; on tvOS, Apple's `.card` |
-| `dsSwitch` | Apple's `.switch`, tinted with `.dsAccent` or the tint you pass |
+| `dsSwitch` | Apple's `.switch`, in the tint you pass; without one, in the tint around it, which is the `accent` when the theme sets it; with neither, in the color Apple gives it on each platform, such as green on iOS and watchOS. It draws no role on its own |
 | `dsCheckbox` | Apple's `.checkbox` on macOS. iOS, iPadOS, tvOS, watchOS and visionOS have no checkbox, so the package makes one with SF Symbols: the tint when on or mixed, `.dsLabel.secondary` when off; the mark is a hole in the symbol, drawn in the `.prominentLabel` of the tint's family when the theme sets it, and in black or white by contrast when the tint is not a role, or on visionOS when the theme does not set it; label `.dsLabel`, unavailable at 50 % with the label in `.dsLabel.tertiary` |
 | `dsTextField`, `DSTextArea`, `dsFieldMessage` | The field is Apple's `.automatic`, `.plain` or `.bordered` style (on tvOS and watchOS, `bordered` is `.automatic`, because Apple's `.bordered` draws nothing there), tinted with `.dsAccent`, or `.dsError` in the error state; text `.dsLabel`; prompt of the text area `.dsPlaceholder`; title, message, symbol and accessories `.dsLabel.secondary`; error `.dsError`; unavailable `.dsLabel.tertiary` |
 | `DSBanner`, `dsBanner` | `.dsSuccess`, `.dsWarning`, `.dsError` or `.dsInfo`: `.background` on `.dsBackground`, the symbol in the color itself, text and close button in `.label` |
@@ -261,7 +263,7 @@ On visionOS the system fills every button that has a border with its tint and dr
 | `DSWelcomeView`, `DSFeatureRow` | message and detail `.dsLabel.secondary`, symbol `.dsAccent` |
 | `dsDropZone` | dashed border `.dsLabel.secondary`, `.dsAccent` while a drop is over it |
 | `DSQRCode` | no role: black on white in light and dark, unless its `appearance` sets others; `failureSymbol` in `.dsLabel.secondary` |
-| `DSFormStyle` | Apple's `.grouped` form with the system's background; when the theme sets `groupedBackground`, the form paints it instead (outside tvOS, where the system keeps its own background), controls tinted with `.dsAccent`; rows, headers, footers, `LabeledContent` and `DatePicker` are the system's |
+| `DSFormStyle` | Apple's `.grouped` form with the system's background; when the theme sets `groupedBackground`, the form paints it instead (outside tvOS, where the system keeps its own background). It adds no tint: its controls take the `accent` when the theme sets it, and Apple's colors when not; rows, headers, footers, `LabeledContent` and `DatePicker` are the system's |
 | `dsLoading` | `.dsDimming`; on an elevated card, the indicator in `.dsAccent` and the system's message text |
 | `DSDivider` | `.dsSeparator`, or the style you pass |
 | `DSRemoteImage` | failure symbol `.dsLabel.secondary` |

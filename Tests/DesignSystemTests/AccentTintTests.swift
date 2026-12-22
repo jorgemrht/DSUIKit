@@ -43,6 +43,19 @@ struct AccentTintTests {
     }
   }
 
+  @Test func `a theme whose accent is apple's accent color draws its tint`() async {
+    await #expect(processExitsWith: .success) {
+      await MainActor.run {
+        _ = draw(colors: DSColorTheme(accent: .accentColor)) {
+          VStack {
+            ProgressView()
+            Rectangle().fill(.tint)
+          }
+        }
+      }
+    }
+  }
+
   @Test(arguments: ColorScheme.allCases)
   func `the default accent draws as apple's accent color`(scheme: ColorScheme) throws {
     let accent = try #require(draw { Rectangle().fill(.dsAccent).colorScheme(scheme) })

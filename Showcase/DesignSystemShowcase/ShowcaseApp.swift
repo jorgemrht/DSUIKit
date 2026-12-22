@@ -12,7 +12,6 @@ struct ShowcaseApp: App {
     WindowGroup {
       ShowcaseRootView(appearance: $appearance, theme: $theme, language: $language, selection: $selection)
         .preferredColorScheme(appearance.colorScheme)
-        .tint(.dsAccent)
         .dsTheme(theme.theme)
         .environment(\.showcaseTheme, theme)
         .environment(\.locale, language.locale)

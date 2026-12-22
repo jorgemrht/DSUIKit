@@ -37,6 +37,15 @@ struct RoleTintTests {
     try expectTint(.pink) { $0.tint(.dsInverseAccent) }
   }
 
+  @Test func `a theme whose accent is another role tints with that role's color`() throws {
+    let theme = DSTheme(colors: DSColorTheme(accent: .dsInfo, info: .orange))
+    let gauge = Gauge(value: 1) { EmptyView() }
+    let orange = try #require(pixels(of: gauge.tint(.orange)))
+
+    #expect(pixels(of: gauge, theme: theme) == orange)
+    #expect(pixels(of: gauge.dsTheme(.default), theme: theme) == orange)
+  }
+
   private func expectTint(
     _ color: Color,
     tinted: (Gauge<EmptyView, EmptyView, EmptyView, EmptyView>) -> some View
@@ -47,8 +56,8 @@ struct RoleTintTests {
     #expect(try role != #require(pixels(of: gauge.tint(.gray))))
   }
 
-  private func pixels(of content: some View) -> Data? {
-    let view = NSHostingView(rootView: content.frame(width: 100, height: 40).dsTheme(Self.theme))
+  private func pixels(of content: some View, theme: DSTheme = theme) -> Data? {
+    let view = NSHostingView(rootView: content.frame(width: 100, height: 40).dsTheme(theme))
     view.frame = NSRect(x: 0, y: 0, width: 100, height: 40)
     let window = NSWindow(contentRect: view.frame, styleMask: .borderless, backing: .buffered, defer: false)
     window.contentView = view

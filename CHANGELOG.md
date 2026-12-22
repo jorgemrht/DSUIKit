@@ -62,7 +62,8 @@ Every entry compares with 2.2.0.
 
 - `dsForm`, `dsField`, `dsValidated`, `dsFieldMessage`, `DSValidator`, `DSValidation`, `DSFormValidation`, and `DSFormStyle` (`.ds`), Apple's grouped form. When Return is blocked by an invalid value, VoiceOver reads the message; on the last field, Return moves the focus to the first invalid field instead of submitting.
 - `DSFormValidation.allValid(in:)`: true only when every field in the list has a valid result, so a form nobody has touched is not valid.
-- `dsSwitch` and `dsCheckbox` (Apple's `.checkbox` on macOS; the other platforms have none, so the package makes it with SF Symbols). The checkbox shows the mixed state of a `Toggle(sources:isOn:)`.
+- `dsSwitch`: Apple's `.switch`. It keeps the color Apple gives it on each platform until the theme sets an `accent` or you pass `tint:`.
+- `dsCheckbox` (Apple's `.checkbox` on macOS; the other platforms have none, so the package makes it with SF Symbols). The checkbox shows the mixed state of a `Toggle(sources:isOn:)`.
 - `dsCircular` and `dsLinear`.
 
 **Content and layout**
@@ -84,7 +85,7 @@ Every entry compares with 2.2.0.
 
 **Theme and tokens**
 
-- `dsTheme(_:)` also tints the system's controls with `accent` when the theme sets it, and prominent buttons and menus draw the family's `prominentLabel` when the theme sets it.
+- `dsTheme(_:)` also tints the system's controls with `accent` when the theme sets it, even if that accent is another role, and prominent buttons and menus draw the family's `prominentLabel` when the theme sets it.
 - On a selected row the label roles take Apple's styles, so the text stays readable.
 - Success, warning and info families; inverse, dimming and shadow roles; `Color` statics for the roles stored as colors.
 - `iconSizeS`, the `raised` and `floating` shadows and the `opacityDisabledControl` and `opacityPressedContent` tokens.

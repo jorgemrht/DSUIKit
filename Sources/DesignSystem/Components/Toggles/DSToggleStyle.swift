@@ -2,7 +2,9 @@ import SwiftUI
 
 public struct DSToggleStyle: ToggleStyle {
   let variant: DSToggleVariant
-  let tint: AnyShapeStyle
+  /// Without one, the switch keeps the tint around it, which is the theme's accent when the theme sets one, and Apple's
+  /// color when nothing sets a tint.
+  let tint: AnyShapeStyle?
   let mark: DSOnTintShapeStyle
 
   public func makeBody(configuration: Configuration) -> some View {
@@ -10,7 +12,9 @@ public struct DSToggleStyle: ToggleStyle {
     case .switch:
       Toggle(configuration)
         .toggleStyle(.switch)
+        .dsRestoresEnvironment(tint == nil)
         .tint(tint)
+        .dsSavesEnvironment()
     case .checkbox:
       #if os(macOS)
       Toggle(configuration)
@@ -24,7 +28,7 @@ public struct DSToggleStyle: ToggleStyle {
       }
       .buttonStyle(DSCheckboxButtonStyle(
         state: DSCheckboxState(isOn: configuration.isOn, isMixed: configuration.isMixed),
-        tint: tint,
+        tint: tint ?? AnyShapeStyle(.dsAccent),
         mark: mark
       ))
       .accessibilityAddTraits(.isToggle)
@@ -43,8 +47,8 @@ public extension ToggleStyle where Self == DSToggleStyle {
     .dsSwitch()
   }
 
-  static func dsSwitch(tint: some ShapeStyle = .dsAccent) -> Self {
-    .init(variant: .switch, tint: AnyShapeStyle(tint), mark: .init(tint: tint))
+  static func dsSwitch(tint: some ShapeStyle = DSAutomaticShapeStyle()) -> Self {
+    .init(variant: .switch, tint: DSTint(tint)?.style, mark: .init(tint: tint))
   }
 
   static var dsCheckbox: Self {
@@ -66,6 +70,8 @@ public extension ToggleStyle where Self == DSToggleStyle {
     VStack(alignment: .leading, spacing: .spacingS) {
       Toggle(isOn: $isOn) { Text(verbatim: "Notifications") }
         .toggleStyle(.dsSwitch)
+      Toggle(isOn: $isOn) { Text(verbatim: "Tinted") }
+        .toggleStyle(.dsSwitch(tint: .dsInfo))
       Toggle(isOn: $isChecked) { Text(verbatim: "Accept the terms") }
         .toggleStyle(.dsCheckbox)
       Toggle(sources: $channels, isOn: \.self) { Text(verbatim: "All notifications") }

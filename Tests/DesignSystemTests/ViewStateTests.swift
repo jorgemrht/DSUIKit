@@ -166,6 +166,33 @@ struct FormStateTests {
       == pixels(of: sample.formStyle(.grouped).scrollContentBackground(.hidden).background(.orange)))
   }
 
+  @Test func `a form leaves the tint of its controls to the theme and the app`() async throws {
+    let sample = Form { Rectangle().fill(.tint).frame(width: 100, height: 20) }
+    let purple = try await pixels(of: sample.formStyle(.grouped).tint(.purple))
+
+    #expect(try await pixels(of: sample.formStyle(.grouped)) != purple)
+    #expect(try await pixels(of: sample.formStyle(.ds).tint(.purple)) == purple)
+    #expect(try await pixels(of: sample.formStyle(.ds).dsTheme(ThemeCase.accent.theme))
+      == pixels(of: sample.formStyle(.grouped).tint(.orange)))
+  }
+
+  #if os(iOS)
+  @Test func `a switch keeps apple's color, in a form and out of it, until something tints it`() async throws {
+    let toggle = Toggle(isOn: .constant(true)) { EmptyView() }
+
+    #expect(try await switchTint(of: toggle.toggleStyle(.dsSwitch)) == nil)
+    #expect(try await switchTint(of: Form { toggle.toggleStyle(.dsSwitch) }.formStyle(.ds)) == nil)
+    #expect(try await switchTint(of: toggle.toggleStyle(.dsSwitch).dsTheme(ThemeCase.accent.theme)) != nil)
+    #expect(try await switchTint(of: toggle.toggleStyle(.dsSwitch(tint: .purple))) != nil)
+  }
+
+  private func switchTint(of content: some View) async throws -> UIColor? {
+    let window = HostWindow(content)
+    try await window.settle()
+    return try #require(window.descendant(UISwitch.self)).onTintColor
+  }
+  #endif
+
   #if os(macOS)
   /// One theme at a time: SwiftUI has a single focus, so another window would take it.
   @Test(.serialized, arguments: ThemeCase.allCases)
@@ -264,6 +291,15 @@ private final class HostWindow {
       host.view.layer.render(in: context.cgContext)
     }
     .pngData()
+  }
+
+  func descendant<View: UIView>(_: View.Type) -> View? {
+    var pending: [UIView] = [host.view]
+    while let view = pending.popLast() {
+      if let match = view as? View { return match }
+      pending.append(contentsOf: view.subviews.reversed())
+    }
+    return nil
   }
   #endif
 

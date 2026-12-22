@@ -8125,6 +8125,24 @@
         }
       }
     },
+    "toggles.switchCaption" : {
+      "comment" : "Explains the colour of the switch samples. The theme is the one chosen in the sidebar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple's color, unless the theme sets an accent."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El color de Apple, salvo que el tema defina un acento."
+          }
+        }
+      }
+    },
     "toggles.tintedCheckbox" : {
       "comment" : "Sample checkbox tinted with the success colour.",
       "extractionState" : "manual",
@@ -8144,7 +8162,7 @@
       }
     },
     "toggles.tintedSwitch" : {
-      "comment" : "Sample switch tinted with the success colour.",
+      "comment" : "Sample switch tinted with the information colour.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
