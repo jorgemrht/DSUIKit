@@ -241,7 +241,7 @@ ContentView()
 
 Declare a theme once, as a `static let`, and never build it inside `body`: SwiftUI compares the theme in the environment field by field, and a theme built again on every update makes every view that reads it update too.
 
-A role stored as a color is also a `Color` static, for APIs that take only colors: `.tint(.dsAccent)`, `.shadow(color: .dsShadow, radius: 4)`, `Color.dsErrorProminentLabel`. The theme's values can be read back: `DSTheme.brand.colors.accent`.
+A role stored as a color goes straight into `tint(_:)`: `.tint(.dsAccent)`. It is also a `Color` static, for APIs that take only colors: `.shadow(color: .dsShadow, radius: 4)`, `Color.dsErrorProminentLabel`. Do not write the static out in a tint, as in `.tint(Color.dsAccent)`: on macOS some controls then ignore the theme. The theme's values can be read back: `DSTheme.brand.colors.accent`.
 
 The full guide, with every role, what each component uses, contrast and the two example themes, is in [Documentation/Theme.md](Documentation/Theme.md).
 
