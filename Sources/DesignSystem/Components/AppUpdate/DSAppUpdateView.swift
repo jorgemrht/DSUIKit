@@ -24,6 +24,17 @@ public struct DSAppUpdateView: View {
   }
 
   public var body: some View {
+    DSAppUpdateLayout {
+      information
+    } actions: {
+      actions
+    }
+    .dsKeepsClearOfFold()
+    .background(.dsBackground)
+    .accessibilityAddTraits(.isModal)
+  }
+
+  private var information: some View {
     ContentUnavailableView {
       Label {
         Text(texts.title)
@@ -34,13 +45,6 @@ public struct DSAppUpdateView: View {
     } description: {
       Text(texts.message)
     }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .safeAreaInset(edge: .bottom) {
-      actions
-    }
-    .dsKeepsClearOfFold()
-    .background(.dsBackground)
-    .accessibilityAddTraits(.isModal)
   }
 
   private var actions: some View {
@@ -61,8 +65,41 @@ public struct DSAppUpdateView: View {
     }
     .buttonSizing(.flexible)
     .controlSize(.large)
-    .padding(.horizontal, .spacingL)
-    .padding(.bottom, .spacingS)
+  }
+}
+
+/// The buttons stay at the bottom while the text leaves them room. When it does not, as on the watch or with a very large
+/// text size, they come after the text and scroll with it.
+struct DSAppUpdateLayout<Information: View, Actions: View>: View {
+  @ViewBuilder let information: Information
+  @ViewBuilder let actions: Actions
+
+  var body: some View {
+    ViewThatFits(in: .vertical) {
+      information
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom) {
+          paddedActions
+        }
+      ScrollView {
+        VStack(spacing: .spacingXS) {
+          information
+          paddedActions
+        }
+        .frame(maxWidth: .infinity)
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+
+  private var paddedActions: some View {
+    actions
+      #if os(watchOS)
+      .scenePadding(.horizontal)
+      #else
+      .padding(.horizontal, .spacingL)
+      .padding(.bottom, .spacingS)
+      #endif
   }
 }
 

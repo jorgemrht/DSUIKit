@@ -21,31 +21,25 @@ public struct DSBanner: View {
   }
 
   public var body: some View {
-    HStack(spacing: .spacingXXS) {
-      if let systemSymbol {
-        Image(systemSymbol: systemSymbol)
-          .foregroundStyle(variant.symbol)
-          .accessibilityHidden(true)
+    DSBannerLayout(isDismissible: onDismiss != nil) {
+      HStack(spacing: .spacingXXS) {
+        if let systemSymbol {
+          Image(systemSymbol: systemSymbol)
+            .foregroundStyle(variant.symbol)
+            .accessibilityHidden(true)
+        }
+        Text(message)
       }
-      Text(message)
-    }
-    .multilineTextAlignment(.center)
-    .padding(.horizontal, isDismissible ? .controlSizeS : .spacingS)
-    .frame(maxWidth: .infinity, minHeight: isDismissible ? .controlSizeL : .controlSizeM)
-    .overlay(alignment: .trailing) {
+      .multilineTextAlignment(.center)
+    } dismissButton: {
       if let onDismiss {
         dismissButton(onDismiss)
-          .padding(.trailing, .spacingXS)
       }
     }
     .dsBanner(variant)
     .onChange(of: message, initial: true) {
       message.announce(in: locale)
     }
-  }
-
-  private var isDismissible: Bool {
-    onDismiss != nil
   }
 
   private func dismissButton(_ action: @escaping @MainActor () -> Void) -> some View {
@@ -56,7 +50,76 @@ public struct DSBanner: View {
       #else
       .buttonStyle(.dsGlassIcon(tint: variant.foreground))
       #endif
-      .controlSize(.small)
+  }
+}
+
+struct DSBannerLayout<Message: View, DismissButton: View>: View {
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+  let isDismissible: Bool
+  @ViewBuilder let message: Message
+  @ViewBuilder let dismissButton: DismissButton
+
+  var body: some View {
+    if isNarrow {
+      ViewThatFits(in: .vertical) {
+        narrowBanner
+        ScrollView {
+          narrowBanner
+        }
+        .mask {
+          Rectangle()
+            .ignoresSafeArea(edges: .bottom)
+        }
+      }
+    } else {
+      message
+        .padding(.horizontal, isDismissible ? .controlSizeS : .spacingS)
+        .frame(maxWidth: .infinity, minHeight: minHeight)
+        .overlay(alignment: .trailing) {
+          dismissButton
+            .controlSize(.small)
+            .padding(.trailing, .spacingXS)
+        }
+    }
+  }
+
+  /// Without room to wrap the message beside the close button, the button goes under a message that does not fit there
+  /// in one line, and a banner taller than the screen scrolls.
+  private var narrowBanner: some View {
+    ViewThatFits(in: .horizontal) {
+      HStack(spacing: .spacingXXS) {
+        items
+      }
+      VStack(spacing: .spacingXXS) {
+        items
+      }
+    }
+    .padding(.vertical, .spacingXXS)
+    .scenePadding(.horizontal)
+    .frame(maxWidth: .infinity, minHeight: minHeight)
+  }
+
+  @ViewBuilder
+  private var items: some View {
+    message
+      .frame(maxWidth: .infinity)
+    dismissButton
+      .controlSize(.regular)
+      .frame(idealWidth: .controlSizeS, idealHeight: .controlSizeS)
+      .fixedSize()
+  }
+
+  private var isNarrow: Bool {
+    #if os(watchOS)
+    true
+    #else
+    dynamicTypeSize.isAccessibilitySize
+    #endif
+  }
+
+  private var minHeight: CGFloat {
+    isDismissible ? .controlSizeL : .controlSizeM
   }
 }
 
