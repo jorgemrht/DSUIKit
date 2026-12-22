@@ -28,6 +28,7 @@ struct CardContentTests {
     #expect(border == separator)
   }
 
+  /// It has no text: the edges of a glyph can differ by one level between two renders of the same view.
   private struct Content: View {
     var body: some View {
       HStack(spacing: 0) {
@@ -35,7 +36,7 @@ struct CardContentTests {
         Rectangle().fill(.fill)
         Rectangle().fill(.dsSeparator)
         Rectangle().fill(.dsFill)
-        Button {} label: { Text(verbatim: "Button") }
+        Button {} label: { Color.clear.frame(width: .iconSizeL, height: .iconSizeS) }
           .buttonStyle(.bordered)
       }
       .padding(.spacingXXS)
