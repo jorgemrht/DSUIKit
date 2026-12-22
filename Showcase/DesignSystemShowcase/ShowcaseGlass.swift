@@ -16,7 +16,7 @@ struct GlassShowcase: View {
   }
 }
 
-extension LinearGradient {
+private extension LinearGradient {
   static var showcaseGlassBackdrop: Self {
     Self(
       colors: [.dsInfoBackground, .dsSuccessBackground, .dsWarningBackground],

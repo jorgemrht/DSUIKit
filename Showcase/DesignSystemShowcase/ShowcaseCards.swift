@@ -24,22 +24,6 @@ struct CardsShowcase: View {
       card(.cardsTitleBordered).dsCard(.bordered)
     }
 
-    ShowcaseGroup(title: .cardsGroupGlass) {
-      VStack(spacing: .spacingS) {
-        card(.cardsTitleGlass).dsCard(.glass)
-        card(.cardsTitleGlassBorder).dsCard(.glass, showsBorder: true)
-        Button {} label: {
-          card(.cardsTitleGlassInteractive).dsCard(.glass, isInteractive: true)
-        }
-        .buttonStyle(.plain)
-      }
-      .padding(.spacingS)
-      .background(
-        LinearGradient.showcaseGlassBackdrop,
-        in: .rect(cornerRadius: .cornerRadiusXL)
-      )
-    }
-
     ShowcaseGroup(title: .cardsGroupButton) {
       VStack(spacing: .spacingS) {
         Button {} label: {
@@ -50,7 +34,7 @@ struct CardsShowcase: View {
         Button {} label: {
           card(.cardsTitleButton)
         }
-        .buttonStyle(.dsCard(.glass, showsBorder: true))
+        .buttonStyle(.dsCard(.elevated, showsBorder: true))
 
         Button {} label: {
           card(.cardsTitleButton)

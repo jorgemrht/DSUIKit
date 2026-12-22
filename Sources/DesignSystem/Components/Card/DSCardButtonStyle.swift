@@ -20,33 +20,29 @@ public struct DSCardButtonStyle: PrimitiveButtonStyle {
     #endif
   }
 
-  static func opacity(isEnabled: Bool, isPressed: Bool, isGlass: Bool) -> Double {
+  static func opacity(isEnabled: Bool, isPressed: Bool) -> Double {
     guard isEnabled else { return .opacityDisabledControl }
-    return isPressed && !isGlass ? .opacityPressedContent : 1
+    return isPressed ? .opacityPressedContent : 1
   }
 }
 
 #if !os(tvOS)
 private struct DSCardSurfaceButtonStyle: ButtonStyle {
   @Environment(\.isEnabled) private var isEnabled
-  @Environment(\.dsCardVariant) private var inheritedVariant
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
 
   let card: DSCardButtonStyle
 
   func makeBody(configuration: Configuration) -> some View {
-    let isGlass = (card.variant ?? inheritedVariant) == .glass
-
     configuration.label
       .dsCard(
         card.variant,
         cornerStyle: card.cornerStyle,
         padding: card.padding,
         appearance: card.appearance,
-        showsBorder: card.showsBorder,
-        isInteractive: true
+        showsBorder: card.showsBorder
       )
-      .opacity(DSCardButtonStyle.opacity(isEnabled: isEnabled, isPressed: configuration.isPressed, isGlass: isGlass))
+      .opacity(DSCardButtonStyle.opacity(isEnabled: isEnabled, isPressed: configuration.isPressed))
       .contentShape(.rect)
       #if os(visionOS)
       .dsFocusEffect(DSCornerStyle.resolved(card.cornerStyle, inherited: inheritedCornerStyle, default: .card).shape)

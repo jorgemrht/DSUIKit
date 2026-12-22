@@ -131,7 +131,7 @@ Validation rules come from the app. The library runs them and shows the result u
 
 | Component | What it is | Options |
 | --- | --- | --- |
-| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered, glass on Apple's Liquid Glass), corner style, padding, appearance, 1 pt border, interactive glass (no effect on visionOS) |
+| `dsCard`, `dsCardVariant`, `dsCardAppearance` | Surface that clips its content | variant (filled, elevated, bordered), corner style, padding, appearance, 1 pt border |
 | `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, vertical alignment (first line by default), icon tint or status |
 | `dsFigure`, `dsCardHeader` (`labeledContentStyle`) | A large value with its caption; the header line of a card | system symbol on `dsFigure` |
 | `DSWelcomeView`, `DSFeatureRow` | Welcome or What's New screen | header, features, message, actions |

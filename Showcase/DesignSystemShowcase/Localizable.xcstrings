@@ -1117,24 +1117,6 @@
         }
       }
     },
-    "cards.group.glass" : {
-      "comment" : "Header of the glass card samples.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glass"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cristal"
-          }
-        }
-      }
-    },
     "cards.group.groupedAppearance" : {
       "comment" : "Header of a group of samples on the Cards page.",
       "extractionState" : "manual",
@@ -1365,60 +1347,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tarjeta de esquinas fijas"
-          }
-        }
-      }
-    },
-    "cards.title.glass" : {
-      "comment" : "Title of the glass card sample.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glass card"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarjeta de cristal"
-          }
-        }
-      }
-    },
-    "cards.title.glassBorder" : {
-      "comment" : "Title of the glass card with a border.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glass with border"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cristal con borde"
-          }
-        }
-      }
-    },
-    "cards.title.glassInteractive" : {
-      "comment" : "Title of the interactive glass card sample.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interactive glass (a button)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cristal interactivo (un botón)"
           }
         }
       }

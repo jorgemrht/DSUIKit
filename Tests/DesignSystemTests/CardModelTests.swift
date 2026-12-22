@@ -13,7 +13,7 @@ struct CardModelTests {
   private let defaultAppearance = DSCardAppearance.default
 
   @Test func `variants list every case`() {
-    #expect(DSCardVariant.allCases == [.filled, .elevated, .bordered, .glass])
+    #expect(DSCardVariant.allCases == [.filled, .elevated, .bordered])
   }
 
   @Test(arguments: [
@@ -35,10 +35,6 @@ struct CardModelTests {
   @Test(arguments: DSCardVariant.allCases)
   func `a card shows the border when asked`(variant: DSCardVariant) {
     #expect(defaultAppearance.borderColor(for: variant, showsBorder: true).map(described) == "dsSeparator")
-  }
-
-  @Test func `a glass card has no shadow`() {
-    #expect(defaultAppearance.shadow(for: .glass) == nil)
   }
 
   @Test func `the raised shadow is the loading card shadow`() {
@@ -71,15 +67,9 @@ struct CardModelTests {
     #expect(described(DSCardAppearance.grouped.filledContainer) == "dsGroupedBackground.secondary")
   }
 
-  @Test(arguments: [DSCardVariant.filled, .elevated, .bordered])
-  func `a tinted card paints the surface of every opaque variant`(variant: DSCardVariant) {
+  @Test(arguments: DSCardVariant.allCases)
+  func `a tinted card paints the surface of every variant`(variant: DSCardVariant) {
     #expect(described(DSCardAppearance.tinted(.dsInfo).containerColor(for: variant)) == "dsInfo")
-  }
-
-  @Test func `only a tinted appearance tints glass`() {
-    #expect(DSCardAppearance.default.glassTint == nil)
-    #expect(DSCardAppearance.grouped.glassTint == nil)
-    #expect(DSCardAppearance.tinted(.dsInfo).glassTint.map(described) == "dsInfo")
   }
 
   @Test func `an appearance that sets one color keeps the default for the others`() {

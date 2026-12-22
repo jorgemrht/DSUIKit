@@ -4,7 +4,6 @@ public enum DSCardVariant: Sendable, CaseIterable {
   case filled
   case elevated
   case bordered
-  case glass
 }
 
 public struct DSCardAppearance: Sendable {
@@ -12,7 +11,6 @@ public struct DSCardAppearance: Sendable {
   public let container: DSAppearanceColor
   public let border: DSAppearanceColor
   public let shadow: DSShadow
-  private(set) var glassTint: DSAppearanceColor?
 
   public init(
     filledContainer: some ShapeStyle = DSBackgroundShapeStyle.dsBackground.secondary,
@@ -30,9 +28,7 @@ public struct DSCardAppearance: Sendable {
   public static let grouped = Self(filledContainer: DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary)
 
   public static func tinted(_ color: some ShapeStyle) -> Self {
-    var appearance = Self(filledContainer: color, container: color)
-    appearance.glassTint = DSAppearanceColor(color)
-    return appearance
+    Self(filledContainer: color, container: color)
   }
 
   func containerColor(for variant: DSCardVariant) -> DSAppearanceColor {

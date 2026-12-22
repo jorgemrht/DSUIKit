@@ -66,7 +66,7 @@ Every entry compares with 2.2.0.
 
 **Content and layout**
 
-- `dsCard` with the variants `filled`, `elevated`, `bordered` and `glass`, `DSCardAppearance` (`default`, `grouped`, `tinted(_:)`), a border and interactive glass; `dsCardVariant(_:)` and `dsCardAppearance(_:)` for a container.
+- `dsCard` with the variants `filled`, `elevated` and `bordered`, `DSCardAppearance` (`default`, `grouped`, `tinted(_:)`) and a border; `dsCardVariant(_:)` and `dsCardAppearance(_:)` for a container.
 - `.labelStyle(.ds)`, with icon edge, spacing, alignment, icon tint and `.ds(status:)`. The icon stays on the first line by default; pass `.center` when it stands for the whole text and `.top` when it is larger than the text.
 - `.labeledContentStyle(.dsFigure)`, a large value with its caption, and `.dsCardHeader`.
 - `DSWelcomeView` and `DSFeatureRow`.
