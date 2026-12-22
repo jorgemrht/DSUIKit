@@ -1,6 +1,9 @@
 import SwiftUI
 
 public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
+  /// With less room than this above fixed buttons, they scroll with the rest.
+  @ScaledMetric private var minimumScrollHeight = 120
+
   private let title: LocalizedStringResource
   private let message: LocalizedStringResource?
   private let header: Header
@@ -22,14 +25,46 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
   }
 
   public var body: some View {
-    VStack(spacing: .spacingM) {
-      ViewThatFits(in: .vertical) {
-        information
+    ViewThatFits(in: .vertical) {
+      page
+      #if !os(watchOS)
+      VStack(spacing: .spacingM) {
         ScrollView {
           information
         }
+        .frame(minHeight: minimumScrollHeight, idealHeight: minimumScrollHeight)
+        buttons
       }
+      .padding(.spacingXL)
+      #endif
+      ScrollView {
+        page
+      }
+    }
+    .frame(maxWidth: 480)
+    .dsKeepsClearOfFold()
+  }
 
+  private var page: some View {
+    VStack(spacing: .spacingM) {
+      information
+      buttons
+    }
+    #if os(watchOS)
+    .scenePadding(.horizontal)
+    #else
+    .padding(.spacingXL)
+    #endif
+  }
+
+  private var buttons: some View {
+    Group {
+      #if os(watchOS)
+      VStack(spacing: .spacingXS) {
+        actions
+      }
+      .buttonSizing(.flexible)
+      #else
       ViewThatFits(in: .horizontal) {
         HStack(spacing: .spacingXS) {
           actions
@@ -38,11 +73,18 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
           actions
         }
       }
-      .controlSize(.large)
+      #endif
     }
-    .padding(.spacingXL)
-    .frame(maxWidth: 480)
-    .dsKeepsClearOfFold()
+    .controlSize(.large)
+    .fixedSize(horizontal: false, vertical: true)
+  }
+
+  private var titleFont: Font {
+    #if os(watchOS)
+    .title3
+    #else
+    .largeTitle
+    #endif
   }
 
   private var information: some View {
@@ -50,7 +92,7 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
       VStack(spacing: .spacingXS) {
         header
         Text(title)
-          .font(.largeTitle.bold())
+          .font(titleFont.bold())
           .multilineTextAlignment(.center)
           .fixedSize(horizontal: false, vertical: true)
           .accessibilityAddTraits(.isHeader)

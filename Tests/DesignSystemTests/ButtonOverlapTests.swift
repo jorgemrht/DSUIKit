@@ -69,6 +69,33 @@ struct ButtonOverlapTests {
     #endif
   }
 
+  @Test(arguments: screens, [CGFloat(20), 400])
+  func `the buttons of a welcome screen come after its features`(screen: CGSize, featureHeight: CGFloat) throws {
+    let frames = try frames(in: screen) { log in
+      DSWelcomeView(title: "Title") {
+        Color.clear.frame(width: 20, height: 20).logsFrame("header", in: log)
+      } features: {
+        Color.clear.frame(height: featureHeight).logsFrame("features", in: log)
+      } actions: {
+        Button {} label: { Text(verbatim: "Not now") }.logsFrame("first button", in: log)
+        Button {} label: { Text(verbatim: "Continue") }.logsFrame("last button", in: log)
+      }
+    }
+    let header = try #require(frames["header"])
+    let features = try #require(frames["features"])
+    let first = try #require(frames["first button"])
+    let last = try #require(frames["last button"])
+
+    #expect(header.minY >= 0)
+    #expect(header.maxY <= features.minY)
+    #expect(features.height == featureHeight)
+    #expect(features.maxY <= first.minY)
+    #if os(watchOS)
+    #expect(first.maxY <= last.minY)
+    #expect(first.width >= Self.fullWidth && last.width >= Self.fullWidth)
+    #endif
+  }
+
   private func frames(in screen: CGSize, @ViewBuilder content: (FrameLog) -> some View) throws -> [String: CGRect] {
     let log = FrameLog()
     let renderer = ImageRenderer(content: content(log)
