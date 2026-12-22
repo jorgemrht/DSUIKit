@@ -156,6 +156,23 @@ struct LibraryColorCase: CustomTestStringConvertible {
     )
   ]
 
+  /// The watch is always dark, so its light value is the dark one.
+  var platformLight: String {
+    #if os(watchOS)
+    dark
+    #else
+    light
+    #endif
+  }
+
+  var platformOpacity: Float {
+    #if os(watchOS)
+    darkOpacity
+    #else
+    opacity
+    #endif
+  }
+
   var platformDark: String {
     #if os(macOS)
     mac?.dark ?? dark

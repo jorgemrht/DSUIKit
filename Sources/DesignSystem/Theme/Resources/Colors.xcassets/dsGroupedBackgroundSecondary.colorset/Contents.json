@@ -139,6 +139,18 @@
           "alpha": "1.000"
         }
       }
+    },
+    {
+      "idiom": "watch",
+      "color": {
+        "color-space": "srgb",
+        "components": {
+          "red": "0x1C",
+          "green": "0x1C",
+          "blue": "0x1E",
+          "alpha": "1.000"
+        }
+      }
     }
   ],
   "info": {

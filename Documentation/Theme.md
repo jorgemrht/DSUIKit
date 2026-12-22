@@ -159,6 +159,8 @@ On macOS the two grouped backgrounds are dark gray in Dark Mode instead of black
 | `.dsGroupedBackground` | #1E1E1E | #1E1E1E |
 | `.dsGroupedBackground.secondary` | #2C2C2E | #363638 |
 
+watchOS has no light appearance, so there each of the package's own values is the dark one of the first table, or its dark Increase Contrast one, whatever the color scheme.
+
 The prominent label turns black in Dark Mode with Increase Contrast, as the Human Interface Guidelines show for the label of the Done button, because the system colors get lighter there: white on the accent of Increase Contrast in Dark Mode, #85CAFF, measured 1.77:1 in the iOS 27.2 simulator, and black on it 11.89:1.
 
 The accent starts as `Color.accentColor`, the AccentColor of the app's asset catalog. `tint(_:)` does not change it: set `accent` in the theme, and `dsTheme(_:)` also applies it as the `tint` of the system's controls. Because the tint is only applied when there is an `accent`, swapping at runtime between a theme that sets it and one that does not rebuilds the views below `dsTheme(_:)`: keep the state that must survive, such as the navigation selection, above it. On macOS the accent color the person picks in System Settings replaces it, unless they pick Multicolor. With the default theme the three accents are the same color, until the app sets them.
@@ -224,7 +226,7 @@ At level 3, remember that Apple's background styles adapt to their context on th
 
 ## Contrast
 
-Give every color you set four values: light, dark, and an Increase Contrast version of each, as the Human Interface Guidelines ask for custom colors. An asset catalog color set holds all four. Apple's styles already adapt.
+Give every color you set four values: light, dark, and an Increase Contrast version of each, as the Human Interface Guidelines ask for custom colors. An asset catalog color set holds all four. For watchOS it keeps only one, the light one unless the set has a value for Apple Watch: give it the dark color there. Apple's styles already adapt.
 
 The Accessibility guidelines give the minimums Accessibility Inspector checks: 4.5:1 for text up to 17 pt, and 3:1 for text of 18 pt or bold. The Dark Mode guidelines ask, for custom foreground and background colors, to strive for 7:1, especially in small text.
 

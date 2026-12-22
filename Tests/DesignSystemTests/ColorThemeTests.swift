@@ -122,20 +122,13 @@ struct ColorThemeTests {
   func `a role without a swiftui equivalent starts with the library color`(scenario: LibraryColorCase) throws {
     let color = try #require(defaultTheme.color(for: scenario.role))
     #expect(defaultTheme.themeStyle(for: scenario.role) == nil)
-    #expect(try isClose(rgba(color, in: .light), hex(scenario.light, opacity: scenario.opacity)))
+    #expect(try isClose(rgba(color, in: .light), hex(scenario.platformLight, opacity: scenario.platformOpacity)))
     #expect(try isClose(rgba(color, in: .dark), hex(scenario.platformDark, opacity: scenario.darkOpacity)))
   }
 
   @Test(arguments: LibraryColorCase.all)
   func `each library color has four appearances on every idiom it declares`(scenario: LibraryColorCase) throws {
-    let url = URL(filePath: #filePath)
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-      .deletingLastPathComponent()
-      .appending(path: "Sources/DesignSystem/Theme/Resources/Colors.xcassets/\(scenario.asset).colorset/Contents.json")
-    let data = try Data(contentsOf: url)
-    let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
-    let entries = try #require(json["colors"] as? [[String: Any]])
+    let entries = try catalogEntries(of: scenario.asset)
     let pairs = try entries.map { try (catalogKey($0), hexValue($0)) }
     let byAppearance = Dictionary(pairs) { first, _ in first }
     #expect(byAppearance.count == entries.count)
@@ -143,7 +136,8 @@ struct ColorThemeTests {
       "universal:": scenario.light,
       "universal:dark": scenario.dark,
       "universal:high": scenario.increasedLight,
-      "universal:dark+high": scenario.increasedDark
+      "universal:dark+high": scenario.increasedDark,
+      "watch:": scenario.dark
     ]
     if let mac = scenario.mac {
       expected["mac:"] = scenario.light
@@ -153,6 +147,28 @@ struct ColorThemeTests {
     }
     #expect(byAppearance == expected)
   }
+
+  /// For watchOS the catalog keeps one value of each color set, and without a watch one it is the light one. `swift test`
+  /// runs on macOS, so this reads the catalog instead of the color the watch draws.
+  @Test(arguments: LibraryColorCase.all)
+  func `each library color has its dark value on the watch`(scenario: LibraryColorCase) throws {
+    let entries = try catalogEntries(of: scenario.asset)
+    let watch = try #require(entries.first { try catalogKey($0) == "watch:" })
+    let dark = try #require(entries.first { try catalogKey($0) == "universal:dark" })
+    #expect(watch["color"] as? NSDictionary == dark["color"] as? NSDictionary)
+  }
+
+  #if os(watchOS)
+  @Test(arguments: LibraryColorCase.all)
+  func `each library color takes its dark increase contrast value on the watch`(scenario: LibraryColorCase) throws {
+    let color = try #require(defaultTheme.color(for: scenario.role))
+    var environment = EnvironmentValues()
+    environment._colorSchemeContrast = .increased
+    let resolved = color.resolve(in: environment)
+    let components = [resolved.red, resolved.green, resolved.blue, resolved.opacity]
+    #expect(try isClose(components, hex(scenario.increasedDark, opacity: scenario.darkOpacity)))
+  }
+  #endif
 
   @Test(arguments: [
     (DSColorFamily.accent, DSLibraryColor.accent),
@@ -304,6 +320,17 @@ private func hex(_ value: String, opacity: Float) throws -> [Float] {
     Float(number & 0xFF) / 255,
     opacity
   ]
+}
+
+private func catalogEntries(of asset: String) throws -> [[String: Any]] {
+  let url = URL(filePath: #filePath)
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+    .deletingLastPathComponent()
+    .appending(path: "Sources/DesignSystem/Theme/Resources/Colors.xcassets/\(asset).colorset/Contents.json")
+  let data = try Data(contentsOf: url)
+  let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+  return try #require(json["colors"] as? [[String: Any]])
 }
 
 private func catalogKey(_ entry: [String: Any]) throws -> String {

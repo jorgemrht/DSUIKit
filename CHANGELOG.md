@@ -37,6 +37,7 @@ Every entry compares with 2.2.0.
 
 - The 29 Material 3 roles and their `Color` names (`dsPrimary`, `dsOnSurface`, …) are replaced by 51 roles named like Apple's iOS 27 UI Kit (`.dsLabel`, `.dsBackground`, `.dsFill`, `.dsSeparator` and their levels, and the families `.dsAccent` to `.dsInfo`).
 - Every role of `DSColorTheme` is optional; a role the app leaves out keeps Apple's value.
+- On watchOS, which is always dark, the default colors take their dark values; 2.2.0 drew the light ones.
 - `designSystemTheme(_:)` is `dsTheme(_:)`.
 
 **Other**
