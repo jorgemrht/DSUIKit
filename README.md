@@ -80,7 +80,7 @@ Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, foc
 | `DSTextArea` | Multi-line input: a vertical `TextField` in Apple's `.bordered` style; not on tvOS or watchOS | prompt, minimum lines, maximum length, character count, state, corner style (shows on macOS only), appearance |
 | `dsSwitch`, `dsCheckbox` | Apple's `.switch`, and `.checkbox` on macOS, with the theme's tint; the other platforms have no checkbox, so the package makes one with SF Symbols; it shows the on, off and mixed states | tint |
 
-Field state is `normal` or `error`; the system draws the focus. On tvOS, where Apple's `.bordered` draws nothing, the `bordered` variant uses `.automatic`; Apple gives every field a background there, so the three variants look the same. The corner style of a field is Apple's `textInputBorderShape(_:)`, which only macOS draws: a capsule or the system's rounded rectangle, which takes no radius, so `fixed` and `concentric` look the same. On the other platforms the system chooses the shape. On macOS, Return submits a `DSTextArea` and Option-Return adds a line, as in any native text field.
+Field state is `normal` or `error`; the system draws the focus. On tvOS and watchOS, where Apple's `.bordered` draws nothing, the `bordered` variant uses `.automatic`; Apple gives every field a background there, so the three variants look the same. The corner style of a field is Apple's `textInputBorderShape(_:)`, which only macOS draws: a capsule or the system's rounded rectangle, which takes no radius, so `fixed` and `concentric` look the same. On the other platforms the system chooses the shape. On macOS, Return submits a `DSTextArea` and Option-Return adds a line, as in any native text field.
 
 ### Forms
 

@@ -11,8 +11,8 @@ struct TextFieldsShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      #if os(tvOS)
-      ShowcaseCaption(.textFieldsVariantsOnTV)
+      #if os(tvOS) || os(watchOS)
+      ShowcaseCaption(.textFieldsVariantsAlike)
       #endif
 
       ShowcaseGroup(title: .textFieldsGroupPlain) {
@@ -59,7 +59,7 @@ struct TextFieldsShowcase: View {
 
       appearances
 
-      #if !os(tvOS)
+      #if !os(tvOS) && !os(watchOS)
       ShowcaseGroup(title: .textFieldsGroupInheritedVariant) {
         VStack(alignment: .leading, spacing: .spacingS) {
           TextField(.textFieldsName, text: text(.inheritedName))
@@ -217,9 +217,9 @@ private enum TextFieldStateOption: CaseIterable, Identifiable {
 }
 
 private extension DSTextFieldVariant {
-  /// Apple draws the variants alike on tvOS.
+  /// Apple draws the variants alike on tvOS and watchOS.
   static var samples: [Self] {
-    #if os(tvOS)
+    #if os(tvOS) || os(watchOS)
     [.automatic]
     #else
     allCases

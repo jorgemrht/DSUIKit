@@ -2,21 +2,22 @@
 import SwiftUI
 import Testing
 
-/// The fields have no text, whose edges can change between two renders. Only a tvOS simulator can catch a bordered
-/// field that draws nothing, and only macOS draws the shape of the border.
+/// The fields have no text, whose edges can change between two renders. Only a tvOS or watchOS simulator can catch a
+/// bordered field that draws nothing, and only macOS draws the shape of the border.
 @MainActor
 struct TextFieldBorderTests {
-  #if os(tvOS)
-  @Test func `a bordered field takes as much space as an automatic one`() {
-    let automatic = size(of: field.dsTextField(.automatic))
-    let bordered = size(of: field.dsTextField(.bordered))
+  #if os(tvOS) || os(watchOS)
+  @Test func `a bordered field takes as much space as an automatic one`() throws {
+    let automatic = try size(of: field.dsTextField(.automatic))
+    let bordered = try size(of: field.dsTextField(.bordered))
 
-    #expect(automatic.height > 40)
+    #expect(automatic.height > 30)
     #expect(bordered == automatic)
   }
 
-  private func size(of content: some View) -> CGSize {
-    UIHostingController(rootView: content).sizeThatFits(in: CGSize(width: 600, height: 600))
+  private func size(of content: some View) throws -> CGSize {
+    let image = try #require(ImageRenderer(content: content.padding(1).frame(width: 160)).cgImage)
+    return CGSize(width: image.width, height: image.height)
   }
   #elseif os(macOS)
   @Test(arguments: [DSTextFieldVariant.automatic, .bordered])

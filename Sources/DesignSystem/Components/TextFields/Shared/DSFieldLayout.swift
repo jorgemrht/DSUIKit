@@ -57,8 +57,8 @@ struct DSNativeTextFieldStyle: ViewModifier {
     case .plain:
       content.textFieldStyle(.plain)
     case .bordered:
-      #if os(tvOS)
-      // Apple's `.bordered` draws nothing on tvOS 27, not even the text.
+      #if os(tvOS) || os(watchOS)
+      // Apple's `.bordered` draws nothing on tvOS 27 and watchOS 27, not even the text.
       content.textFieldStyle(.automatic)
       #else
       content.textFieldStyle(.bordered)

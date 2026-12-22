@@ -7189,20 +7189,20 @@
         }
       }
     },
-    "textFields.variantsOnTV" : {
-      "comment" : "Note at the top of the Text fields page on tvOS. A variant is one of the text field styles: automatic, plain or bordered.",
+    "textFields.variantsAlike" : {
+      "comment" : "Note at the top of the Text fields page on tvOS and watchOS. A variant is one of the text field styles: automatic, plain or bordered.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On tvOS, Apple draws every variant the same way."
+            "value" : "On this platform, Apple draws every variant the same way."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En tvOS, Apple dibuja igual todas las variantes."
+            "value" : "En esta plataforma, Apple dibuja igual todas las variantes."
           }
         }
       }

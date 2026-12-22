@@ -3,7 +3,8 @@ import SwiftUI
 public enum DSTextFieldVariant: Sendable, CaseIterable {
   case automatic
   case plain
-  /// Apple's `.bordered`. On tvOS, where Apple's draws nothing, it is `.automatic`, which already has a background.
+  /// Apple's `.bordered`. On tvOS and watchOS, where Apple's draws nothing, it is `.automatic`, which already has a
+  /// background.
   case bordered
 }
 
