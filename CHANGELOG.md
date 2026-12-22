@@ -62,7 +62,7 @@ Every entry compares with 2.2.0.
 
 - `dsForm`, `dsField`, `dsValidated`, `dsFieldMessage`, `DSValidator`, `DSValidation`, `DSFormValidation`, and `DSFormStyle` (`.ds`), Apple's grouped form. When Return is blocked by an invalid value, VoiceOver reads the message; on the last field, Return moves the focus to the first invalid field instead of submitting.
 - `DSFormValidation.allValid(in:)`: true only when every field in the list has a valid result, so a form nobody has touched is not valid.
-- `dsSwitch` and `dsCheckbox` (Apple's `.checkbox` on macOS; the other platforms have none, so the package draws it).
+- `dsSwitch` and `dsCheckbox` (Apple's `.checkbox` on macOS; the other platforms have none, so the package makes it with SF Symbols). The checkbox shows the mixed state of a `Toggle(sources:isOn:)`.
 - `dsCircular` and `dsLinear`.
 
 **Content and layout**

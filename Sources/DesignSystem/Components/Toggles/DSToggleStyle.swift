@@ -22,7 +22,11 @@ public struct DSToggleStyle: ToggleStyle {
       } label: {
         configuration.label
       }
-      .buttonStyle(DSCheckboxButtonStyle(isOn: configuration.isOn, tint: tint, mark: mark))
+      .buttonStyle(DSCheckboxButtonStyle(
+        state: DSCheckboxState(isOn: configuration.isOn, isMixed: configuration.isMixed),
+        tint: tint,
+        mark: mark
+      ))
       .accessibilityAddTraits(.isToggle)
       #endif
     }
@@ -56,12 +60,15 @@ public extension ToggleStyle where Self == DSToggleStyle {
 #Preview("Toggles") {
   @Previewable @State var isOn = true
   @Previewable @State var isChecked = false
+  @Previewable @State var channels = [true, false]
 
   DSThemePreview {
     VStack(alignment: .leading, spacing: .spacingS) {
       Toggle(isOn: $isOn) { Text(verbatim: "Notifications") }
         .toggleStyle(.dsSwitch)
       Toggle(isOn: $isChecked) { Text(verbatim: "Accept the terms") }
+        .toggleStyle(.dsCheckbox)
+      Toggle(sources: $channels, isOn: \.self) { Text(verbatim: "All notifications") }
         .toggleStyle(.dsCheckbox)
       Toggle(isOn: .constant(true)) { Text(verbatim: "Disabled") }
         .toggleStyle(.dsSwitch)

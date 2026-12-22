@@ -7819,6 +7819,24 @@
         }
       }
     },
+    "toggles.allChannels" : {
+      "comment" : "Sample checkbox that turns every notification channel on or off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All notifications"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las notificaciones"
+          }
+        }
+      }
+    },
     "toggles.animationCaption" : {
       "comment" : "Explains the dsAnimation sample.",
       "extractionState" : "manual",
@@ -7833,6 +7851,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La barra se mueve con una animación de Apple, y sin ella cuando Reducir movimiento está activado. El círculo aparece con un fundido, suave cuando Reducir movimiento está activado."
+          }
+        }
+      }
+    },
+    "toggles.email" : {
+      "comment" : "Sample checkbox for email notifications, below the one for all of them.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo"
           }
         }
       }
@@ -7891,6 +7927,24 @@
         }
       }
     },
+    "toggles.group.checkboxMixed" : {
+      "comment" : "Header of the samples of a checkbox in the mixed state.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkbox · mixed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Casilla · mixta"
+          }
+        }
+      }
+    },
     "toggles.group.switch" : {
       "comment" : "Header of the switch samples.",
       "extractionState" : "manual",
@@ -7941,6 +7995,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinte"
+          }
+        }
+      }
+    },
+    "toggles.messages" : {
+      "comment" : "Sample checkbox for message notifications, below the one for all of them.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensajes"
+          }
+        }
+      }
+    },
+    "toggles.mixed" : {
+      "comment" : "Label of a control in the mixed state.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mixto"
+          }
+        }
+      }
+    },
+    "toggles.mixedCaption" : {
+      "comment" : "Explains when the checkbox above a group shows the mixed state.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first checkbox is mixed while the ones below it differ. Selecting it turns them all on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La primera casilla queda mixta mientras las de abajo no coinciden. Al seleccionarla se activan todas."
           }
         }
       }

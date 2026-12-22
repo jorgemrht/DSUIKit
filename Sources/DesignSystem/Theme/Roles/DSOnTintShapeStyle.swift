@@ -9,8 +9,16 @@ struct DSOnTintShapeStyle: ShapeStyle {
     color = DSAppearanceColor(tint).color
   }
 
-  func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+  /// Whether the theme sets this color for the tint's family, or the tint is a color of the app's own.
+  func isSet(in colors: DSColorTheme) -> Bool {
     if let family {
+      return colors.colors(of: family).prominentLabel != nil
+    }
+    return color != nil
+  }
+
+  func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+    if let family, isSet(in: environment.dsTheme.colors) {
       return DSColorFamilyShapeStyle(family: family, member: .prominentLabel).resolve(in: environment)
     }
     guard let color else {

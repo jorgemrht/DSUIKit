@@ -6,6 +6,8 @@ struct TogglesShowcase: View {
   @State private var airplane = false
   @State private var terms = true
   @State private var newsletter = false
+  @State private var channels = [NotificationChannel(title: .togglesEmail, isOn: true), .init(title: .togglesMessages)]
+  @State private var disabledChannels = [true, false]
   @State private var tintedSwitch = true
   @State private var tintedCheckbox = true
   @State private var isMoved = false
@@ -35,11 +37,25 @@ struct TogglesShowcase: View {
           .toggleStyle(.dsCheckbox)
       }
 
+      ShowcaseGroup(title: .togglesGroupCheckboxMixed) {
+        ShowcaseCaption(.togglesMixedCaption)
+        Toggle(sources: $channels, isOn: \.isOn) { Text(.togglesAllChannels) }
+          .toggleStyle(.dsCheckbox)
+        ForEach($channels) { $channel in
+          Toggle(isOn: $channel.isOn) { Text(channel.title) }
+            .toggleStyle(.dsCheckbox)
+        }
+        .padding(.leading, .spacingM)
+      }
+
       ShowcaseGroup(title: .togglesGroupCheckboxDisabled) {
         Toggle(isOn: .constant(true)) { Text(.togglesOn) }
           .toggleStyle(.dsCheckbox)
           .disabled(true)
         Toggle(isOn: .constant(false)) { Text(.togglesOff) }
+          .toggleStyle(.dsCheckbox)
+          .disabled(true)
+        Toggle(sources: $disabledChannels, isOn: \.self) { Text(.togglesMixed) }
           .toggleStyle(.dsCheckbox)
           .disabled(true)
       }
@@ -70,4 +86,10 @@ struct TogglesShowcase: View {
       }
     }
   }
+}
+
+private struct NotificationChannel: Identifiable {
+  let id = UUID()
+  let title: LocalizedStringResource
+  var isOn = false
 }
