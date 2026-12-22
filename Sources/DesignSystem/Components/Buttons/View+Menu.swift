@@ -15,12 +15,12 @@ private struct DSMenuModifier: ViewModifier {
   let tint: DSTint?
 
   func body(content: Content) -> some View {
-    let resolvedTint = DSTint.resolved(tint, role: nil)
+    let resolvedTint = DSTint.resolved(tint, role: nil, kind: kind)
 
     kind.styled(content.menuStyle(.button))
-      .tint(resolvedTint.style)
+      .tint(resolvedTint?.style)
       .buttonBorderShape(inheritedCornerStyle?.buttonBorderShape ?? .automatic)
-      .modifier(DSEnabledForeground(color: theme.colors.prominentLabel(on: resolvedTint.family, kind)))
+      .modifier(DSEnabledForeground(color: resolvedTint?.label(role: nil, kind: kind, in: theme.colors)))
   }
 }
 

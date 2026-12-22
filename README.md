@@ -69,7 +69,7 @@ Every name uses the `DS` or `ds` prefix. Styles apply with the matching SwiftUI 
 | `dsCard` (`buttonStyle`) | A card that is a button; Apple's `.card` on tvOS | variant, corner style, padding, appearance, border |
 | `DSGlassButtonGroup` | Groups glass buttons so they merge and morph | spacing |
 
-Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, focus and hover are the system's on each platform: set them with `controlSize` and `buttonSizing`. On visionOS, where buttons are already glass, the glass styles use `.bordered` and `.borderedProminent`, and `DSGlassButtonGroup` is not available.
+Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, focus and hover are the system's on each platform: set them with `controlSize` and `buttonSizing`. On visionOS, where buttons are already glass, the glass styles use `.bordered` and `.borderedProminent`, and `DSGlassButtonGroup` is not available. Apple draws those two the same there and fills both with the tint, so only the primary and prominent styles take the accent on their own: the others keep the system's material, or the soft error background when they are destructive, unless you pass a tint.
 
 ### Inputs
 

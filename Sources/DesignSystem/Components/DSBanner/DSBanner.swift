@@ -50,7 +50,12 @@ public struct DSBanner: View {
 
   private func dismissButton(_ action: @escaping @MainActor () -> Void) -> some View {
     Button(role: .close, action: action)
+      #if os(visionOS)
+      .buttonStyle(.dsGlassIcon)
+      .foregroundStyle(variant.foreground)
+      #else
       .buttonStyle(.dsGlassIcon(tint: variant.foreground))
+      #endif
       .controlSize(.small)
   }
 }

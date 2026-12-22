@@ -49,7 +49,8 @@ struct ButtonStyleTests {
   func `the caller's tint wins over the destructive role`(scenario: TintCase) {
     let explicit = scenario.tint.flatMap { DSTint(DSColorFamilyShapeStyle(family: $0, member: .base)) }
 
-    #expect(DSTint.resolved(explicit, role: scenario.role).family == scenario.expected)
+    let resolved = DSTint.resolved(explicit, role: scenario.role, kind: .prominent)
+    #expect(resolved?.family == scenario.expected)
   }
 
   @Test func `only a tint the caller passes counts as explicit`() {

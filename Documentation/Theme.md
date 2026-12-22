@@ -234,6 +234,8 @@ Some of Apple's defaults sit below those figures in some appearances, and the pa
 
 A `.prominentLabel` the theme sets is drawn on the prominent buttons and menus of its family, on the accent ones when no tint is passed, and on the error ones for a destructive role. A button tinted with a plain color keeps the system's label.
 
+On visionOS the system fills every button that has a border with its tint and draws a destructive label in red over it, so a red button would hide its own label. There a `.prominentLabel` the theme sets is also drawn on a secondary button or menu you tint, and a destructive button whose fill has none draws its label in black or white, whichever contrasts more.
+
 - White on the blue and red system colors is about 3.5:1 with Apple's own values: 3.52:1 on blue #0088FF and 3.57:1 on red #FF383C in light, 3.23:1 and 3.43:1 on #0091FF and #FF4245 in dark (the values of the Color guidelines' table, WCAG 2 formula). That meets the Accessibility guidelines' 3:1 for bold text and text of 18 pt or more, which is what a button title is, not the 4.5:1 for regular body text. With Increase Contrast the system values reach 4.57:1 and 4.56:1 in light; in dark they get lighter and the prominent label turns black.
 - System controls apply their own extra contrast to a tint when Increase Contrast is on, as the Color guidelines describe for system colors: a picker tinted with the custom example theme's accent #E12E11 draws #B4250E in light with Increase Contrast, and one tinted #E8755E draws #FF947E in dark (measured in the iOS 27.2 simulator). The package's components draw the theme's color as given, so give every custom color its Increase Contrast versions.
 - A status is never carried by color alone, as the Color guidelines ask: a banner shows its status color in the symbol (the hue Apple and the kit draw, such as the orange of a warning, not darkened), and the same status in the symbol's shape and in its text, so the symbol's contrast is not what tells the status apart.
@@ -242,8 +244,8 @@ A `.prominentLabel` the theme sets is drawn on the prominent buttons and menus o
 
 | Component | Roles |
 | --- | --- |
-| `dsPrimary`, `dsSecondary`, `dsTertiary`, `dsMenu` | Apple's `.borderedProminent`, `.bordered` and `.borderless`, tinted with `.dsAccent` or the tint you pass; the destructive role tints with `.dsError` unless you pass a tint; the prominent ones draw the family's `.prominentLabel` when the theme sets it. Pressed, unavailable, focus and hover states are the system's. |
-| `dsGlass`, `dsGlassProminent` | Apple's `.glass` and `.glassProminent`, tinted the same way; on visionOS, where buttons are already glass, `.bordered` and `.borderedProminent` |
+| `dsPrimary`, `dsSecondary`, `dsTertiary`, `dsMenu` | Apple's `.borderedProminent`, `.bordered` and `.borderless`, tinted with `.dsAccent` or the tint you pass; the destructive role tints with `.dsError` unless you pass a tint; the prominent ones draw the family's `.prominentLabel` when the theme sets it. On visionOS `dsSecondary` and the secondary `dsMenu` have no tint of their own, and a destructive `dsSecondary` is `.dsError.background` with its label in `.dsError.label` when the theme sets it, white or black by contrast when not. Pressed, unavailable, focus and hover states are the system's. |
+| `dsGlass`, `dsGlassProminent` | Apple's `.glass` and `.glassProminent`, tinted the same way; on visionOS, where buttons are already glass, `.bordered` and `.borderedProminent`, colored as `dsSecondary` and `dsPrimary` |
 | `dsIcon`, `DSIconButton`, `dsGlassIcon` | The same styles with a circular border shape and only the icon: tertiary `.borderless` (glass: `.glass`), secondary `.bordered` (glass: `.glass`), primary `.borderedProminent` (glass: `.glassProminent`) |
 | `dsFAB`, `dsGlassFAB` | `.borderedProminent` or `.glassProminent`, circular, tinted with `.dsAccent` or the tint you pass |
 | `DSCopyButton` | no role: the style you give it |

@@ -36,7 +36,8 @@ struct ThemeRulesTests {
   @Test(arguments: [
     ProminentLabelCase(family: .error, kind: .prominent, drawsTheLabel: true),
     ProminentLabelCase(family: .error, kind: .glassProminent, drawsTheLabel: true),
-    ProminentLabelCase(family: .error, kind: .bordered, drawsTheLabel: false),
+    ProminentLabelCase(family: .error, kind: .bordered, drawsTheLabel: DSButtonKind.bordered.fillsWithTint),
+    ProminentLabelCase(family: .error, kind: .borderless, drawsTheLabel: false),
     ProminentLabelCase(family: .accent, kind: .prominent, drawsTheLabel: false),
     ProminentLabelCase(family: nil, kind: .prominent, drawsTheLabel: false)
   ])

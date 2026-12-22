@@ -10,10 +10,13 @@ public struct DSButtonStyle: PrimitiveButtonStyle {
   var isIconOnly = false
 
   public func makeBody(configuration: Configuration) -> some View {
-    let resolvedTint = DSTint.resolved(tint, role: configuration.role)
+    let resolvedTint = DSTint.resolved(tint, role: configuration.role, kind: kind)
 
-    kind.styled(button(configuration, foreground: theme.colors.prominentLabel(on: resolvedTint.family, kind)))
-      .tint(resolvedTint.style)
+    kind.styled(button(
+      configuration,
+      foreground: resolvedTint?.label(role: configuration.role, kind: kind, in: theme.colors)
+    ))
+      .tint(resolvedTint?.style)
       .buttonBorderShape(borderShape)
       .labelStyle(iconOnly: isIconOnly)
   }
@@ -50,7 +53,7 @@ public struct DSButtonStyle: PrimitiveButtonStyle {
 
 extension DSColorTheme {
   func prominentLabel(on family: DSColorFamily?, _ kind: DSButtonKind) -> Color? {
-    guard kind.isProminent, let family else { return nil }
+    guard kind.fillsWithTint, let family else { return nil }
     return colors(of: family).prominentLabel
   }
 }
@@ -64,6 +67,16 @@ enum DSButtonKind: CaseIterable {
 
   var isProminent: Bool {
     self == .prominent || self == .glassProminent
+  }
+
+  /// visionOS fills every button that has a border with the tint, so there the tint is what sets a prominent button
+  /// apart: Apple's `.bordered` and `.borderedProminent` draw the same.
+  var fillsWithTint: Bool {
+    #if os(visionOS)
+    self != .borderless
+    #else
+    isProminent
+    #endif
   }
 
   @MainActor

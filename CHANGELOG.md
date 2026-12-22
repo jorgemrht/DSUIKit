@@ -53,7 +53,7 @@ Every entry compares with 2.2.0.
 **Buttons**
 
 - `.dsGlass` and `.dsGlassProminent`.
-- `tint:` on every button style. The destructive role tints with the theme's error color, and a tint you pass wins over it.
+- `tint:` on every button style. The destructive role tints with the theme's error color, and a tint you pass wins over it. On visionOS, where Apple fills both `.bordered` and `.borderedProminent` with the tint, only the primary and prominent styles take the accent on their own.
 - `dsMenu(_:tint:)`: a `Menu` with the look of a button hierarchy. Not on watchOS.
 - `DSCopyButton(_:copiedTitle:action:)`: confirms a copy for a moment and announces it.
 - `.buttonStyle(.dsCard(_:))`: a card that is a button. On tvOS it is Apple's `.card`.
