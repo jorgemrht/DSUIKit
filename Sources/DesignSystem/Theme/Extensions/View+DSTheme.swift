@@ -10,13 +10,12 @@ private struct DSThemeModifier: ViewModifier {
   let theme: DSTheme
 
   func body(content: Content) -> some View {
-    if let accent = theme.colors.accentColors.customBase {
-      content
-        .tint(accent)
-        .environment(\.dsTheme, theme)
-    } else {
-      content
-        .environment(\.dsTheme, theme)
-    }
+    let accent = theme.colors.accentColors.customBase
+
+    content
+      .environment(\.dsTheme, theme)
+      .dsRestoresEnvironment(accent == nil)
+      .tint(accent)
+      .dsSavesEnvironment()
   }
 }

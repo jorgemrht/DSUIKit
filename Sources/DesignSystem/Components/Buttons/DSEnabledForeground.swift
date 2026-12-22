@@ -6,10 +6,9 @@ struct DSEnabledForeground: ViewModifier {
   let color: Color?
 
   func body(content: Content) -> some View {
-    if let color, isEnabled {
-      content.foregroundStyle(color)
-    } else {
-      content
-    }
+    content
+      .dsRestoresEnvironment(color == nil || !isEnabled)
+      .foregroundStyle(color ?? .clear)
+      .dsSavesEnvironment()
   }
 }

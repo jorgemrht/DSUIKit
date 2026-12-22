@@ -40,13 +40,13 @@ struct DSNativeTextFieldStyle: ViewModifier {
       .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
   }
 
-  @ViewBuilder
   private func shaped(_ content: Content) -> some View {
-    if let shape = (cornerStyle ?? inheritedCornerStyle)?.textInputBorderShape {
-      styled(content).textInputBorderShape(shape)
-    } else {
-      styled(content)
-    }
+    let shape = (cornerStyle ?? inheritedCornerStyle)?.textInputBorderShape
+
+    return styled(content)
+      .dsRestoresEnvironment(shape == nil)
+      .textInputBorderShape(shape ?? .automatic)
+      .dsSavesEnvironment()
   }
 
   @ViewBuilder

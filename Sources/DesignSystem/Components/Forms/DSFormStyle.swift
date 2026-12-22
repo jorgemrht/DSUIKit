@@ -22,17 +22,14 @@ private struct DSForm: View {
 }
 
 private extension View {
-  @ViewBuilder
   func dsGroupedBackground(isSet: Bool) -> some View {
     #if os(tvOS)
     self
     #else
-    if isSet {
-      scrollContentBackground(.hidden)
-        .background(.dsGroupedBackground)
-    } else {
-      self
-    }
+    dsRestoresEnvironment(!isSet)
+      .scrollContentBackground(isSet ? .hidden : .automatic)
+      .dsSavesEnvironment()
+      .background(isSet ? AnyShapeStyle(.dsGroupedBackground) : AnyShapeStyle(.clear))
     #endif
   }
 }
