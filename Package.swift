@@ -1,31 +1,31 @@
-// swift-tools-version:6.3
+// swift-tools-version:6.4
 import PackageDescription
 
 let package = Package(
-  name: "JDesignSystem",
+  name: "DSUIKit",
   platforms: [
-    .iOS(.v26),
-    .macOS(.v26),
-    .macCatalyst(.v26),
-    .tvOS(.v26),
-    .watchOS(.v26),
-    .visionOS(.v26)
+    .iOS(.v27),
+    .macOS(.v27),
+    .macCatalyst(.v27),
+    .tvOS(.v27),
+    .watchOS(.v27),
+    .visionOS(.v27)
   ],
   products: [
     .library(
-      name: "JDesignSystem",
-      targets: ["JDesignSystem"]
-    ),
+      name: "DSUIKit",
+      targets: ["DSUIKit"]
+    )
   ],
   targets: [
     .target(
-      name: "JDesignSystem",
+      name: "DSUIKit",
       path: "Sources/DesignSystem",
       resources: [.process("Theme/Resources")]
     ),
     .testTarget(
       name: "DesignSystemTests",
-      dependencies: ["JDesignSystem"]
-    ),
+      dependencies: ["DSUIKit"]
+    )
   ]
 )
