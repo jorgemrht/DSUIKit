@@ -13,6 +13,20 @@ struct ContextCase: Sendable {
 struct TextFieldModelTests {
   private let defaultAppearance = DSTextFieldAppearance.default
 
+  #if os(tvOS) || os(watchOS)
+  nonisolated private static let showsClearButtonOutOfEditing = true
+  #else
+  nonisolated private static let showsClearButtonOutOfEditing = false
+  #endif
+
+  nonisolated private static var errorText: String {
+    #if os(visionOS)
+    "dsLabel"
+    #else
+    "dsError"
+    #endif
+  }
+
   @Test func `states and variants list every case`() {
     #expect(DSTextFieldState.allCases == [.normal, .error])
     #expect(DSTextFieldVariant.allCases == [.automatic, .plain, .bordered])
@@ -20,7 +34,7 @@ struct TextFieldModelTests {
 
   @Test(arguments: [
     (DSTextFieldState.normal, true, "dsLabel.secondary", "dsLabel.secondary"),
-    (.error, true, "dsError", "dsError"),
+    (.error, true, errorText, errorText),
     (.normal, false, "dsLabel.tertiary", "dsLabel.tertiary"),
     (.error, false, "dsLabel.tertiary", "dsLabel.tertiary")
   ])
@@ -34,19 +48,34 @@ struct TextFieldModelTests {
     #expect(described(defaultAppearance.supportColor(state: state, isEnabled: isEnabled)) == support)
   }
 
+  nonisolated private static var disabledContent: String? {
+    #if os(macOS)
+    nil
+    #else
+    "dsLabel.tertiary"
+    #endif
+  }
+
   @Test(arguments: [
-    (true, "dsLabel", "dsLabel.secondary", "dsPlaceholder"),
-    (false, "dsLabel.tertiary", "dsLabel.tertiary", "dsLabel.tertiary")
+    (true, "dsLabel" as String?, "dsLabel.secondary", "dsPlaceholder"),
+    (false, disabledContent, "dsLabel.tertiary", "dsLabel.tertiary")
   ])
   func `content accessory and placeholder colors depend on enabled`(
     isEnabled: Bool,
-    content: String,
+    content: String?,
     accessory: String,
     placeholder: String
   ) {
-    #expect(described(defaultAppearance.contentColor(isEnabled: isEnabled)) == content)
+    #expect(defaultAppearance.contentColor(isEnabled: isEnabled, in: .default).map(described) == content)
     #expect(described(defaultAppearance.accessoryColor(isEnabled: isEnabled)) == accessory)
     #expect(described(defaultAppearance.placeholderColor(isEnabled: isEnabled)) == placeholder)
+  }
+
+  @Test func `an unavailable field keeps the color of the theme and of an appearance`() {
+    let themed = DSColorTheme(labelTertiary: .green)
+    let custom = DSTextFieldAppearance(disabledContent: .dsLabel.quaternary)
+    #expect(defaultAppearance.contentColor(isEnabled: false, in: themed).map(described) == "dsLabel.tertiary")
+    #expect(custom.contentColor(isEnabled: false, in: .default).map(described) == "dsLabel.quaternary")
   }
 
   @Test(arguments: [
@@ -76,7 +105,7 @@ struct TextFieldModelTests {
       error: .brown,
       tint: .pink
     )
-    #expect(try rgba(custom.contentColor(isEnabled: true)) == rgba(.red))
+    #expect(try rgba(#require(custom.contentColor(isEnabled: true, in: .default))) == rgba(.red))
     #expect(try rgba(custom.accessoryColor(isEnabled: true)) == rgba(.green))
     #expect(try rgba(custom.placeholderColor(isEnabled: true)) == rgba(.gray))
     #expect(try rgba(custom.labelColor(state: .normal, isEnabled: true)) == rgba(.blue))
@@ -103,13 +132,13 @@ struct TextFieldModelTests {
 
   @Test(arguments: [
     (true, true, true, true),
-    (true, true, false, false),
+    (true, true, false, showsClearButtonOutOfEditing),
     (true, false, false, true),
     (true, false, true, true),
     (false, true, true, false),
     (false, false, false, false)
   ])
-  func `the clear button shows only while editing unless asked otherwise`(
+  func `the clear button shows only while editing unless asked otherwise, or always on the watch and apple tv`(
     isVisible: Bool,
     whileEditing: Bool,
     isFocused: Bool,
@@ -120,6 +149,44 @@ struct TextFieldModelTests {
         == expected
     )
   }
+
+  nonisolated private static let showsSymbolBesideButton = {
+    #if os(watchOS)
+    false
+    #else
+    true
+    #endif
+  }()
+
+  @Test(arguments: [
+    (AccessoryKind.none, true),
+    (.systemSymbol, true),
+    (.text, true),
+    (.button, showsSymbolBesideButton),
+    (.clearButton, showsSymbolBesideButton)
+  ])
+  func `a field gives up its symbol for a button only on the watch`(kind: AccessoryKind, showsSymbol: Bool) throws {
+    let log = FrameLog()
+    let field = Color.clear.frame(height: 44).logsFrame("field", in: log)
+      .dsTextField(systemSymbol: .testStar, accessory: kind.accessory)
+      .logsFrame("row", in: log)
+    _ = try #require(ImageRenderer(content: field.frame(width: 300)).cgImage)
+
+    #expect(try (#require(log.frames["field"]).minX > #require(log.frames["row"]).minX) == showsSymbol)
+  }
+
+  #if os(tvOS)
+  @Test func `a field leaves room to its button when it grows with the focus`() throws {
+    let log = FrameLog()
+    let field = Color.clear.frame(height: 66).logsFrame("field", in: log)
+      .dsTextField(accessory: .button(title: "Search", systemSymbol: .testClose) {})
+      .logsFrame("row", in: log)
+    _ = try #require(ImageRenderer(content: field.frame(width: 500)).cgImage)
+    let row = try #require(log.frames["row"])
+
+    #expect(try row.maxX - #require(log.frames["field"]).maxX == .controlSizeS + .spacingS)
+  }
+  #endif
 
   #if !os(tvOS) && !os(watchOS)
   @Test(arguments: [
@@ -161,6 +228,24 @@ struct TextFieldModelTests {
     )
 
     #expect(hint == scenario.hint)
+  }
+}
+
+enum AccessoryKind {
+  case none
+  case systemSymbol
+  case text
+  case button
+  case clearButton
+
+  var accessory: DSTextFieldAccessory? {
+    switch self {
+    case .none: nil
+    case .systemSymbol: .systemSymbol(.testStar)
+    case .text: .text("Suffix")
+    case .button: .button(title: "Search", systemSymbol: .testSearch) {}
+    case .clearButton: .clearButton(title: "Clear", systemSymbol: .testClose, isVisible: false) {}
+    }
   }
 }
 

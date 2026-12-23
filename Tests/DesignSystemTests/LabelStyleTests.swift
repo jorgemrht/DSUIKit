@@ -25,8 +25,8 @@ struct LabelStyleTests {
     #expect(DSLabelStyle.ds(alignment: alignment, iconTint: .dsAccent).alignment == alignment)
   }
 
-  @Test(arguments: DSBannerVariant.allCases)
-  func `a status label tints its icon and keeps the system's layout`(status: DSBannerVariant) {
+  @Test(arguments: DSStatus.allCases)
+  func `a status label tints its icon and keeps the system's layout`(status: DSStatus) {
     let style = DSLabelStyle.ds(status: status)
 
     #expect(style.iconTint != nil)

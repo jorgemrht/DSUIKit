@@ -19,9 +19,8 @@ struct ShowcaseRootView: View {
 enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
   case tokens
   case colors
-  case theme
   case buttons
-  case iconAndFAB
+  case iconButtons
   case glass
   case textFields
   case textArea
@@ -41,6 +40,9 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
   case appUpdate
   case welcome
   case remoteImage
+  #if !os(tvOS) && !os(watchOS)
+  case feedback
+  #endif
   #if !os(watchOS)
   case qrCode
   #endif
@@ -53,9 +55,8 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     switch self {
     case .tokens: .rootSectionTokens
     case .colors: .rootSectionColors
-    case .theme: .rootSectionTheme
     case .buttons: .rootSectionButtons
-    case .iconAndFAB: .rootSectionIconAndFAB
+    case .iconButtons: .rootSectionIconButtons
     case .glass: .rootSectionGlass
     case .textFields: .rootSectionTextFields
     case .textArea: .rootSectionTextArea
@@ -75,6 +76,9 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     case .appUpdate: .rootSectionAppUpdate
     case .welcome: .rootSectionWelcome
     case .remoteImage: .rootSectionRemoteImage
+    #if !os(tvOS) && !os(watchOS)
+    case .feedback: .rootSectionFeedback
+    #endif
     #if !os(watchOS)
     case .qrCode: .rootSectionQrCode
     #endif
@@ -86,9 +90,8 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     switch self {
     case .tokens: TokensShowcase()
     case .colors: ColorsShowcase()
-    case .theme: ThemeShowcase()
     case .buttons: ButtonsShowcase()
-    case .iconAndFAB: IconAndFABShowcase()
+    case .iconButtons: IconButtonsShowcase()
     case .glass: GlassShowcase()
     case .textFields: TextFieldsShowcase()
     case .textArea: TextAreaShowcase()
@@ -108,6 +111,9 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     case .appUpdate: AppUpdateShowcase()
     case .welcome: WelcomeShowcase()
     case .remoteImage: RemoteImageShowcase()
+    #if !os(tvOS) && !os(watchOS)
+    case .feedback: FeedbackShowcase()
+    #endif
     #if !os(watchOS)
     case .qrCode: QRCodeShowcase()
     #endif
@@ -154,12 +160,35 @@ struct ShowcaseGroup<Content: View>: View {
       Text(title)
         .font(.headline)
         .foregroundStyle(.dsLabel.secondary)
+        .accessibilityAddTraits(.isHeader)
+        .showcaseFocusStop()
       content
     }
   }
 }
 
+#if os(tvOS)
+private struct ShowcaseFocusStop: ViewModifier {
+  @FocusState private var isFocused: Bool
+
+  func body(content: Content) -> some View {
+    content
+      .background(isFocused ? AnyShapeStyle(.dsFill) : AnyShapeStyle(.clear), in: .rect(cornerRadius: .cornerRadiusS))
+      .focusable()
+      .focused($isFocused)
+  }
+}
+#endif
+
 extension View {
+  func showcaseFocusStop() -> some View {
+    #if os(tvOS)
+    modifier(ShowcaseFocusStop())
+    #else
+    self
+    #endif
+  }
+
   func showcaseRowBackground() -> some View {
     #if os(iOS)
     listRowBackground(Color.dsGroupedBackgroundSecondary)
@@ -170,15 +199,33 @@ extension View {
 
   func showcaseSegmentedPicker() -> some View {
     #if os(watchOS)
-    pickerStyle(.automatic)
+    pickerStyle(.navigationLink)
     #else
     pickerStyle(.segmented)
     #endif
   }
 
+  func showcaseSidebarPicker() -> some View {
+    #if os(visionOS) || os(macOS)
+    pickerStyle(.menu)
+    #else
+    showcaseSegmentedPicker()
+    #endif
+  }
+
   func showcaseConcentricContainer() -> some View {
-    padding(.spacingS)
+    padding(.showcaseContainer)
       .background(.dsBackground.secondary, in: .rect(cornerRadius: .cornerRadiusXXL))
       .containerShape(.rect(cornerRadius: .cornerRadiusXXL))
+  }
+}
+
+extension CGFloat {
+  static var showcaseContainer: CGFloat {
+    #if os(watchOS)
+    .spacingXXS
+    #else
+    .spacingS
+    #endif
   }
 }

@@ -2,8 +2,9 @@
 import SwiftUI
 import Testing
 
+@MainActor
 struct AnimationTests {
-  private static let animations: [Animation] = [.snappy, .smooth, .default, .spring]
+  nonisolated private static let animations: [Animation] = [.snappy, .smooth, .default, .spring]
 
   @Test(arguments: animations)
   func `the animation plays while reduce motion is off`(animation: Animation) {

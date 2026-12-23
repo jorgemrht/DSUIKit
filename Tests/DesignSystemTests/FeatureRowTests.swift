@@ -2,8 +2,6 @@
 import SwiftUI
 import Testing
 
-/// The tests measure frames, not pixels, with a plain color in place of the texts. macOS has one text size, so the
-/// larger fonts of the other platforms are only covered on their simulators and by the tests of the column.
 @MainActor
 struct FeatureRowTests {
   nonisolated private static let symbols = ["lock", "star", "lock.laptopcomputer", "person.3.fill"]
@@ -56,7 +54,6 @@ struct FeatureRowTests {
   }
   #endif
 
-  /// The sizes of `.title` on macOS, iOS, visionOS, iOS with its largest standard text size and tvOS.
   @Test(arguments: [CGFloat(22), 28, 29, 34, 76, 80])
   func `the column of the symbol follows its font`(fontSize: CGFloat) {
     let column = DSFeatureIconColumn(fontSize: fontSize)

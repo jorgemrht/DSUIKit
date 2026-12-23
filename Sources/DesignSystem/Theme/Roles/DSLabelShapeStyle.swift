@@ -18,6 +18,10 @@ public struct DSLabelShapeStyle: ShapeStyle, DSRoleShapeStyle, Hashable {
   public var quaternary: Self {
     Self(role: .labelQuaternary)
   }
+
+  public var quinary: Self {
+    Self(role: .labelQuinary)
+  }
 }
 
 public extension ShapeStyle where Self == DSLabelShapeStyle {

@@ -3,6 +3,7 @@ import SwiftUI
 struct DSTextFieldAccessoryView: View {
   let accessory: DSTextFieldAccessory
   let appearance: DSTextFieldAppearance
+  @FocusState.Binding var isFieldFocused: Bool
   let isFocused: Bool
 
   @Environment(\.isEnabled) private var isEnabled
@@ -15,11 +16,16 @@ struct DSTextFieldAccessoryView: View {
         whileEditing: whileEditing,
         isFocused: isFocused
       )
-      iconButton(title, systemSymbol: systemSymbol, action: action)
-        .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
-        .opacity(showsButton ? 1 : 0)
-        .disabled(!showsButton)
-        .accessibilityHidden(!showsButton)
+      iconButton(title, systemSymbol: systemSymbol) {
+        action()
+        #if os(tvOS)
+        isFieldFocused = true
+        #endif
+      }
+      .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
+      .opacity(showsButton ? 1 : 0)
+      .disabled(!showsButton)
+      .accessibilityHidden(!showsButton)
 
     case let .systemSymbol(systemSymbol):
       Image(systemSymbol: systemSymbol)
@@ -50,8 +56,13 @@ struct DSTextFieldAccessoryView: View {
       }
       .labelStyle(.iconOnly)
       .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
+      .modifier(DSRequestedBorder())
       .contentShape(.rect)
     }
+    #if os(tvOS)
+    .buttonStyle(.borderless)
+    #else
     .buttonStyle(.plain)
+    #endif
   }
 }

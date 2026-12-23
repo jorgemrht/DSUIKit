@@ -80,32 +80,34 @@ struct TextFieldsShowcase: View {
         .dsTextField(
           .bordered,
           title: .textFieldsTintedAppearance,
-          appearance: .tinted(.dsSecondaryAccent)
+          appearance: .tinted(.dsSuccess)
         )
     }
 
     ShowcaseGroup(title: .textFieldsGroupCustomAppearance) {
-      TextField(.textFieldsPlaceholder, text: text(.customTinted))
-        .dsTextField(
-          .automatic,
-          title: .textFieldsCustomTinted,
-          message: .textFieldsHelperText,
-          systemSymbol: .search,
-          appearance: .showcaseCustom
-        )
-      TextField(.textFieldsPlaceholder, text: text(.customBordered))
-        .dsTextField(.bordered, title: .textFieldsCustomBordered, appearance: .showcaseCustom)
-      TextField(.textFieldsPlaceholder, text: text(.customError))
-        .dsTextField(
-          .bordered,
-          title: .textFieldsCustomError,
-          message: .textFieldsHelperText,
-          state: .error,
-          appearance: .showcaseCustom
-        )
-      TextField(.textFieldsPlaceholder, text: text(.customDisabled))
-        .dsTextField(.bordered, title: .textFieldsCustomDisabled, appearance: .showcaseCustom)
-        .disabled(true)
+      VStack(alignment: .leading, spacing: .spacingS) {
+        TextField(.textFieldsPlaceholder, text: text(.customTinted))
+          .dsTextField(
+            .automatic,
+            title: .textFieldsCustomTinted,
+            message: .textFieldsHelperText,
+            systemSymbol: .search,
+            appearance: .showcaseCustom
+          )
+        TextField(.textFieldsPlaceholder, text: text(.customBordered))
+          .dsTextField(.bordered, title: .textFieldsCustomBordered, appearance: .showcaseCustom)
+        TextField(.textFieldsPlaceholder, text: text(.customError))
+          .dsTextField(
+            .bordered,
+            title: .textFieldsCustomError,
+            message: .textFieldsHelperText,
+            state: .error,
+            appearance: .showcaseCustom
+          )
+        TextField(.textFieldsPlaceholder, text: text(.customDisabled))
+          .dsTextField(.bordered, title: .textFieldsCustomDisabled, appearance: .showcaseCustom)
+          .disabled(true)
+      }
     }
   }
 
@@ -118,42 +120,46 @@ struct TextFieldsShowcase: View {
       }
       .showcaseSegmentedPicker()
 
-      ForEach(DSTextFieldVariant.samples, id: \.self) { variant in
-        TextField(.textFieldsPlaceholder, text: text(.variant(variant)))
-          .dsTextField(variant, title: variant.title, message: .textFieldsHelperText, state: state.state)
-          .disabled(state == .disabled)
+      VStack(alignment: .leading, spacing: .spacingS) {
+        ForEach(DSTextFieldVariant.samples, id: \.self) { variant in
+          TextField(.textFieldsPlaceholder, text: text(.variant(variant)))
+            .dsTextField(variant, title: variant.title, message: .textFieldsHelperText, state: state.state)
+            .disabled(state == .disabled)
+        }
       }
     }
   }
 
   private var accessories: some View {
     ShowcaseGroup(title: .textFieldsGroupAccessories) {
-      TextField(.textFieldsPlaceholder, text: text(.symbolAccessory))
-        .dsTextField(.bordered, title: .textFieldsAccessorySymbol, accessory: .systemSymbol(.checkmark))
+      VStack(alignment: .leading, spacing: .spacingS) {
+        TextField(.textFieldsPlaceholder, text: text(.symbolAccessory))
+          .dsTextField(.bordered, title: .textFieldsAccessorySymbol, accessory: .systemSymbol(.checkmark))
 
-      TextField(.textFieldsPlaceholder, text: text(.buttonAccessory))
-        .dsTextField(
-          .bordered,
-          title: .textFieldsAccessoryButton,
-          accessory: .button(title: .textFieldsSearch, systemSymbol: .search) {}
-        )
+        TextField(.textFieldsPlaceholder, text: text(.buttonAccessory))
+          .dsTextField(
+            .bordered,
+            title: .textFieldsAccessoryButton,
+            accessory: .button(title: .textFieldsSearch, systemSymbol: .search) {}
+          )
 
-      TextField(.textFieldsPlaceholder, text: text(.textAccessory))
-        .dsTextField(.bordered, title: .textFieldsAccessoryText, accessory: .text(.textFieldsDomainSuffix))
+        TextField(.textFieldsPlaceholder, text: text(.textAccessory))
+          .dsTextField(.bordered, title: .textFieldsAccessoryText, accessory: .text(.textFieldsDomainSuffix))
 
-      TextField(.textFieldsPlaceholder, text: text(.clearAlways))
-        .dsTextField(
-          .bordered,
-          title: .textFieldsAccessoryClearAlways,
-          accessory: .clearButton(
-            title: .textFieldsClear,
-            systemSymbol: .clearText,
-            isVisible: !texts[text: .clearAlways].isEmpty,
-            whileEditing: false
-          ) {
-            texts[.clearAlways] = ""
-          }
-        )
+        TextField(.textFieldsPlaceholder, text: text(.clearAlways))
+          .dsTextField(
+            .bordered,
+            title: .textFieldsAccessoryClearAlways,
+            accessory: .clearButton(
+              title: .textFieldsClear,
+              systemSymbol: .clearText,
+              isVisible: !texts[text: .clearAlways].isEmpty,
+              whileEditing: false
+            ) {
+              texts[.clearAlways] = ""
+            }
+          )
+      }
     }
   }
 
@@ -217,7 +223,6 @@ private enum TextFieldStateOption: CaseIterable, Identifiable {
 }
 
 private extension DSTextFieldVariant {
-  /// Apple draws the variants alike on tvOS and watchOS.
   static var samples: [Self] {
     #if os(tvOS) || os(watchOS)
     [.automatic]
@@ -240,12 +245,20 @@ extension DSTextFieldAppearance {
     text: .dsInfo.label,
     accessory: .dsInfo,
     placeholder: .dsLabel.tertiary,
-    label: .dsInfo,
+    label: showcaseLabel,
     helper: .dsLabel.secondary,
     error: .dsWarning,
     disabledContent: .dsLabel.quaternary,
-    tint: .dsTertiaryAccent
+    tint: .dsInfo
   )
+
+  private static var showcaseLabel: some ShapeStyle {
+    #if os(visionOS)
+    .dsInfo.label
+    #else
+    .dsInfo
+    #endif
+  }
 }
 
 extension Dictionary where Value == String {

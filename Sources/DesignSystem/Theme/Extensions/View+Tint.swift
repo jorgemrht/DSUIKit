@@ -15,8 +15,6 @@ public extension View {
 }
 
 private extension View {
-  /// Without these overloads `.tint(.dsAccent)` takes `Color.dsAccent`. On macOS some controls, such as the switch, turn
-  /// that color into an `NSColor`, which is resolved without `dsTheme`. The role as a shape style keeps the theme.
   func tint<Role: ShapeStyle & Hashable>(role: Role) -> some View where Role.Resolved == Color.Resolved {
     #if os(macOS)
     tint(AnyShapeStyle(role))

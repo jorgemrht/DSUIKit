@@ -1,7 +1,7 @@
 import SwiftUI
 
 public extension EnvironmentValues {
-  @Entry var dsCardVariant: DSCardVariant = .filled
+  @Entry var dsCardVariant: DSCardVariant = .background
   @Entry var dsCardAppearance: DSCardAppearance?
 }
 
@@ -17,7 +17,7 @@ public extension View {
   func dsCard(
     _ variant: DSCardVariant? = nil,
     cornerStyle: DSCornerStyle? = nil,
-    padding: CGFloat = .spacingM,
+    padding: CGFloat = .cardPadding,
     appearance: DSCardAppearance? = nil,
     showsBorder: Bool = false
   ) -> some View {
@@ -32,7 +32,18 @@ public extension View {
   }
 }
 
-private struct DSCard<Content: View>: View {
+extension CGFloat {
+  @usableFromInline static var cardPadding: CGFloat {
+    #if os(watchOS)
+    .spacingXS
+    #else
+    .spacingM
+    #endif
+  }
+}
+
+struct DSCard<Content: View>: View {
+  @Environment(\.dsTheme) private var theme
   @Environment(\.dsCardVariant) private var inheritedVariant
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsCardAppearance) private var inheritedAppearance
@@ -43,10 +54,12 @@ private struct DSCard<Content: View>: View {
   let padding: CGFloat
   let appearance: DSCardAppearance?
   let showsBorder: Bool
+  var isGroupBox = false
 
   var body: some View {
     let variant = variant ?? inheritedVariant
     let appearance = appearance ?? inheritedAppearance ?? .default
+    let background = appearance.backgroundColor(for: variant).overWindow(in: theme.colors)
     let cornerStyle = DSCornerStyle.resolved(
       cornerStyle,
       inherited: inheritedCornerStyle,
@@ -55,11 +68,12 @@ private struct DSCard<Content: View>: View {
 
     content
       .padding(padding)
-      .modifier(DSCornerClip(cornerStyle: cornerStyle))
+      .modifier(DSCornerClip(cornerStyle: cornerStyle, padding: padding))
       .background {
         DSCornerSurface(
           cornerStyle: cornerStyle,
-          fill: appearance.containerColor(for: variant),
+          padding: padding,
+          fill: isGroupBox ? background.inGroupBox(in: theme.colors) : background,
           outline: appearance.borderColor(for: variant, showsBorder: showsBorder),
           shadow: appearance.shadow(for: variant)
         )
@@ -87,7 +101,7 @@ private struct DSCard<Content: View>: View {
       Text(verbatim: "Second").frame(maxWidth: .infinity, alignment: .leading).dsCard()
       Text(verbatim: "Explicit").frame(maxWidth: .infinity, alignment: .leading).dsCard(.bordered)
     }
-    .dsCardVariant(.elevated)
+    .dsCardVariant(.shadow)
   }
 }
 

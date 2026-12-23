@@ -10,6 +10,10 @@ public struct DSGroupedBackgroundShapeStyle: ShapeStyle, DSRoleShapeStyle, Hasha
   public var secondary: Self {
     Self(role: .groupedBackgroundSecondary)
   }
+
+  public var tertiary: Self {
+    Self(role: .groupedBackgroundTertiary)
+  }
 }
 
 public extension ShapeStyle where Self == DSGroupedBackgroundShapeStyle {

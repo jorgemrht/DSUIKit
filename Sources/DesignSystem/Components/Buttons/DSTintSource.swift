@@ -30,7 +30,13 @@ struct DSTint {
     #endif
   }
 
-  static func resolved(_ explicit: Self?, role: ButtonRole?, kind: DSButtonKind) -> Self? {
+  static func resolved(_ explicit: Self?, role: ButtonRole?, kind: DSButtonKind, in colors: DSColorTheme) -> Self? {
+    #if os(tvOS)
+    let usesAccent = explicit == nil ? role != .destructive : explicit?.family == .accent
+    if kind.isProminent, usesAccent, colors.accentColors.customBase == nil {
+      return nil
+    }
+    #endif
     if let explicit {
       return explicit
     }
@@ -38,8 +44,24 @@ struct DSTint {
     if kind.fillsWithTint, !kind.isProminent {
       return role == .destructive ? .softError : nil
     }
+    #else
+    if kind.hasSystemBackground, role != .destructive || !kind.tintsDestructiveRole(in: colors) {
+      return nil
+    }
     #endif
     return Self(style: DSColorFamilyShapeStyle(family: role == .destructive ? .error : .accent, member: .base))
+  }
+
+  static func label(of tint: Self?, role: ButtonRole?, kind: DSButtonKind, in colors: DSColorTheme) -> Color? {
+    #if os(tvOS)
+    if role == .destructive {
+      return nil
+    }
+    #endif
+    if let tint {
+      return tint.label(role: role, kind: kind, in: colors)
+    }
+    return kind.untintedLabel(role: role, in: colors)
   }
 
   func label(role: ButtonRole?, kind: DSButtonKind, in colors: DSColorTheme) -> Color? {
@@ -47,13 +69,53 @@ struct DSTint {
       return label
     }
     #if os(visionOS)
-    if kind.fillsWithTint, role == .destructive {
-      return destructiveLabel(in: colors)
+    if kind.fillsWithTint, color != nil || role == .destructive {
+      return contrastingLabel(in: colors)
     }
     #endif
     return nil
   }
 }
+
+private extension DSButtonKind {
+  #if !os(visionOS)
+  var hasSystemBackground: Bool {
+    self == .bordered || self == .glass
+  }
+
+  func tintsDestructiveRole(in colors: DSColorTheme) -> Bool {
+    #if os(iOS)
+    self == .glass
+    #elseif os(macOS)
+    false
+    #else
+    colors.errorColors.customBase != nil
+    #endif
+  }
+  #endif
+
+  func untintedLabel(role: ButtonRole?, in colors: DSColorTheme) -> Color? {
+    #if os(iOS)
+    guard self == .bordered else { return nil }
+    if role == .destructive {
+      return colors.errorColors.customBase == nil ? nil : .dsError
+    }
+    return colors.accentColors.customBase == nil ? nil : .dsAccent
+    #elseif os(macOS)
+    return self == .glass && role == .destructive ? .dsError : nil
+    #else
+    return nil
+    #endif
+  }
+}
+
+#if !os(macOS) && !os(visionOS)
+extension DSTint {
+  func destructiveLabel(in colors: DSColorTheme) -> AnyShapeStyle? {
+    family == .error && colors.errorColors.customBase == nil ? nil : style
+  }
+}
+#endif
 
 #if os(visionOS)
 private extension DSTint {
@@ -63,8 +125,7 @@ private extension DSTint {
     return tint
   }
 
-  /// The system draws a destructive label in red over any tint, red included.
-  func destructiveLabel(in colors: DSColorTheme) -> Color {
+  func contrastingLabel(in colors: DSColorTheme) -> Color {
     if isSoftError, let label = colors.errorColors.label {
       return label
     }

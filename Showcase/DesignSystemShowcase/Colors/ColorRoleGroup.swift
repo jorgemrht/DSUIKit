@@ -20,6 +20,7 @@ struct ColorRoleGroup: Identifiable {
       ColorRoleSample(".dsLabel.secondary", .dsLabel.secondary),
       ColorRoleSample(".dsLabel.tertiary", .dsLabel.tertiary),
       ColorRoleSample(".dsLabel.quaternary", .dsLabel.quaternary, unused: true),
+      ColorRoleSample(".dsLabel.quinary", .dsLabel.quinary, unused: true),
       ColorRoleSample(".dsPlaceholder", .dsPlaceholder),
       ColorRoleSample(".dsLink", .dsLink, unused: true)
     ]),
@@ -30,7 +31,8 @@ struct ColorRoleGroup: Identifiable {
     ]),
     Self(title: .colorsGroupGroupedBackground, roles: [
       ColorRoleSample(".dsGroupedBackground", .dsGroupedBackground, library: true),
-      ColorRoleSample(".dsGroupedBackground.secondary", .dsGroupedBackground.secondary, library: true)
+      ColorRoleSample(".dsGroupedBackground.secondary", .dsGroupedBackground.secondary, library: true),
+      ColorRoleSample(".dsGroupedBackground.tertiary", .dsGroupedBackground.tertiary, library: true, unused: true)
     ]),
     Self(title: .colorsGroupFill, roles: [
       ColorRoleSample(".dsFill", .dsFill),
@@ -48,18 +50,6 @@ struct ColorRoleGroup: Identifiable {
       ColorRoleSample(".dsAccent.background", .dsAccent.background),
       ColorRoleSample(".dsAccent.label", .dsAccent.label),
       ColorRoleSample(".dsAccent.prominentLabel", .dsAccent.prominentLabel, library: true)
-    ]),
-    Self(title: .colorsGroupSecondaryAccent, roles: [
-      ColorRoleSample(".dsSecondaryAccent", .dsSecondaryAccent),
-      ColorRoleSample(".dsSecondaryAccent.background", .dsSecondaryAccent.background),
-      ColorRoleSample(".dsSecondaryAccent.label", .dsSecondaryAccent.label),
-      ColorRoleSample(".dsSecondaryAccent.prominentLabel", .dsSecondaryAccent.prominentLabel, library: true)
-    ]),
-    Self(title: .colorsGroupTertiaryAccent, roles: [
-      ColorRoleSample(".dsTertiaryAccent", .dsTertiaryAccent),
-      ColorRoleSample(".dsTertiaryAccent.background", .dsTertiaryAccent.background),
-      ColorRoleSample(".dsTertiaryAccent.label", .dsTertiaryAccent.label),
-      ColorRoleSample(".dsTertiaryAccent.prominentLabel", .dsTertiaryAccent.prominentLabel, library: true)
     ]),
     Self(title: .colorsGroupError, roles: [
       ColorRoleSample(".dsError", .dsError),
@@ -84,11 +74,6 @@ struct ColorRoleGroup: Identifiable {
       ColorRoleSample(".dsInfo.background", .dsInfo.background),
       ColorRoleSample(".dsInfo.label", .dsInfo.label),
       ColorRoleSample(".dsInfo.prominentLabel", .dsInfo.prominentLabel, library: true, unused: true)
-    ]),
-    Self(title: .colorsGroupInverse, roles: [
-      ColorRoleSample(".dsInverseBackground", .dsInverseBackground, library: true, unused: true),
-      ColorRoleSample(".dsInverseLabel", .dsInverseLabel, library: true, unused: true),
-      ColorRoleSample(".dsInverseAccent", .dsInverseAccent, library: true, unused: true)
     ]),
     Self(title: .colorsGroupLayers, roles: [
       ColorRoleSample(".dsDimming", .dsDimming, library: true),

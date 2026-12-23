@@ -196,13 +196,15 @@ private extension DSSystemSymbol {
         Image(systemSymbol: .star)
           .resizable()
           .scaledToFit()
-          .foregroundStyle(.black)
+          .foregroundStyle(.dsInfo)
       }
+      .environment(\.colorScheme, .light)
       DSQRCode(
         "https://apple.com",
         label: "Link to the website",
-        appearance: .init(corners: Color(red: 0.2, green: 0.15, blue: 0.55))
+        appearance: .init(corners: .dsInfo)
       )
+      .environment(\.colorScheme, .light)
       DSQRCode("https://apple.com", label: "Link to the website", variant: .circular, cornerIcon: {
         Image(systemSymbol: .heart)
           .resizable()

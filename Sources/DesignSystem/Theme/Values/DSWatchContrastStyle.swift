@@ -1,10 +1,6 @@
 #if os(watchOS)
 import SwiftUI
 
-/// A color set of the package with its Increase Contrast value on watchOS.
-///
-/// For watchOS an asset catalog keeps one value of each color set and drops its dark and high contrast appearances. The
-/// catalog holds the dark value, and `increased` repeats the dark high contrast one.
 struct DSWatchContrastStyle: ShapeStyle, Hashable {
   let standard: ColorResource
   let increased: Color.Resolved
@@ -19,6 +15,10 @@ struct DSWatchContrastStyle: ShapeStyle, Hashable {
   static let groupedBackgroundSecondary = Self(
     standard: .dsGroupedBackgroundSecondary,
     increased: Color.Resolved(red: 0x24 / 255, green: 0x24 / 255, blue: 0x26 / 255)
+  )
+  static let groupedBackgroundTertiary = Self(
+    standard: .dsGroupedBackgroundTertiary,
+    increased: Color.Resolved(red: 0x36 / 255, green: 0x36 / 255, blue: 0x38 / 255)
   )
   static let separatorOpaque = Self(
     standard: .dsSeparatorOpaque,

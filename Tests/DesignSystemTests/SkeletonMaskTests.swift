@@ -3,8 +3,6 @@
 import SwiftUI
 import Testing
 
-/// The mask of a loading skeleton dims its content and never hides it, so no point of a black view may be clear. The
-/// view needs a window: `ImageRenderer` does not run the animation of the shimmer.
 @MainActor
 struct SkeletonMaskTests {
   private static let small = CGSize(width: 100, height: 40)

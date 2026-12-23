@@ -20,8 +20,6 @@ private struct DSThemeModifier: ViewModifier {
   }
 
   #if os(macOS)
-  /// Some controls turn a `Color` tint into an `NSColor`, which is resolved without `dsTheme`, so an accent that is
-  /// another role would lose the theme's color.
   private func tint(for accent: Color?) -> AnyShapeStyle? {
     accent.map { AnyShapeStyle(DSThemedColorStyle(color: $0, theme: theme)) }
   }
@@ -33,7 +31,6 @@ private struct DSThemeModifier: ViewModifier {
 }
 
 #if os(macOS)
-/// It carries its theme, because a theme below may be another one.
 private struct DSThemedColorStyle: ShapeStyle {
   let color: Color
   let theme: DSTheme

@@ -27,6 +27,8 @@ private struct DSAppUpdateModifier: ViewModifier {
   let onUpdate: @MainActor () -> Void
   let onDismiss: @MainActor () -> Void
 
+  @State private var presentationID = 0
+
   func body(content: Content) -> some View {
     #if os(macOS)
     content.sheet(item: presented) { presented in
@@ -42,9 +44,12 @@ private struct DSAppUpdateModifier: ViewModifier {
 
   private var presented: Binding<DSPresentedAppUpdate?> {
     Binding {
-      appUpdate.map(DSPresentedAppUpdate.init)
+      appUpdate.map { DSPresentedAppUpdate(id: presentationID, appUpdate: $0) }
     } set: { newValue in
-      if newValue == nil, appUpdate != nil {
+      guard newValue == nil, let appUpdate else { return }
+      if appUpdate.isRequired {
+        presentationID += 1
+      } else {
         onDismiss()
       }
     }
@@ -59,10 +64,17 @@ private struct DSAppUpdateModifier: ViewModifier {
       onDismiss: onDismiss
     )
     .interactiveDismissDisabled(appUpdate.isRequired)
+    #if os(tvOS)
+    .onKeyPress(.escape) {
+      appUpdate.isRequired ? .handled : .ignored
+    }
+    #elseif os(watchOS)
+    .toolbarVisibility(appUpdate.isRequired ? .hidden : .automatic, for: .navigationBar)
+    #endif
   }
 }
 
 private struct DSPresentedAppUpdate: Identifiable {
-  let id = 0
+  let id: Int
   let appUpdate: DSAppUpdate
 }

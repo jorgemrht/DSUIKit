@@ -9,6 +9,7 @@ struct TokensShowcase: View {
       controlSize
       iconSize
       opacity
+      shadow
       padding
     }
   }
@@ -80,17 +81,34 @@ private extension TokensShowcase {
     }
   }
 
+  var shadow: some View {
+    ShowcaseGroup(title: .tokensGroupShadow) {
+      ShowcaseCodeRow(code: ".raised", detail: Text(.tokensShadowRaised)) {
+        RoundedRectangle(cornerRadius: .cornerRadiusM)
+          .fill(.dsGroupedBackground.secondary)
+          .shadow(
+            color: DSShadow.raised.color,
+            radius: DSShadow.raised.radius,
+            x: DSShadow.raised.x,
+            y: DSShadow.raised.y
+          )
+          .frame(width: .controlSizeM, height: .controlSizeM)
+      }
+    }
+  }
+
   var padding: some View {
     ShowcaseGroup(title: .tokensGroupPadding) {
       ShowcaseCaption(.tokensPaddingCaption)
 
-      ShowcaseCodeRow(code: ".dsPadding(.spacingS)", detail: Text(.tokensPaddingAllEdges)) {
-        paddingBox(paddedContent.dsPadding(.spacingS))
+      ShowcaseCodeRow(code: ".padding(.spacingS)", detail: Text(.tokensPaddingAllEdges), font: .footnote) {
+        paddingBox(paddedContent.padding(.spacingS))
       }
 
       ShowcaseCodeRow(
         code: ".dsPadding(top: .spacingXXS, leading: .spacingM, bottom: .spacingXXXS, trailing: .spacingXXXXS)",
-        detail: Text(.tokensPaddingEachEdge)
+        detail: Text(.tokensPaddingEachEdge),
+        font: .footnote
       ) {
         paddingBox(
           paddedContent.dsPadding(top: .spacingXXS, leading: .spacingM, bottom: .spacingXXXS, trailing: .spacingXXXXS)
@@ -99,21 +117,24 @@ private extension TokensShowcase {
 
       ShowcaseCodeRow(
         code: ".dsPadding(vertical: .spacingXXS, horizontal: .spacingM)",
-        detail: Text(.tokensPaddingAxes)
+        detail: Text(.tokensPaddingAxes),
+        font: .footnote
       ) {
         paddingBox(paddedContent.dsPadding(vertical: .spacingXXS, horizontal: .spacingM))
       }
 
       ShowcaseCodeRow(
         code: ".dsPadding(top: .spacingM, bottom: .spacingXXXS, horizontal: .spacingXS)",
-        detail: Text(.tokensPaddingTopBottomHorizontal)
+        detail: Text(.tokensPaddingTopBottomHorizontal),
+        font: .footnote
       ) {
         paddingBox(paddedContent.dsPadding(top: .spacingM, bottom: .spacingXXXS, horizontal: .spacingXS))
       }
 
       ShowcaseCodeRow(
         code: ".dsPadding(leading: .spacingM, trailing: .spacingXXXS, vertical: .spacingXS)",
-        detail: Text(.tokensPaddingLeadingTrailingVertical)
+        detail: Text(.tokensPaddingLeadingTrailingVertical),
+        font: .footnote
       ) {
         paddingBox(paddedContent.dsPadding(leading: .spacingM, trailing: .spacingXXXS, vertical: .spacingXS))
       }

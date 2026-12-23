@@ -2,8 +2,6 @@
 import SwiftUI
 import Testing
 
-/// The pixels have no text, whose edges can change between two renders. The tests of the whole control need a
-/// simulator: on macOS the checkbox is Apple's own.
 @MainActor
 struct CheckboxTests {
   @Test func `each state has its symbol, and mixed wins over on and off`() {
@@ -63,8 +61,22 @@ struct CheckboxTests {
     }
   }
 
+  #if os(tvOS)
+  @Test func `the text of a checkbox leaves a margin to the plate that shows the focus`() throws {
+    let log = FrameLog()
+    let checkbox = Toggle(isOn: .constant(true)) { Color.clear.frame(height: 100).logsFrame("label", in: log) }
+      .toggleStyle(.dsCheckbox)
+      .logsFrame("checkbox", in: log)
+    _ = try #require(ImageRenderer(content: checkbox.frame(width: 400)).cgImage)
+    let label = try #require(log.frames["label"])
+    let plate = try #require(log.frames["checkbox"])
+
+    #expect(plate.maxX - label.maxX == .spacingM)
+    #expect(label.minY - plate.minY == .spacingXS)
+  }
+  #endif
+
   #if !os(macOS)
-  /// The watch is always dark, and its accent is white.
   private nonisolated static var schemes: [ColorScheme] {
     #if os(watchOS)
     [.dark]
@@ -125,7 +137,7 @@ struct CheckboxTests {
       bitsPerComponent: 8,
       bytesPerRow: image.width * 4,
       space: space,
-      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+      bitmapInfo: CGBitmapInfo(alpha: .premultipliedLast)
     ))
     context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
     return Pixels(bytes: bytes)

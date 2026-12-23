@@ -12,12 +12,12 @@ struct CardsShowcase: View {
 
   @ViewBuilder
   private var variants: some View {
-    ShowcaseGroup(title: .cardsGroupFilled) {
-      card(.cardsTitleFilled).dsCard(.filled)
+    ShowcaseGroup(title: .cardsGroupBackground) {
+      card(.cardsTitleBackground).dsCard(.background)
     }
 
-    ShowcaseGroup(title: .cardsGroupElevated) {
-      card(.cardsTitleElevated).dsCard(.elevated)
+    ShowcaseGroup(title: .cardsGroupShadow) {
+      card(.cardsTitleShadow).dsCard(.shadow)
     }
 
     ShowcaseGroup(title: .cardsGroupBordered) {
@@ -34,7 +34,7 @@ struct CardsShowcase: View {
         Button {} label: {
           card(.cardsTitleButton)
         }
-        .buttonStyle(.dsCard(.elevated, showsBorder: true))
+        .buttonStyle(.dsCard(.shadow, showsBorder: true))
 
         Button {} label: {
           card(.cardsTitleButton)
@@ -45,6 +45,21 @@ struct CardsShowcase: View {
     }
 
     #if !os(tvOS) && !os(watchOS)
+    ShowcaseGroup(title: .cardsGroupGroupBox) {
+      VStack(spacing: .spacingS) {
+        ForEach(DSCardVariant.allCases, id: \.self) { variant in
+          GroupBox {
+            Text(.cardsGroupBoxContent)
+              .foregroundStyle(.dsLabel.secondary)
+              .frame(maxWidth: .infinity, alignment: .leading)
+          } label: {
+            Text(.cardsTitleGroupBox)
+          }
+          .groupBoxStyle(.ds(variant))
+        }
+      }
+    }
+
     ShowcaseGroup(title: .cardsGroupDropZone) {
       DropZoneSample()
     }
@@ -56,11 +71,11 @@ struct CardsShowcase: View {
         card(.cardsTitleSecond).dsCard()
         card(.cardsTitleExplicitBordered).dsCard(.bordered)
       }
-      .dsCardVariant(.elevated)
+      .dsCardVariant(.shadow)
     }
 
     ShowcaseGroup(title: .cardsGroupCustomPadding) {
-      card(.cardsTitleCustomPadding).dsCard(.bordered, padding: .spacingXS)
+      card(.cardsTitleCustomPadding).dsCard(.bordered, padding: .showcaseCompactCard)
     }
   }
 
@@ -84,24 +99,24 @@ struct CardsShowcase: View {
   @ViewBuilder
   private var appearances: some View {
     ShowcaseGroup(title: .cardsGroupTintedAppearance) {
-      card(.cardsTitleTinted).dsCard(.filled, appearance: .tinted(.dsAccent.background))
+      card(.cardsTitleTinted).dsCard(.background, appearance: .tinted(.dsAccent.background))
     }
 
     ShowcaseGroup(title: .cardsGroupGroupedAppearance) {
       VStack(spacing: .spacingS) {
-        card(.cardsTitleFilled).dsCard(.filled)
-        card(.cardsTitleElevated).dsCard(.elevated)
+        card(.cardsTitleBackground).dsCard(.background)
+        card(.cardsTitleShadow).dsCard(.shadow)
         card(.cardsTitleBordered).dsCard(.bordered)
       }
       .dsCardAppearance(.grouped)
-      .padding(.spacingS)
-      .background(.dsGroupedBackground, in: .rect(cornerRadius: .cornerRadiusXL))
+      .padding(.showcaseContainer)
+      .modifier(GroupedBackgroundSample())
     }
 
     ShowcaseGroup(title: .cardsGroupCustomAppearance) {
       VStack(spacing: .spacingS) {
-        card(.cardsTitleFilled).dsCard(.filled, appearance: .showcaseCustom)
-        card(.cardsTitleElevated).dsCard(.elevated, appearance: .showcaseCustom)
+        card(.cardsTitleBackground).dsCard(.background, appearance: .showcaseCustom)
+        card(.cardsTitleShadow).dsCard(.shadow, appearance: .showcaseCustom)
         card(.cardsTitleBordered).dsCard(.bordered, appearance: .showcaseCustom)
       }
     }
@@ -123,26 +138,66 @@ private struct DropZoneSample: View {
   @State private var droppedCount = 0
 
   var body: some View {
-    VStack(spacing: .spacingXXS) {
-      Text(.cardsDropPrompt)
-      Text(.cardsDropCount(droppedCount))
-        .foregroundStyle(.dsLabel.secondary)
-    }
-    .frame(maxWidth: .infinity)
-    .dsDropZone(for: URL.self) { urls, _ in
-      droppedCount += urls.count
+    VStack(spacing: .spacingS) {
+      VStack(spacing: .spacingXXS) {
+        Text(.cardsDropPrompt)
+        Text(.cardsDropCount(droppedCount))
+          .foregroundStyle(.dsLabel.secondary)
+      }
+      .frame(maxWidth: .infinity)
+      .dsDropZone(for: URL.self) { urls, _ in
+        droppedCount += urls.count
+      }
+
+      PasteButton(payloadType: URL.self) { urls in
+        droppedCount += urls.count
+      }
     }
   }
 }
 #endif
 
+private struct GroupedBackgroundSample: ViewModifier {
+  @Environment(\.showcaseTheme) private var theme
+
+  func body(content: Content) -> some View {
+    content.background(background, in: .rect(cornerRadius: .cornerRadiusXL))
+  }
+
+  private var background: AnyShapeStyle {
+    #if os(visionOS)
+    theme == .default ? AnyShapeStyle(.clear) : AnyShapeStyle(.dsGroupedBackground)
+    #else
+    AnyShapeStyle(.dsGroupedBackground)
+    #endif
+  }
+}
+
 private extension DSCardAppearance {
   static let showcaseCustom = DSCardAppearance(
-    filledContainer: .dsSuccess.background,
-    container: .dsBackground,
+    background: .dsSuccess.background,
+    secondaryBackground: showcaseSecondaryBackground,
     border: .dsSuccess,
     shadow: .showcaseCustom
   )
+
+  private static var showcaseSecondaryBackground: some ShapeStyle {
+    #if os(visionOS)
+    Color.dsGroupedBackgroundSecondary
+    #else
+    .dsBackground
+    #endif
+  }
+}
+
+private extension CGFloat {
+  static var showcaseCompactCard: CGFloat {
+    #if os(watchOS)
+    .spacingXXS
+    #else
+    .spacingXS
+    #endif
+  }
 }
 
 private extension DSShadow {

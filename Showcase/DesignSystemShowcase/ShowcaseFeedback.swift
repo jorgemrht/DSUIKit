@@ -2,16 +2,16 @@ import DSUIKit
 import SwiftUI
 
 struct BannersShowcase: View {
-  @State private var style: DSBannerVariant? = .error
+  @State private var status: DSStatus? = .error
   @State private var showsClose = true
   @State private var showsSymbol = true
 
   var body: some View {
     ShowcasePage {
-      ShowcaseMenuPicker(title: .bannersTitleStyle, selection: $style) {
-        Text(.bannersNone).tag(DSBannerVariant?.none)
-        ForEach(DSBannerVariant.allCases, id: \.self) { variant in
-          Text(variant.title).tag(DSBannerVariant?.some(variant))
+      ShowcaseMenuPicker(title: .bannersTitleStyle, selection: $status) {
+        Text(.bannersNone).tag(DSStatus?.none)
+        ForEach(DSStatus.allCases, id: \.self) { status in
+          Text(status.title).tag(DSStatus?.some(status))
         }
       }
 
@@ -31,23 +31,23 @@ struct BannersShowcase: View {
       }
     }
     .safeAreaInset(edge: .bottom, spacing: 0) {
-      if let style {
-        banner(for: style)
+      if let status {
+        banner(for: status)
       }
     }
   }
 
-  private func banner(for style: DSBannerVariant) -> some View {
+  private func banner(for status: DSStatus) -> some View {
     DSBanner(
-      message(for: style),
-      variant: style,
-      systemSymbol: showsSymbol ? symbol(for: style) : nil,
-      onDismiss: showsClose ? { @MainActor in self.style = nil } : nil
+      message(for: status),
+      status: status,
+      systemSymbol: showsSymbol ? symbol(for: status) : nil,
+      onDismiss: showsClose ? { @MainActor in self.status = nil } : nil
     )
   }
 
-  private func message(for style: DSBannerVariant) -> LocalizedStringResource {
-    switch style {
+  private func message(for status: DSStatus) -> LocalizedStringResource {
+    switch status {
     case .success: .bannersMessageChangesSaved
     case .warning: .bannersMessageSessionExpiring
     case .error: .bannersMessageNoConnection
@@ -55,8 +55,8 @@ struct BannersShowcase: View {
     }
   }
 
-  private func symbol(for style: DSBannerVariant) -> DSSystemSymbol {
-    switch style {
+  private func symbol(for status: DSStatus) -> DSSystemSymbol {
+    switch status {
     case .success: .success
     case .warning: .warning
     case .error: .offline
@@ -77,7 +77,11 @@ struct LoadingShowcase: View {
       Text(.loadingScreenContent)
         .frame(maxWidth: .infinity, minHeight: 240)
         .dsCard()
-        .dsLoading(showsLoading || showsLoadingWithMessage, message: showsLoadingWithMessage ? .loadingMessage : nil)
+        .dsLoading(
+          showsLoading || showsLoadingWithMessage,
+          message: showsLoadingWithMessage ? .loadingMessage : nil,
+          in: .rect(cornerRadius: .cornerRadiusL)
+        )
     }
   }
 }
@@ -91,21 +95,25 @@ struct ProgressShowcase: View {
         ProgressView(value: fraction) { Text(.progressUploading) } currentValueLabel: {
           Text(fraction, format: .percent.precision(.fractionLength(0)))
         }
-        .progressViewStyle(.dsLinear)
+        .progressViewStyle(.linear)
+        .tint(.dsAccent)
       }
 
       ShowcaseGroup(title: .progressGroupCircular) {
         ProgressView(value: fraction) { Text(.progressSyncing) } currentValueLabel: {
           Text(fraction, format: .percent.precision(.fractionLength(0)))
         }
-        .progressViewStyle(.dsCircular)
+        .progressViewStyle(.circular)
+        .tint(.dsAccent)
       }
 
       ShowcaseGroup(title: .progressGroupIndeterminate) {
         ProgressView { Text(.progressLoading) }
-          .progressViewStyle(.dsCircular)
+          .progressViewStyle(.circular)
+          .tint(.dsAccent)
         ProgressView()
-          .progressViewStyle(.dsLinear)
+          .progressViewStyle(.linear)
+          .tint(.dsAccent)
       }
 
       appearances
@@ -123,12 +131,17 @@ struct ProgressShowcase: View {
   private var appearances: some View {
     ShowcaseGroup(title: .progressGroupTint) {
       ProgressView(value: fraction) { Text(.progressUploading) }
-        .progressViewStyle(.dsLinear(tint: .dsSuccess))
-      ShowcaseOptions {
-        ProgressView(value: fraction) { Text(.progressSyncing) }
-          .progressViewStyle(.dsCircular(tint: .dsSuccess))
-        ProgressView { Text(.progressLoading) }
-          .progressViewStyle(.dsCircular(tint: .dsSuccess))
+        .progressViewStyle(.linear)
+        .tint(.dsSuccess)
+      ShowcaseOptions(minimumWidth: .controlSizeXL * 2) {
+        circularProgress(.progressSyncing)
+          .tint(.dsSuccess)
+        ShowcaseOption(title: .progressLoading) {
+          ProgressView()
+            .progressViewStyle(.circular)
+            .accessibilityLabel(Text(.progressLoading))
+        }
+        .tint(.dsSuccess)
       }
     }
   }
@@ -138,16 +151,25 @@ struct ProgressShowcase: View {
     ShowcaseGroup(title: .progressGroupControlSize) {
       ForEach(ShowcaseControlSize.allCases) { size in
         ProgressView(value: fraction) { Text(size.title) }
-          .progressViewStyle(.dsLinear)
+          .progressViewStyle(.linear)
+          .tint(.dsAccent)
           .controlSize(size.controlSize)
       }
       ShowcaseOptions {
         ForEach(ShowcaseControlSize.allCases) { size in
-          ProgressView(value: fraction) { Text(size.title) }
-            .progressViewStyle(.dsCircular)
+          circularProgress(size.title)
+            .tint(.dsAccent)
             .controlSize(size.controlSize)
         }
       }
+    }
+  }
+
+  private func circularProgress(_ title: LocalizedStringResource) -> some View {
+    ShowcaseOption(title: title) {
+      ProgressView(value: fraction)
+        .progressViewStyle(.circular)
+        .accessibilityLabel(Text(title))
     }
   }
 }
@@ -200,9 +222,9 @@ struct WelcomeShowcase: View {
       DSFeatureRow(title: .welcomeFeatureSearchTitle, detail: .welcomeFeatureSearchDetail, systemSymbol: .search)
     } actions: {
       Button(.welcomeNotNow) {}
-        .buttonStyle(.dsGlass)
+        .buttonStyle(.dsSecondary)
       Button(.welcomeContinue) {}
-        .buttonStyle(.dsGlassProminent)
+        .buttonStyle(.dsPrimary)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background(.dsBackground)

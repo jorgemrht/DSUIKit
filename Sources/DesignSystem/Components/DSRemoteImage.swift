@@ -5,17 +5,20 @@ public struct DSRemoteImage: View {
   private let contentMode: ContentMode
   private let failureSymbol: DSSystemSymbol?
   private let accessibilityLabel: LocalizedStringResource?
+  private let session: URLSession
 
   public init(
     url: URL,
     contentMode: ContentMode = .fit,
     failureSymbol: DSSystemSymbol? = nil,
-    accessibilityLabel: LocalizedStringResource? = nil
+    accessibilityLabel: LocalizedStringResource? = nil,
+    session: URLSession = .shared
   ) {
     self.url = url
     self.contentMode = contentMode
     self.failureSymbol = failureSymbol
     self.accessibilityLabel = accessibilityLabel
+    self.session = session
   }
 
   public var body: some View {
@@ -37,6 +40,7 @@ public struct DSRemoteImage: View {
         ProgressView()
       }
     }
+    .asyncImageURLSession(session)
     .accessibilityElement(children: .ignore)
     .accessibilityHidden(accessibilityLabel == nil)
     .accessibilityLabel(accessibilityLabel ?? "", isEnabled: accessibilityLabel != nil)

@@ -1,8 +1,12 @@
 import SwiftUI
 
 public extension View {
-  func dsSkeleton(_ isLoading: Bool, appearance: DSSkeletonAppearance = .default) -> some View {
-    modifier(DSSkeletonModifier(isLoading: isLoading, appearance: appearance))
+  func dsSkeleton(
+    _ isLoading: Bool,
+    message: LocalizedStringResource? = nil,
+    appearance: DSSkeletonAppearance = .default
+  ) -> some View {
+    modifier(DSSkeletonModifier(isLoading: isLoading, message: message, appearance: appearance))
   }
 }
 
@@ -32,6 +36,7 @@ private struct DSSkeletonModifier: ViewModifier {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   let isLoading: Bool
+  let message: LocalizedStringResource?
   let appearance: DSSkeletonAppearance
 
   func body(content: Content) -> some View {
@@ -40,12 +45,20 @@ private struct DSSkeletonModifier: ViewModifier {
     content
       .redacted(reason: state.redactionReasons)
       .grayscale(state.grayscale)
-      .colorMultiply(state.tint)
       .disabled(state.isDisabled)
+      .colorMultiply(state.tint)
       .accessibilityHidden(state.isAccessibilityHidden)
       .mask {
         DSSkeletonMask(showsShimmer: state.showsShimmer)
           .padding(isLoading ? -.spacingM : -.unclippedMaskOutset)
+      }
+      .overlay {
+        if isLoading, let message {
+          Color.clear
+            .allowsHitTesting(false)
+            .accessibilityElement()
+            .accessibilityLabel(Text(message))
+        }
       }
   }
 }
@@ -59,8 +72,6 @@ private struct DSSkeletonMask: View {
 
   var body: some View {
     if showsShimmer {
-      // Keyframes change only the phase. A phase animator would also animate the size of the mask when the content is
-      // laid out again, and cut the content until it catches up.
       Color.black.keyframeAnimator(initialValue: 0.0) { _, phase in
         DSSkeletonShimmer(phase: phase)
       } keyframes: { _ in
@@ -85,7 +96,11 @@ private struct DSSkeletonShimmer: View {
 }
 
 private extension Double {
+  #if os(visionOS)
+  static let skeletonDim: Double = 0.8
+  #else
   static let skeletonDim: Double = 0.4
+  #endif
 }
 
 #if DEBUG

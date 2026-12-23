@@ -66,7 +66,7 @@ public extension LabelStyle where Self == DSLabelStyle {
   }
 
   static func ds(
-    status: DSBannerVariant,
+    status: DSStatus,
     spacing: CGFloat = .spacingXXS,
     alignment: VerticalAlignment = .firstTextBaseline
   ) -> Self {

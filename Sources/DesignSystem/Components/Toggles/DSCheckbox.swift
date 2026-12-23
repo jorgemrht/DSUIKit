@@ -41,6 +41,10 @@ struct DSCheckboxButtonStyle: ButtonStyle {
         .foregroundStyle(isEnabled ? AnyShapeStyle(.dsLabel) : AnyShapeStyle(.dsLabel.tertiary))
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+    #if os(tvOS)
+    .padding(.vertical, .spacingXS)
+    .padding(.horizontal, .spacingM)
+    #endif
     .frame(minHeight: .controlSizeS)
     .contentShape(.rect)
     .dsFocusEffect(.rect(cornerRadius: .cornerRadiusS))
@@ -49,9 +53,6 @@ struct DSCheckboxButtonStyle: ButtonStyle {
 }
 #endif
 
-/// The mark is a hole in the symbol, so it stands out from any tint that stands out from the background, such as the
-/// white accent of tvOS. A mark color is drawn only when the theme sets one or the tint is not a role. On visionOS it
-/// is always drawn, because the hole would show the glass, whose gray is too close to the tint.
 struct DSCheckboxSymbol: View {
   @Environment(\.dsTheme) private var theme
 

@@ -17,6 +17,10 @@ public extension DSColorTheme {
     labelQuaternaryStyle.shapeStyle
   }
 
+  var labelQuinary: AnyShapeStyle {
+    labelQuinaryStyle.shapeStyle
+  }
+
   var placeholder: AnyShapeStyle {
     placeholderStyle.shapeStyle
   }
@@ -75,38 +79,6 @@ public extension DSColorTheme {
 
   var accentProminentLabel: Color {
     accentColors.color(for: .prominentLabel)
-  }
-
-  var secondaryAccent: Color {
-    secondaryAccentColors.color(for: .base)
-  }
-
-  var secondaryAccentBackground: Color {
-    secondaryAccentColors.color(for: .background)
-  }
-
-  var secondaryAccentLabel: Color {
-    secondaryAccentColors.color(for: .label)
-  }
-
-  var secondaryAccentProminentLabel: Color {
-    secondaryAccentColors.color(for: .prominentLabel)
-  }
-
-  var tertiaryAccent: Color {
-    tertiaryAccentColors.color(for: .base)
-  }
-
-  var tertiaryAccentBackground: Color {
-    tertiaryAccentColors.color(for: .background)
-  }
-
-  var tertiaryAccentLabel: Color {
-    tertiaryAccentColors.color(for: .label)
-  }
-
-  var tertiaryAccentProminentLabel: Color {
-    tertiaryAccentColors.color(for: .prominentLabel)
   }
 
   var error: Color {

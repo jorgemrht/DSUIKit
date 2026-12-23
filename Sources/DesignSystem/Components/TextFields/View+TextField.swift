@@ -3,8 +3,6 @@ import SwiftUI
 public enum DSTextFieldVariant: Sendable, CaseIterable {
   case automatic
   case plain
-  /// Apple's `.bordered`. On tvOS and watchOS, where Apple's draws nothing, it is `.automatic`, which already has a
-  /// background.
   case bordered
 }
 
@@ -17,12 +15,6 @@ public extension View {
     environment(\.dsTextFieldVariant, variant)
   }
 
-  /// Styles a `TextField` or `SecureField` with one of Apple's text field styles and puts a title, a message and
-  /// accessories around it.
-  ///
-  /// - Parameter cornerStyle: The shape of the field's border. It shows only on macOS: on the other platforms Apple's
-  ///   styles do not follow `textInputBorderShape(_:)`. `fixed` and `concentric` are the system's rounded rectangle,
-  ///   which takes no radius.
   func dsTextField(
     _ variant: DSTextFieldVariant? = nil,
     title: LocalizedStringResource? = nil,
@@ -66,15 +58,21 @@ private struct DSTextFieldModifier: ViewModifier {
   let cornerStyle: DSCornerStyle?
   let appearance: DSTextFieldAppearance
 
+  #if os(tvOS)
+  private static let spacing = CGFloat.spacingS
+  #else
+  private static let spacing = CGFloat.spacingXXS
+  #endif
+
   func body(content: Content) -> some View {
     let variant = variant ?? inheritedVariant
     let resolvedState = state.resolved(in: fieldContext)
     let isEditing = fieldContext.isFocused(local: isFocused)
-    let validationMessage = fieldContext.validationMessage
+    let message = fieldContext.validationMessage ?? message
 
-    DSFieldLayout(title: title, state: resolvedState, appearance: appearance) {
-      HStack(spacing: .spacingXXS) {
-        if let systemSymbol {
+    DSFieldLayout(title: title, state: resolvedState, appearance: appearance, hasMessage: message != nil) {
+      HStack(spacing: Self.spacing) {
+        if let systemSymbol, DSTextFieldAccessory.showsLeadingSymbol(beside: accessory) {
           Image(systemSymbol: systemSymbol)
             .foregroundStyle(appearance.accessoryColor(isEnabled: isEnabled))
             .accessibilityHidden(true)
@@ -83,12 +81,17 @@ private struct DSTextFieldModifier: ViewModifier {
         field(content, variant: variant, state: resolvedState)
 
         if let accessory {
-          DSTextFieldAccessoryView(accessory: accessory, appearance: appearance, isFocused: isEditing)
+          DSTextFieldAccessoryView(
+            accessory: accessory,
+            appearance: appearance,
+            isFieldFocused: $isFocused,
+            isFocused: isEditing
+          )
         }
       }
     } support: {
       TextFieldSupportText(
-        message: validationMessage ?? message,
+        message: message,
         errorAnnouncement: errorAnnouncement,
         state: resolvedState,
         appearance: appearance

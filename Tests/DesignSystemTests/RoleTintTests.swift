@@ -4,17 +4,14 @@ import DSUIKit
 import SwiftUI
 import Testing
 
-/// The controls that turn a tint into an `NSColor` lose the environment, and `dsTheme` with it, when the tint is one of
-/// the package's `Color` statics. The gauge is one of them. The switch and the progress view are too, but they draw
-/// their tint only in the active window, and a test has none.
 @MainActor
 struct RoleTintTests {
   private static let theme = DSTheme(colors: DSColorTheme(
     groupedBackground: .brown,
     accent: .orange,
-    secondaryAccent: .purple,
     errorLabel: .mint,
-    inverseAccent: .pink
+    info: .purple,
+    dimming: .pink
   ))
 
   @Test func `the accent tints with the theme's color`() throws {
@@ -22,7 +19,7 @@ struct RoleTintTests {
   }
 
   @Test func `another family tints with the theme's color`() throws {
-    try expectTint(.purple) { $0.tint(.dsSecondaryAccent) }
+    try expectTint(.purple) { $0.tint(.dsInfo) }
   }
 
   @Test func `a piece of a family tints with the theme's color`() throws {
@@ -33,8 +30,8 @@ struct RoleTintTests {
     try expectTint(.brown) { $0.tint(.dsGroupedBackground) }
   }
 
-  @Test func `an inverse role tints with the theme's color`() throws {
-    try expectTint(.pink) { $0.tint(.dsInverseAccent) }
+  @Test func `a role outside a family tints with the theme's color`() throws {
+    try expectTint(.pink) { $0.tint(.dsDimming) }
   }
 
   @Test func `a theme whose accent is another role tints with that role's color`() throws {

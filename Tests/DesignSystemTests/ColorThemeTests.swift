@@ -6,13 +6,13 @@ import Testing
 struct ColorThemeTests {
   private let defaultTheme = DSColorTheme.default
 
-  @Test func `the theme has fifty one roles`() {
-    #expect(DSColorRole.allCases.count == 51)
-    #expect(Set(DSColorRole.allCases).count == 51)
+  @Test func `the theme has forty two roles`() {
+    #expect(DSColorRole.allCases.count == 42)
+    #expect(Set(DSColorRole.allCases).count == 42)
   }
 
   @Test(arguments: [
-    DSColorRole.label, .labelSecondary, .labelTertiary, .labelQuaternary, .placeholder, .link,
+    DSColorRole.label, .labelSecondary, .labelTertiary, .labelQuaternary, .labelQuinary, .placeholder, .link,
     .background, .backgroundSecondary, .backgroundTertiary,
     .fill, .fillSecondary, .fillTertiary, .fillQuaternary, .fillQuinary, .separator
   ])
@@ -21,9 +21,16 @@ struct ColorThemeTests {
     #expect(defaultTheme.color(for: role) == nil)
   }
 
+  #if os(visionOS)
+  @Test(arguments: [DSSystemStyle.fill, .fillSecondary])
+  func `the first two fills are as soft as the third on visionOS`(fill: DSSystemStyle) {
+    #expect(String(describing: fill.shapeStyle) == String(describing: DSSystemStyle.fillTertiary.shapeStyle))
+    #expect(String(describing: fill.shapeStyle) != String(describing: AnyShapeStyle(.fill)))
+  }
+  #endif
+
   @Test(arguments: [
-    DSColorRole.groupedBackground, .groupedBackgroundSecondary, .separatorOpaque,
-    .inverseBackground, .inverseLabel, .inverseAccent, .dimming, .shadow,
+    DSColorRole.groupedBackground, .groupedBackgroundSecondary, .groupedBackgroundTertiary, .separatorOpaque, .dimming, .shadow,
     .family(.accent, .base), .family(.accent, .background), .family(.accent, .label), .family(.accent, .prominentLabel),
     .family(.error, .base), .family(.info, .prominentLabel)
   ])
@@ -37,6 +44,7 @@ struct ColorThemeTests {
     (role(.dsLabel.secondary), .labelSecondary),
     (role(.dsLabel.tertiary), .labelTertiary),
     (role(.dsLabel.quaternary), .labelQuaternary),
+    (role(.dsLabel.quinary), .labelQuinary),
     (role(.dsPlaceholder), .placeholder),
     (role(.dsLink), .link),
     (role(.dsBackground), .background),
@@ -44,6 +52,7 @@ struct ColorThemeTests {
     (role(.dsBackground.tertiary), .backgroundTertiary),
     (role(.dsGroupedBackground), .groupedBackground),
     (role(.dsGroupedBackground.secondary), .groupedBackgroundSecondary),
+    (role(.dsGroupedBackground.tertiary), .groupedBackgroundTertiary),
     (role(.dsFill), .fill),
     (role(.dsFill.secondary), .fillSecondary),
     (role(.dsFill.tertiary), .fillTertiary),
@@ -51,23 +60,12 @@ struct ColorThemeTests {
     (role(.dsFill.quinary), .fillQuinary),
     (role(.dsSeparator), .separator),
     (role(.dsSeparator.opaque), .separatorOpaque),
-    (role(.dsInverseBackground), .inverseBackground),
-    (role(.dsInverseLabel), .inverseLabel),
-    (role(.dsInverseAccent), .inverseAccent),
     (role(.dsDimming), .dimming),
     (role(.dsShadow), .shadow),
     (role(.dsAccent), .family(.accent, .base)),
     (role(.dsAccent.background), .family(.accent, .background)),
     (role(.dsAccent.label), .family(.accent, .label)),
     (role(.dsAccent.prominentLabel), .family(.accent, .prominentLabel)),
-    (role(.dsSecondaryAccent), .family(.secondaryAccent, .base)),
-    (role(.dsSecondaryAccent.background), .family(.secondaryAccent, .background)),
-    (role(.dsSecondaryAccent.label), .family(.secondaryAccent, .label)),
-    (role(.dsSecondaryAccent.prominentLabel), .family(.secondaryAccent, .prominentLabel)),
-    (role(.dsTertiaryAccent), .family(.tertiaryAccent, .base)),
-    (role(.dsTertiaryAccent.background), .family(.tertiaryAccent, .background)),
-    (role(.dsTertiaryAccent.label), .family(.tertiaryAccent, .label)),
-    (role(.dsTertiaryAccent.prominentLabel), .family(.tertiaryAccent, .prominentLabel)),
     (role(.dsError), .family(.error, .base)),
     (role(.dsError.background), .family(.error, .background)),
     (role(.dsError.label), .family(.error, .label)),
@@ -89,7 +87,7 @@ struct ColorThemeTests {
     #expect(resolved == expected)
   }
 
-  @Test(arguments: [role(.dsLabel.quinary), role(.dsError.secondary)])
+  @Test(arguments: [role(.dsBackground.quaternary), role(.dsError.secondary)])
   func `a level the library does not declare is not a role of its own`(
     resolved: DSColorRole?
   ) {
@@ -101,6 +99,7 @@ struct ColorThemeTests {
     (.labelSecondary, .secondary),
     (.labelTertiary, .tertiary),
     (.labelQuaternary, .quaternary),
+    (.labelQuinary, .quinary),
     (.placeholder, .placeholder),
     (.link, .link),
     (.background, .background),
@@ -148,8 +147,6 @@ struct ColorThemeTests {
     #expect(byAppearance == expected)
   }
 
-  /// For watchOS the catalog keeps one value of each color set, and without a watch one it is the light one. `swift test`
-  /// runs on macOS, so this reads the catalog instead of the color the watch draws.
   @Test(arguments: LibraryColorCase.all)
   func `each library color has its dark value on the watch`(scenario: LibraryColorCase) throws {
     let entries = try catalogEntries(of: scenario.asset)
@@ -172,8 +169,6 @@ struct ColorThemeTests {
 
   @Test(arguments: [
     (DSColorFamily.accent, DSLibraryColor.accent),
-    (.secondaryAccent, DSLibraryColor.accent),
-    (.tertiaryAccent, DSLibraryColor.accent),
     (.error, .red),
     (.success, .green),
     (.warning, .orange),
@@ -246,6 +241,7 @@ struct ColorThemeTests {
     ChainedCase(role: .labelSecondary) { DSColorTheme.default.labelSecondary(Color.purple) },
     ChainedCase(role: .labelTertiary) { DSColorTheme.default.labelTertiary(Color.purple) },
     ChainedCase(role: .labelQuaternary) { DSColorTheme.default.labelQuaternary(Color.purple) },
+    ChainedCase(role: .labelQuinary) { DSColorTheme.default.labelQuinary(Color.purple) },
     ChainedCase(role: .placeholder) { DSColorTheme.default.placeholder(Color.purple) },
     ChainedCase(role: .link) { DSColorTheme.default.link(Color.purple) },
     ChainedCase(role: .background) { DSColorTheme.default.background(Color.purple) },
@@ -303,8 +299,6 @@ private func described(_ color: Color) -> String {
 private func theme(base: Color, background: Color, of family: DSColorFamily) -> DSColorTheme {
   switch family {
   case .accent: DSColorTheme(accent: base, accentBackground: background)
-  case .secondaryAccent: DSColorTheme(secondaryAccent: base, secondaryAccentBackground: background)
-  case .tertiaryAccent: DSColorTheme(tertiaryAccent: base, tertiaryAccentBackground: background)
   case .error: DSColorTheme(error: base, errorBackground: background)
   case .success: DSColorTheme(success: base, successBackground: background)
   case .warning: DSColorTheme(warning: base, warningBackground: background)

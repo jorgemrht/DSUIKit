@@ -56,11 +56,17 @@ public struct DSAppUpdateView: View {
         Text(texts.updateButtonTitle)
       }
       .buttonStyle(.dsPrimary)
+      #if !os(tvOS) && !os(watchOS)
+      .keyboardShortcut(.defaultAction)
+      #endif
       if !appUpdate.isRequired {
         Button(action: onDismiss) {
           Text(texts.dismissButtonTitle)
         }
         .buttonStyle(.dsTertiary)
+        #if !os(tvOS) && !os(watchOS)
+        .keyboardShortcut(.cancelAction)
+        #endif
       }
     }
     .buttonSizing(.flexible)
@@ -68,8 +74,6 @@ public struct DSAppUpdateView: View {
   }
 }
 
-/// The buttons stay at the bottom while the text leaves them room. When it does not, as on the watch or with a very large
-/// text size, they come after the text and scroll with it.
 struct DSAppUpdateLayout<Information: View, Actions: View>: View {
   @ViewBuilder let information: Information
   @ViewBuilder let actions: Actions
@@ -97,6 +101,9 @@ struct DSAppUpdateLayout<Information: View, Actions: View>: View {
       #if os(watchOS)
       .scenePadding(.horizontal)
       #else
+      #if os(iOS)
+      .frame(maxWidth: 480)
+      #endif
       .padding(.horizontal, .spacingL)
       .padding(.bottom, .spacingS)
       #endif

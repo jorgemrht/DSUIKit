@@ -2,25 +2,32 @@ import DSUIKit
 import SwiftUI
 
 struct ColorRoleRow: View {
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   let role: ColorRoleSample
   let theme: ShowcaseTheme
 
   var body: some View {
-    HStack(spacing: .spacingS) {
-      swatch(on: .dsBackground)
-      swatch(on: .dsGroupedBackground)
+    ShowcaseRow {
+      HStack(spacing: .spacingS) {
+        swatch(on: .dsBackground)
+        swatch(on: .dsGroupedBackground)
+      }
 
       VStack(alignment: .leading, spacing: .spacingXXXXS) {
         Text(verbatim: role.path)
           .font(.body.monospaced())
-          .lineLimit(1)
+          #if !os(watchOS)
+          .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
           .minimumScaleFactor(0.6)
+          #endif
           .foregroundStyle(.dsLabel)
         Text(role.detail(in: theme))
           .font(.caption)
           .foregroundStyle(.dsLabel.secondary)
       }
     }
+    .showcaseFocusStop()
   }
 
   private func swatch(on background: some ShapeStyle) -> some View {

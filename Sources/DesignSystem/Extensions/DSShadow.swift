@@ -23,12 +23,6 @@ public struct DSShadow: Sendable {
     radius: 5,
     y: 5
   )
-
-  public static let floating = Self(
-    color: .dsShadow,
-    radius: 10,
-    y: 4
-  )
 }
 
 extension View {

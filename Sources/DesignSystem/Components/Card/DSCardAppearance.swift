@@ -1,38 +1,38 @@
 import SwiftUI
 
 public enum DSCardVariant: Sendable, CaseIterable {
-  case filled
-  case elevated
+  case background
+  case shadow
   case bordered
 }
 
 public struct DSCardAppearance: Sendable {
-  public let filledContainer: DSAppearanceColor
-  public let container: DSAppearanceColor
+  public let background: DSAppearanceColor
+  public let secondaryBackground: DSAppearanceColor
   public let border: DSAppearanceColor
   public let shadow: DSShadow
 
   public init(
-    filledContainer: some ShapeStyle = DSBackgroundShapeStyle.dsBackground.secondary,
-    container: some ShapeStyle = DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary,
+    background: some ShapeStyle = DSBackgroundShapeStyle.dsBackground.secondary,
+    secondaryBackground: some ShapeStyle = DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary,
     border: some ShapeStyle = DSSeparatorShapeStyle.dsSeparator,
     shadow: DSShadow = .raised
   ) {
-    self.filledContainer = DSAppearanceColor(filledContainer)
-    self.container = DSAppearanceColor(container)
+    self.background = DSAppearanceColor(background)
+    self.secondaryBackground = DSAppearanceColor(secondaryBackground)
     self.border = DSAppearanceColor(border)
     self.shadow = shadow
   }
 
   public static let `default` = Self()
-  public static let grouped = Self(filledContainer: DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary)
+  public static let grouped = Self(background: DSGroupedBackgroundShapeStyle.dsGroupedBackground.secondary)
 
   public static func tinted(_ color: some ShapeStyle) -> Self {
-    Self(filledContainer: color, container: color)
+    Self(background: color, secondaryBackground: color)
   }
 
-  func containerColor(for variant: DSCardVariant) -> DSAppearanceColor {
-    variant == .filled ? filledContainer : container
+  func backgroundColor(for variant: DSCardVariant) -> DSAppearanceColor {
+    variant == .background ? background : secondaryBackground
   }
 
   func borderColor(for variant: DSCardVariant, showsBorder: Bool) -> DSAppearanceColor? {
@@ -40,6 +40,6 @@ public struct DSCardAppearance: Sendable {
   }
 
   func shadow(for variant: DSCardVariant) -> DSShadow? {
-    variant == .elevated ? shadow : nil
+    variant == .shadow ? shadow : nil
   }
 }

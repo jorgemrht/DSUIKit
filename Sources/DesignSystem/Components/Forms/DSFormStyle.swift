@@ -33,12 +33,6 @@ private extension View {
   }
 }
 
-extension DSColorTheme {
-  var setsGroupedBackground: Bool {
-    groupedBackground != DSLibraryColor.groupedBackground
-  }
-}
-
 public extension FormStyle where Self == DSFormStyle {
   static var ds: DSFormStyle {
     DSFormStyle()

@@ -30,8 +30,6 @@ public struct DSFeatureRow: View {
   }
 }
 
-/// Reserves a column for the icon that follows the size of its font, so the texts of several rows line up. With an
-/// accessibility text size, and on the watch, the icon goes above the text, which then has the whole width.
 struct DSFeatureLabelStyle: LabelStyle {
   func makeBody(configuration: Configuration) -> some View {
     DSFeatureLayout {
@@ -73,11 +71,8 @@ private struct DSFeatureLayout<Icon: View, Title: View>: View {
   }
 }
 
-/// `ScaledMetric` is not enough here: it scales a value from the default text size of each platform, and the default
-/// `.title` is 28 points on iOS and 76 on tvOS.
 struct DSFeatureIconColumn {
   let width: CGFloat
-  /// A wide symbol, up to 2.2 times its font size, extends past the column on both sides without reaching the text.
   let spacing: CGFloat
 
   init(fontSize: CGFloat) {

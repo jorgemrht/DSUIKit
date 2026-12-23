@@ -5,6 +5,7 @@ public struct DSColorTheme: Sendable {
   var labelSecondaryStyle: DSThemeStyle
   var labelTertiaryStyle: DSThemeStyle
   var labelQuaternaryStyle: DSThemeStyle
+  var labelQuinaryStyle: DSThemeStyle
   var placeholderStyle: DSThemeStyle
   var linkStyle: DSThemeStyle
   var backgroundStyle: DSThemeStyle
@@ -12,6 +13,7 @@ public struct DSColorTheme: Sendable {
   var backgroundTertiaryStyle: DSThemeStyle
   public let groupedBackground: Color
   public let groupedBackgroundSecondary: Color
+  public let groupedBackgroundTertiary: Color
   var fillStyle: DSThemeStyle
   var fillSecondaryStyle: DSThemeStyle
   var fillTertiaryStyle: DSThemeStyle
@@ -20,15 +22,10 @@ public struct DSColorTheme: Sendable {
   var separatorStyle: DSThemeStyle
   public let separatorOpaque: Color
   var accentColors: DSColorFamilyColors
-  var secondaryAccentColors: DSColorFamilyColors
-  var tertiaryAccentColors: DSColorFamilyColors
   var errorColors: DSColorFamilyColors
   var successColors: DSColorFamilyColors
   var warningColors: DSColorFamilyColors
   var infoColors: DSColorFamilyColors
-  public let inverseBackground: Color
-  public let inverseLabel: Color
-  public let inverseAccent: Color
   public let dimming: Color
   public let shadow: Color
 
@@ -37,6 +34,7 @@ public struct DSColorTheme: Sendable {
     labelSecondary: Color? = nil,
     labelTertiary: Color? = nil,
     labelQuaternary: Color? = nil,
+    labelQuinary: Color? = nil,
     placeholder: Color? = nil,
     link: Color? = nil,
     background: Color? = nil,
@@ -44,6 +42,7 @@ public struct DSColorTheme: Sendable {
     backgroundTertiary: Color? = nil,
     groupedBackground: Color? = nil,
     groupedBackgroundSecondary: Color? = nil,
+    groupedBackgroundTertiary: Color? = nil,
     fill: Color? = nil,
     fillSecondary: Color? = nil,
     fillTertiary: Color? = nil,
@@ -55,14 +54,6 @@ public struct DSColorTheme: Sendable {
     accentBackground: Color? = nil,
     accentLabel: Color? = nil,
     accentProminentLabel: Color? = nil,
-    secondaryAccent: Color? = nil,
-    secondaryAccentBackground: Color? = nil,
-    secondaryAccentLabel: Color? = nil,
-    secondaryAccentProminentLabel: Color? = nil,
-    tertiaryAccent: Color? = nil,
-    tertiaryAccentBackground: Color? = nil,
-    tertiaryAccentLabel: Color? = nil,
-    tertiaryAccentProminentLabel: Color? = nil,
     error: Color? = nil,
     errorBackground: Color? = nil,
     errorLabel: Color? = nil,
@@ -79,9 +70,6 @@ public struct DSColorTheme: Sendable {
     infoBackground: Color? = nil,
     infoLabel: Color? = nil,
     infoProminentLabel: Color? = nil,
-    inverseBackground: Color? = nil,
-    inverseLabel: Color? = nil,
-    inverseAccent: Color? = nil,
     dimming: Color? = nil,
     shadow: Color? = nil
   ) {
@@ -89,6 +77,7 @@ public struct DSColorTheme: Sendable {
     labelSecondaryStyle = DSThemeStyle(labelSecondary, default: .secondary)
     labelTertiaryStyle = DSThemeStyle(labelTertiary, default: .tertiary)
     labelQuaternaryStyle = DSThemeStyle(labelQuaternary, default: .quaternary)
+    labelQuinaryStyle = DSThemeStyle(labelQuinary, default: .quinary)
     placeholderStyle = DSThemeStyle(placeholder, default: .placeholder)
     linkStyle = DSThemeStyle(link, default: .link)
     backgroundStyle = DSThemeStyle(background, default: .background)
@@ -96,6 +85,7 @@ public struct DSColorTheme: Sendable {
     backgroundTertiaryStyle = DSThemeStyle(backgroundTertiary, default: .backgroundTertiary)
     self.groupedBackground = groupedBackground ?? DSLibraryColor.groupedBackground
     self.groupedBackgroundSecondary = groupedBackgroundSecondary ?? DSLibraryColor.groupedBackgroundSecondary
+    self.groupedBackgroundTertiary = groupedBackgroundTertiary ?? DSLibraryColor.groupedBackgroundTertiary
     fillStyle = DSThemeStyle(fill, default: .fill)
     fillSecondaryStyle = DSThemeStyle(fillSecondary, default: .fillSecondary)
     fillTertiaryStyle = DSThemeStyle(fillTertiary, default: .fillTertiary)
@@ -109,20 +99,6 @@ public struct DSColorTheme: Sendable {
       background: accentBackground,
       label: accentLabel,
       prominentLabel: accentProminentLabel
-    )
-    secondaryAccentColors = DSColorFamilyColors(
-      customBase: secondaryAccent,
-      defaultBase: DSLibraryColor.accent,
-      background: secondaryAccentBackground,
-      label: secondaryAccentLabel,
-      prominentLabel: secondaryAccentProminentLabel
-    )
-    tertiaryAccentColors = DSColorFamilyColors(
-      customBase: tertiaryAccent,
-      defaultBase: DSLibraryColor.accent,
-      background: tertiaryAccentBackground,
-      label: tertiaryAccentLabel,
-      prominentLabel: tertiaryAccentProminentLabel
     )
     errorColors = DSColorFamilyColors(
       customBase: error,
@@ -152,9 +128,6 @@ public struct DSColorTheme: Sendable {
       label: infoLabel,
       prominentLabel: infoProminentLabel
     )
-    self.inverseBackground = inverseBackground ?? DSLibraryColor.inverseBackground
-    self.inverseLabel = inverseLabel ?? DSLibraryColor.inverseLabel
-    self.inverseAccent = inverseAccent ?? DSLibraryColor.inverseAccent
     self.dimming = dimming ?? DSLibraryColor.dimming
     self.shadow = shadow ?? DSLibraryColor.shadow
   }

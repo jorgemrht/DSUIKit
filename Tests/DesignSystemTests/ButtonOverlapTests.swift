@@ -2,12 +2,8 @@
 import SwiftUI
 import Testing
 
-/// Without enough room, as on the watch or with the largest text size, a component must not draw its buttons over its
-/// text. The tests measure frames, not pixels, so the font does not matter. What the watch draws in a layout of its own
-/// is only covered on a watchOS simulator.
 @MainActor
 struct ButtonOverlapTests {
-  /// The watch runs out of room with its default text size, the other platforms with the largest ones.
   private static var textSize: DynamicTypeSize {
     #if os(watchOS)
     .large
@@ -16,7 +12,6 @@ struct ButtonOverlapTests {
     #endif
   }
 
-  /// The watch does not draw a button wider than its own screen, so the smallest one sets the limit.
   private static let fullWidth: CGFloat = 130
   nonisolated private static let screens = [CGSize(width: 162, height: 150), CGSize(width: 211, height: 190)]
 

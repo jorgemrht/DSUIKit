@@ -7,6 +7,7 @@ extension DSColorTheme {
     case .labelSecondary: .style(labelSecondaryStyle)
     case .labelTertiary: .style(labelTertiaryStyle)
     case .labelQuaternary: .style(labelQuaternaryStyle)
+    case .labelQuinary: .style(labelQuinaryStyle)
     case .placeholder: .style(placeholderStyle)
     case .link: .style(linkStyle)
     case .background: .style(backgroundStyle)
@@ -20,11 +21,9 @@ extension DSColorTheme {
     case .separator: .style(separatorStyle)
     case .groupedBackground: .color(groupedBackground)
     case .groupedBackgroundSecondary: .color(groupedBackgroundSecondary)
+    case .groupedBackgroundTertiary: .color(groupedBackgroundTertiary)
     case .separatorOpaque: .color(separatorOpaque)
     case let .family(family, member): .color(colors(of: family).color(for: member))
-    case .inverseBackground: .color(inverseBackground)
-    case .inverseLabel: .color(inverseLabel)
-    case .inverseAccent: .color(inverseAccent)
     case .dimming: .color(dimming)
     case .shadow: .color(shadow)
     }
@@ -73,8 +72,6 @@ extension DSColorTheme {
   func colors(of family: DSColorFamily) -> DSColorFamilyColors {
     switch family {
     case .accent: accentColors
-    case .secondaryAccent: secondaryAccentColors
-    case .tertiaryAccent: tertiaryAccentColors
     case .error: errorColors
     case .success: successColors
     case .warning: warningColors
@@ -87,7 +84,7 @@ extension DSColorRole {
   func yieldsToSelection(in prominence: BackgroundProminence) -> Bool {
     guard prominence == .increased else { return false }
     return switch self {
-    case .label, .labelSecondary, .labelTertiary, .labelQuaternary: true
+    case .label, .labelSecondary, .labelTertiary, .labelQuaternary, .labelQuinary: true
     default: false
     }
   }

@@ -6,6 +6,7 @@ struct DSFieldLayout<Field: View, Support: View>: View {
   let title: LocalizedStringResource?
   let state: DSTextFieldState
   let appearance: DSTextFieldAppearance
+  let hasMessage: Bool
   @ViewBuilder let field: Field
   @ViewBuilder let support: Support
 
@@ -13,8 +14,9 @@ struct DSFieldLayout<Field: View, Support: View>: View {
     VStack(alignment: .leading, spacing: .spacingXXXS) {
       if let title {
         Text(title)
-          .font(.subheadline)
           .foregroundStyle(appearance.labelColor(state: state, isEnabled: isEnabled))
+          .modifier(DSErrorSymbol(isShown: state == .error && !hasMessage, color: appearance.error))
+          .font(.subheadline)
           .accessibilityHidden(true)
       }
 
@@ -27,6 +29,7 @@ struct DSFieldLayout<Field: View, Support: View>: View {
 
 struct DSNativeTextFieldStyle: ViewModifier {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
+  @Environment(\.dsTheme) private var theme
   @Environment(\.isEnabled) private var isEnabled
 
   let variant: DSTextFieldVariant
@@ -35,9 +38,13 @@ struct DSNativeTextFieldStyle: ViewModifier {
   let state: DSTextFieldState
 
   func body(content: Content) -> some View {
+    let color = appearance.contentColor(isEnabled: isEnabled, in: theme.colors)
+
     shaped(content)
       .tint(appearance.tintColor(state: state))
-      .foregroundStyle(appearance.contentColor(isEnabled: isEnabled))
+      .dsRestoresEnvironment(color == nil)
+      .foregroundStyle(color.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.clear))
+      .dsSavesEnvironment()
   }
 
   private func shaped(_ content: Content) -> some View {
@@ -55,10 +62,13 @@ struct DSNativeTextFieldStyle: ViewModifier {
     case .automatic:
       content.textFieldStyle(.automatic)
     case .plain:
+      #if os(watchOS)
+      content.textFieldStyle(.automatic)
+      #else
       content.textFieldStyle(.plain)
+      #endif
     case .bordered:
       #if os(tvOS) || os(watchOS)
-      // Apple's `.bordered` draws nothing on tvOS 27 and watchOS 27, not even the text.
       content.textFieldStyle(.automatic)
       #else
       content.textFieldStyle(.bordered)

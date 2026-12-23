@@ -17,6 +17,10 @@ public extension DSColorTheme {
     setting(\.labelQuaternaryStyle, to: style)
   }
 
+  func labelQuinary(_ style: some ShapeStyle) -> Self {
+    setting(\.labelQuinaryStyle, to: style)
+  }
+
   func placeholder(_ style: some ShapeStyle) -> Self {
     setting(\.placeholderStyle, to: style)
   }

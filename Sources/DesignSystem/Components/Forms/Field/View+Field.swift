@@ -39,7 +39,7 @@ public extension View {
     dsResolved(field) { content, form in
       content
         .onChange(of: value) {
-          form.validation.wrappedValue.validate(field, value: value, using: validator)
+          _ = form.validation.wrappedValue.update(field, value: value, using: validator)
         }
         .dsFieldContext(result: form.validation.wrappedValue[field], focus: .local)
     }
@@ -48,10 +48,11 @@ public extension View {
 
 private extension View {
   func dsResolved<Field: Hashable & CaseIterable>(
-    _: Field,
+    _ field: Field,
     @ViewBuilder build: @escaping (Self, DSResolvedForm<Field>) -> some View
   ) -> some View {
     DSFormResolver(source: self, build: build)
+      .dsScrollTarget(field)
   }
 
   func dsResolvedFocus<Field: Hashable & CaseIterable>(
@@ -117,12 +118,9 @@ private struct DSFocusModifier<Field: Hashable & CaseIterable>: ViewModifier {
 
   private func submit() {
     let result = validate()
-    if let next {
-      if let message = result.message {
-        message.announce(in: locale)
-      } else {
-        focus.wrappedValue = next
-      }
+    if let target = form.order.focus(afterReturnOn: field, result: result) {
+      focus.wrappedValue = target
+      result.message?.announce(in: locale)
     } else if let invalid = form.validation.wrappedValue.firstBlocking(in: form.order) {
       if form.order.contains(invalid) {
         focus.wrappedValue = invalid
@@ -169,6 +167,6 @@ private struct DSFieldModifier<Field: Hashable & CaseIterable, Validator: DSVali
 
   @discardableResult
   private func validate() -> DSValidationResult {
-    form.validation.wrappedValue.validate(field, value: value, using: validator)
+    form.validation.wrappedValue.update(field, value: value, using: validator)
   }
 }

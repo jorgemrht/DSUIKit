@@ -40,6 +40,7 @@ struct LabelsShowcase: View {
         Label { Text(.labelsReady) } icon: { Image(systemSymbol: .checkmark) }
           .labelStyle(.ds(iconTint: .dsSuccess))
       }
+      .labelReservedIconWidth(.iconSizeM)
 
       ShowcaseGroup(title: .labelsGroupStatus) {
         Label { Text(.labelsReady) } icon: { Image(systemSymbol: .success) }
@@ -51,6 +52,7 @@ struct LabelsShowcase: View {
         Label { Text(.labelsInfo) } icon: { Image(systemSymbol: .info) }
           .labelStyle(.ds(status: .info))
       }
+      .labelReservedIconWidth(.iconSizeM)
 
       ShowcaseGroup(title: .labelsGroupFigure) {
         LabeledContent {
@@ -97,11 +99,10 @@ struct LabelsShowcase: View {
         } icon: {
           Text(.labelsAvatarInitials)
             .font(.subheadline.weight(.bold))
-            .frame(width: .iconSizeL, height: .iconSizeL)
-            .background(.dsFill, in: .circle)
+            .modifier(AvatarSample())
             .accessibilityHidden(true)
         }
-        .labelStyle(.ds(spacing: .spacingS))
+        .labelStyle(.ds(spacing: .spacingS, alignment: .center))
 
         Label {
           VStack(alignment: .leading, spacing: .spacingXXXS) {
@@ -113,12 +114,25 @@ struct LabelsShowcase: View {
         } icon: {
           Image(systemSymbol: .nobodyConnected)
             .font(.title3)
-            .frame(width: .iconSizeL, height: .iconSizeL)
-            .background(.dsFill, in: .circle)
+            .modifier(AvatarSample())
         }
-        .labelStyle(.ds(spacing: .spacingS))
+        .labelStyle(.ds(spacing: .spacingS, alignment: .center))
       }
     }
+  }
+}
+
+private struct AvatarSample: ViewModifier {
+  #if os(tvOS)
+  @ScaledMetric private var size = CGFloat.controlSizeXL
+  #else
+  @ScaledMetric private var size = CGFloat.iconSizeL
+  #endif
+
+  func body(content: Content) -> some View {
+    content
+      .frame(width: size, height: size)
+      .background(.dsFill, in: .circle)
   }
 }
 
@@ -153,7 +167,8 @@ struct SkeletonShowcase: View {
           .toggleStyle(.dsCheckbox)
 
         ProgressView(value: 0.6) { Text(.skeletonUploading) } currentValueLabel: { Text(0.6, format: .percent) }
-          .progressViewStyle(.dsLinear)
+          .progressViewStyle(.linear)
+          .tint(.dsAccent)
 
         Label { Text(.skeletonContinue) } icon: { Image(systemSymbol: .chevron) }
           .labelStyle(.ds(iconEdge: .trailing))
@@ -166,11 +181,12 @@ struct SkeletonShowcase: View {
           .buttonStyle(.dsSecondary)
           .buttonSizing(.flexible)
       }
-      .dsSkeleton(isLoading, appearance: isTinted ? .tinted(.dsAccent) : .default)
+      .dsSkeleton(isLoading, message: .loadingMessage, appearance: isTinted ? .tinted(.dsAccent) : .default)
 
       Spacer(minLength: .spacingS)
     }
     .padding(.horizontal, .spacingS)
+    .padding(.top, .spacingS)
     .dsScreenScroll()
     .background(.dsBackground)
   }
@@ -185,7 +201,6 @@ struct SkeletonShowcase: View {
         Text(item.subtitle)
           .foregroundStyle(.dsLabel.secondary)
       }
-      Spacer(minLength: 0)
     }
     .frame(maxWidth: .infinity, alignment: .leading)
   }
@@ -205,7 +220,7 @@ private struct SkeletonItem: Identifiable {
   let title: LocalizedStringResource
   let subtitle: LocalizedStringResource
 
-  static let variants: [DSCardVariant] = [.filled, .elevated, .bordered]
+  static let variants: [DSCardVariant] = [.background, .shadow, .bordered]
 
   static func items(isLoading: Bool) -> [Self] {
     isLoading ? placeholders : loaded
@@ -266,6 +281,7 @@ struct LoadMoreShowcase: View {
 
       ForEach(0 ..< count, id: \.self) { index in
         Text(.loadMoreRow(number: index + 1))
+          .showcaseFocusStop()
       }
 
       if count < limit {
@@ -366,7 +382,7 @@ struct ScreenScrollShowcase: View {
 
   var body: some View {
     VStack(spacing: .spacingS) {
-      HStack(spacing: .spacingS) {
+      ShowcaseRow {
         Button(.screenScrollFewer) {
           rows = max(1, rows - 1)
         }
@@ -398,6 +414,10 @@ struct ScreenScrollShowcase: View {
         .buttonSizing(.flexible)
     }
     .padding(.horizontal, .spacingS)
+    .padding(.top, .spacingS)
+    #if os(macOS) || targetEnvironment(macCatalyst)
+    .padding(.bottom, .spacingS)
+    #endif
     .dsScreenScroll()
     .background(.dsBackground)
   }

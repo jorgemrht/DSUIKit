@@ -2,8 +2,6 @@
 import SwiftUI
 import Testing
 
-/// The fields have no text, whose edges can change between two renders. Only a tvOS or watchOS simulator can catch a
-/// bordered field that draws nothing, and only macOS draws the shape of the border.
 @MainActor
 struct TextFieldBorderTests {
   #if os(tvOS) || os(watchOS)
@@ -33,13 +31,12 @@ struct TextFieldBorderTests {
   }
 
   @Test func `a text area follows its corner style`() throws {
-    let system = try pixels(of: DSTextArea(text: .constant(""), minLines: 2))
-    let capsule = try pixels(of: DSTextArea(text: .constant(""), minLines: 2, cornerStyle: .capsule))
+    let system = try pixels(of: DSTextArea(text: .constant(""), prompt: "", minLines: 2))
+    let capsule = try pixels(of: DSTextArea(text: .constant(""), prompt: "", minLines: 2, cornerStyle: .capsule))
 
     #expect(capsule != system)
   }
 
-  /// `ImageRenderer` does not draw an AppKit control.
   private func pixels(of content: some View) throws -> Data {
     let bounds = CGRect(x: 0, y: 0, width: 200, height: 80)
     let host = NSHostingView(rootView: content.padding().environment(\.colorScheme, .light))

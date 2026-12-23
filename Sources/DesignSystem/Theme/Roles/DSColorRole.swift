@@ -5,6 +5,7 @@ enum DSColorRole: Hashable {
   case labelSecondary
   case labelTertiary
   case labelQuaternary
+  case labelQuinary
   case placeholder
   case link
   case background
@@ -12,6 +13,7 @@ enum DSColorRole: Hashable {
   case backgroundTertiary
   case groupedBackground
   case groupedBackgroundSecondary
+  case groupedBackgroundTertiary
   case fill
   case fillSecondary
   case fillTertiary
@@ -20,9 +22,6 @@ enum DSColorRole: Hashable {
   case separator
   case separatorOpaque
   case family(DSColorFamily, DSColorFamily.Member)
-  case inverseBackground
-  case inverseLabel
-  case inverseAccent
   case dimming
   case shadow
 }
@@ -33,6 +32,7 @@ extension DSColorRole: CaseIterable {
     .labelSecondary,
     .labelTertiary,
     .labelQuaternary,
+    .labelQuinary,
     .placeholder,
     .link,
     .background,
@@ -40,6 +40,7 @@ extension DSColorRole: CaseIterable {
     .backgroundTertiary,
     .groupedBackground,
     .groupedBackgroundSecondary,
+    .groupedBackgroundTertiary,
     .fill,
     .fillSecondary,
     .fillTertiary,
@@ -47,9 +48,6 @@ extension DSColorRole: CaseIterable {
     .fillQuinary,
     .separator,
     .separatorOpaque,
-    .inverseBackground,
-    .inverseLabel,
-    .inverseAccent,
     .dimming,
     .shadow
   ] + DSColorFamily.allCases.flatMap { family in
@@ -60,12 +58,12 @@ extension DSColorRole: CaseIterable {
 extension DSColorRole {
   var storesColor: Bool {
     switch self {
-    case .label, .labelSecondary, .labelTertiary, .labelQuaternary, .placeholder, .link,
+    case .label, .labelSecondary, .labelTertiary, .labelQuaternary, .labelQuinary, .placeholder, .link,
          .background, .backgroundSecondary, .backgroundTertiary,
          .fill, .fillSecondary, .fillTertiary, .fillQuaternary, .fillQuinary, .separator:
       false
-    case .groupedBackground, .groupedBackgroundSecondary, .separatorOpaque, .family,
-         .inverseBackground, .inverseLabel, .inverseAccent, .dimming, .shadow:
+    case .groupedBackground, .groupedBackgroundSecondary, .groupedBackgroundTertiary, .separatorOpaque,
+         .family, .dimming, .shadow:
       true
     }
   }

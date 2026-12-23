@@ -1,14 +1,19 @@
 import SwiftUI
 
 public extension View {
-  func dsLoading(_ isLoading: Bool, message: LocalizedStringResource? = nil) -> some View {
-    modifier(DSLoadingModifier(isLoading: isLoading, message: message))
+  func dsLoading(
+    _ isLoading: Bool,
+    message: LocalizedStringResource? = nil,
+    in shape: some Shape = Rectangle()
+  ) -> some View {
+    modifier(DSLoadingModifier(isLoading: isLoading, message: message, shape: shape))
   }
 }
 
-private struct DSLoadingModifier: ViewModifier {
+private struct DSLoadingModifier<Veil: Shape>: ViewModifier {
   let isLoading: Bool
   let message: LocalizedStringResource?
+  let shape: Veil
 
   func body(content: Content) -> some View {
     content
@@ -18,9 +23,9 @@ private struct DSLoadingModifier: ViewModifier {
         ZStack {
           if isLoading {
             ZStack {
-              Rectangle()
+              shape
                 .fill(.dsDimming)
-                .contentShape(.rect)
+                .contentShape(shape)
 
               indicator
             }
@@ -32,9 +37,19 @@ private struct DSLoadingModifier: ViewModifier {
   }
 
   private var indicator: some View {
+    #if os(watchOS)
+    ViewThatFits(in: .horizontal) {
+      progress.fixedSize()
+      progress
+    }
+    .fixedSize(horizontal: false, vertical: true)
+    .progressViewStyle(.circular)
+    .dsCard(.shadow, padding: .spacingS)
+    #else
     progress
-      .progressViewStyle(.dsCircular)
-      .dsCard(.elevated)
+      .progressViewStyle(.circular)
+      .dsCard(.shadow)
+    #endif
   }
 
   @ViewBuilder
@@ -42,6 +57,10 @@ private struct DSLoadingModifier: ViewModifier {
     if let message {
       ProgressView {
         Text(message)
+          #if os(watchOS)
+          .multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
+          #endif
       }
     } else {
       ProgressView()
@@ -55,6 +74,15 @@ private struct DSLoadingModifier: ViewModifier {
     Text(verbatim: "Screen content")
       .frame(maxWidth: .infinity, maxHeight: .infinity)
       .dsLoading(true, message: "Loading…")
+  }
+}
+
+#Preview("Loading on a card") {
+  DSThemePreview {
+    Text(verbatim: "Card content")
+      .frame(maxWidth: .infinity, minHeight: 200)
+      .dsCard()
+      .dsLoading(true, in: .rect(cornerRadius: .cornerRadiusL))
   }
 }
 

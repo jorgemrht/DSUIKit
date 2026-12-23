@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension DSSystemSymbol {
+  @usableFromInline static let copy = Self("doc.on.doc")
+  @usableFromInline static let copied = Self("checkmark")
+}
+
 public struct DSCopyButton: View {
   private let title: LocalizedStringResource
   private let copiedTitle: LocalizedStringResource
@@ -14,8 +19,8 @@ public struct DSCopyButton: View {
   public init(
     _ title: LocalizedStringResource,
     copiedTitle: LocalizedStringResource,
-    systemSymbol: DSSystemSymbol = DSSystemSymbol("doc.on.doc"),
-    copiedSystemSymbol: DSSystemSymbol = DSSystemSymbol("checkmark"),
+    systemSymbol: DSSystemSymbol = .copy,
+    copiedSystemSymbol: DSSystemSymbol = .copied,
     action: @escaping () -> Void
   ) {
     self.title = title

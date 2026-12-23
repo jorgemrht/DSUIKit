@@ -10,7 +10,8 @@ struct GlassShowcase: View {
       texts
       icons
       iconSizing
-      fabs
+      primaryIcons
+      iconAboveContent
       #endif
     }
   }
@@ -32,6 +33,7 @@ private extension GlassShowcase {
     ShowcaseGroup(title: .glassGroupText) {
       Button(.glassText) {}.buttonStyle(.dsGlass)
       Button(.glassTextProminent) {}.buttonStyle(.dsGlassProminent)
+      Button(.glassDelete, role: .destructive) {}.buttonStyle(.dsGlass)
       Button(.glassText) {}.buttonStyle(.dsGlass).disabled(true)
     }
   }
@@ -68,14 +70,14 @@ private extension GlassShowcase {
     }
 
     ShowcaseGroup(title: .glassGroupButtonGroup) {
-      ShowcaseOptions {
+      ShowcaseOptions(minimumWidth: .controlSizeXL * 2) {
         ShowcaseOption(title: .glassGroupSpacingDefault) {
-          DSGlassButtonGroup {
+          GlassEffectContainer(spacing: .spacingS) {
             glassPair
           }
         }
         ShowcaseOption(title: .glassGroupSpacingSmall) {
-          DSGlassButtonGroup(spacing: .spacingXXXS) {
+          GlassEffectContainer(spacing: .spacingXXXS) {
             glassPair
           }
         }
@@ -97,19 +99,33 @@ private extension GlassShowcase {
     }
   }
 
-  @ViewBuilder
-  var fabs: some View {
-    ShowcaseGroup(title: .glassGroupFab) {
+  var primaryIcons: some View {
+    ShowcaseGroup(title: .glassGroupPrimaryTint) {
       ShowcaseOptions {
-        ForEach(ShowcaseFABTint.allCases) { tint in
-          ShowcaseOption(title: tint.title) {
-            Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB(tint: tint.style))
-          }
+        ShowcaseOption(title: .optionTintAccent) {
+          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassIcon(hierarchy: .primary, tint: .dsAccent))
+        }
+        ShowcaseOption(title: .optionTintSuccess) {
+          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassIcon(hierarchy: .primary, tint: .dsSuccess))
         }
         ShowcaseOption(title: .optionDisabled) {
-          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassFAB).disabled(true)
+          Button(.glassAdd, systemSymbol: .add) {}.buttonStyle(.dsGlassIcon(hierarchy: .primary)).disabled(true)
         }
       }
+    }
+  }
+
+  var iconAboveContent: some View {
+    ShowcaseGroup(title: .glassGroupAboveContent) {
+      Text(.glassContentBelow)
+        .frame(maxWidth: .infinity, minHeight: .controlSizeXL * 2, alignment: .topLeading)
+        .dsCard()
+        .overlay(alignment: .bottomTrailing) {
+          Button(.glassAdd, systemSymbol: .add) {}
+            .buttonStyle(.dsGlassIcon(hierarchy: .primary))
+            .controlSize(.large)
+            .padding(.spacingS)
+        }
     }
   }
 

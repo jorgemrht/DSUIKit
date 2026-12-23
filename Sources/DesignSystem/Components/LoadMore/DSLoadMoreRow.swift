@@ -16,7 +16,7 @@ public struct DSLoadMoreRow: View {
     ZStack {
       if isLoading {
         ProgressView()
-          .progressViewStyle(.dsCircular)
+          .progressViewStyle(.circular)
       }
     }
     .frame(maxWidth: .infinity, minHeight: .controlSizeS)

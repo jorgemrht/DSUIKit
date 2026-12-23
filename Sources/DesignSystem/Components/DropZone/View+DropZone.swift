@@ -40,11 +40,12 @@ struct DSDropZoneModifier<Item: Transferable>: ViewModifier {
         cornerStyle
           .border(
             isTargeted ? AnyShapeStyle(.dsAccent) : AnyShapeStyle(.dsLabel.secondary),
-            style: StrokeStyle(lineWidth: 1.5, dash: [5])
+            style: DSDropZonePhase.border(isTargeted: isTargeted),
+            padding: padding
           )
           .allowsHitTesting(false)
       }
-      .contentShape(cornerStyle.shape)
+      .contentShape(cornerStyle.shape(padding: padding))
       .dropDestination(for: Item.self, isEnabled: isEnabled, action: action)
       .onDropSessionUpdated { session in
         isTargeted = DSDropZonePhase.isTargeted(session.phase)
@@ -53,6 +54,10 @@ struct DSDropZoneModifier<Item: Transferable>: ViewModifier {
 }
 
 enum DSDropZonePhase {
+  static func border(isTargeted: Bool) -> StrokeStyle {
+    isTargeted ? StrokeStyle(lineWidth: 3) : StrokeStyle(lineWidth: 1.5, dash: [5])
+  }
+
   static func isTargeted(_ phase: DropSession.Phase) -> Bool {
     switch phase {
     case .entering, .active: true

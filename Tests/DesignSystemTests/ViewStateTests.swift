@@ -2,8 +2,6 @@
 import SwiftUI
 import Testing
 
-/// A view keeps its state only while its identity does not change, and an `if` around it changes it. These tests switch
-/// what can change while an app runs and check that the views below are still the same ones.
 @MainActor
 struct ViewStateTests {
   private static let accent = DSTheme(colors: DSColorTheme(accent: .orange))
@@ -20,21 +18,133 @@ struct ViewStateTests {
     }
   }
 
+  @Test func `disabling a field or changing the theme keeps its state`() throws {
+    let theme = DSTheme(colors: DSColorTheme(labelTertiary: .green))
+    try expectOneIdentity([(DSTheme.default, true), (.default, false), (theme, false)]) { value, log in
+      IdentityProbe(log: log).dsTextField(.bordered).disabled(!value.1).dsTheme(value.0)
+    }
+  }
+
+  @Test func `changing the variant or the theme of a card keeps its state`() throws {
+    let grouped = DSTheme(colors: DSColorTheme(groupedBackgroundSecondary: .purple))
+    let values: [(DSCardVariant, DSTheme)] = [(.background, .default), (.shadow, grouped), (.bordered, .default)]
+    try expectOneIdentity(values) { value, log in
+      IdentityProbe(log: log).dsCard(value.0).dsTheme(value.1)
+    }
+  }
+
+  #if !os(tvOS) && !os(watchOS)
+  @Test func `changing the variant or the theme of a group box keeps its state`() throws {
+    let grouped = DSTheme(colors: DSColorTheme(groupedBackgroundSecondary: .purple))
+    let values: [(DSCardVariant, DSTheme)] = [(.background, .default), (.shadow, grouped), (.bordered, .default)]
+    try expectOneIdentity(values) { value, log in
+      GroupBox { IdentityProbe(log: log) }.groupBoxStyle(.ds(value.0)).dsTheme(value.1)
+    }
+  }
+  #endif
+
   @Test func `the end of loading keeps the state of a skeleton`() throws {
     try expectOneIdentity([true, false, true]) { isLoading, log in
       IdentityProbe(log: log).dsSkeleton(isLoading)
     }
   }
 
-  #if !os(watchOS)
-  @Test func `disabling a menu keeps its state`() throws {
-    let theme = DSTheme(colors: DSColorTheme(accentProminentLabel: .black))
-    try expectOneIdentity([(theme, true), (theme, false), (.default, true)]) { value, log in
+  @Test func `disabling a control or changing the color of its label keeps its state`() throws {
+    try expectOneIdentity([(Color.black, true), (.black, false), (nil, true)]) { value, log in
       IdentityProbe(log: log)
-        .dsMenu(.primary)
+        .modifier(DSEnabledForeground(color: value.0, kind: .prominent))
+        .disabled(!value.1)
+    }
+  }
+
+  #if os(macOS)
+  @Test func `a window that becomes inactive and active again keeps the state of a button`() throws {
+    let theme = DSTheme(colors: DSColorTheme(errorProminentLabel: .black))
+    for style in [DSButtonStyle.dsPrimary, .dsGlass, .dsGlassProminent, .dsIcon(hierarchy: .primary)] {
+      try expectOneIdentity([true, false, true]) { isActive, log in
+        Button(role: .destructive) {} label: { IdentityProbe(log: log) }
+          .buttonStyle(style)
+          .labelStyle(.titleAndIcon)
+          .dsTheme(theme)
+          .environment(\.appearsActive, isActive)
+      }
+    }
+  }
+  #endif
+
+  @Test func `an error that appears keeps the state of the field and of its texts`() throws {
+    let error = DSValidationResult.invalid("Wrong")
+    try expectOneIdentity([DSTextFieldState.normal, .error, .normal]) { state, log in
+      IdentityProbe(log: log).dsTextField(title: "Title", state: state)
+    }
+    try expectOneIdentity([DSTextFieldState.normal, .error, .normal]) { state, log in
+      IdentityProbe(log: log).modifier(DSErrorSymbol(isShown: state == .error, color: DSAppearanceColor(.dsError)))
+    }
+    try expectOneIdentity([DSValidationResult?.none, error, .valid]) { result, log in
+      IdentityProbe(log: log).dsFieldMessage(result)
+    }
+    try expectOneIdentity([DSValidationResult?.none, error, .valid]) { result, log in
+      IdentityProbe(log: log).dsTextField(title: "Title").dsFieldContext(result: result, focus: .local)
+    }
+  }
+
+  @Test(arguments: [ButtonRole.destructive, nil])
+  func `disabling a button without a border or changing its theme keeps its state`(role: ButtonRole?) throws {
+    let theme = DSTheme(colors: DSColorTheme(label: .green, accent: .orange, error: .blue))
+    for style in [DSButtonStyle.dsTertiary, .dsIcon] {
+      try expectOneIdentity([(theme, true), (theme, false), (.default, true)]) { value, log in
+        Button(role: role) {} label: { IdentityProbe(log: log) }
+          .buttonStyle(style)
+          .disabled(!value.1)
+          .dsTheme(value.0)
+      }
+    }
+  }
+
+  @Test(arguments: [ButtonRole.destructive, nil])
+  func `disabling a secondary or glass button or changing its theme keeps its state`(role: ButtonRole?) throws {
+    let theme = DSTheme(colors: DSColorTheme(accent: .orange, error: .blue))
+    for style in [DSButtonStyle.dsSecondary, .dsIcon(hierarchy: .secondary), .dsGlass, .dsGlassIcon] {
+      try expectOneIdentity([(theme, true), (theme, false), (.default, true)]) { value, log in
+        Button(role: role) {} label: { IdentityProbe(log: log) }
+          .buttonStyle(style)
+          .labelStyle(.titleAndIcon)
+          .disabled(!value.1)
+          .dsTheme(value.0)
+      }
+    }
+  }
+
+  @Test func `the prominent label of a theme keeps the state of a button`() throws {
+    let theme = DSTheme(colors: DSColorTheme(accentProminentLabel: .white))
+    for style in [DSButtonStyle.dsPrimary, .dsGlassProminent, .dsIcon(hierarchy: .primary)] {
+      try expectOneIdentity([DSTheme.default, theme, .default]) { theme, log in
+        Button {} label: { IdentityProbe(log: log) }
+          .buttonStyle(style)
+          .labelStyle(.titleAndIcon)
+          .dsTheme(theme)
+      }
+    }
+  }
+
+  #if !os(watchOS)
+  @Test(arguments: DSButtonHierarchy.allCases)
+  func `disabling a menu or changing its theme keeps the state apple's menu keeps`(hierarchy: DSButtonHierarchy) async throws {
+    let theme = DSTheme(colors: DSColorTheme(accent: .orange, accentProminentLabel: .black))
+    let values = [(theme, true), (theme, false), (.default, true)]
+    let apple = try await hostedIdentities(values) { value, log in
+      hierarchy.kind.styled(Menu {} label: { IdentityProbe(log: log) }.menuStyle(.button))
         .disabled(!value.1)
         .dsTheme(value.0)
     }
+    let styled = try await hostedIdentities(values) { value, log in
+      Menu {} label: { IdentityProbe(log: log) }
+        .menuStyle(.ds(hierarchy))
+        .disabled(!value.1)
+        .dsTheme(value.0)
+    }
+    try #require(apple > 0)
+    #expect(styled == apple)
   }
   #endif
 
@@ -84,14 +194,36 @@ struct ViewStateTests {
     _ values: [Value],
     @ViewBuilder content: (Value, IdentityLog) -> some View
   ) throws {
+    #expect(try identities(values, content: content) == 1)
+  }
+
+  private func identities<Value>(
+    _ values: [Value],
+    @ViewBuilder content: (Value, IdentityLog) -> some View
+  ) throws -> Int {
     let log = IdentityLog()
     let renderer = try ImageRenderer(content: content(#require(values.first), log))
     for value in values {
       renderer.content = content(value, log)
-      _ = renderer.cgImage
+      _ = try #require(renderer.cgImage)
     }
-    #expect(log.identities.count == 1)
+    return log.identities.count
   }
+
+  #if !os(watchOS)
+  private func hostedIdentities<Value>(
+    _ values: [Value],
+    @ViewBuilder content: (Value, IdentityLog) -> some View
+  ) async throws -> Int {
+    let log = IdentityLog()
+    let window = try HostWindow(content(#require(values.first), log))
+    for value in values {
+      window.show(content(value, log))
+      try await window.settle()
+    }
+    return log.identities.count
+  }
+  #endif
 
   private func sized(_ content: some View) -> some View {
     content.frame(width: 90, height: 20).environment(\.colorScheme, .light)
@@ -122,7 +254,6 @@ private struct IdentityProbe: View {
 }
 
 #if os(macOS) || os(iOS) || os(visionOS)
-/// `ImageRenderer` does not draw a form, so these run in a window.
 @MainActor
 struct FormStateTests {
   enum ThemeCase: CaseIterable {
@@ -157,7 +288,6 @@ struct FormStateTests {
     let hidden = try await pixels(of: sample.formStyle(.grouped).scrollContentBackground(.hidden))
 
     #if !os(visionOS)
-    // On visionOS Apple's form has no background of its own.
     #expect(apple != hidden)
     #endif
     #expect(try await pixels(of: sample.formStyle(.ds)) == apple)
@@ -194,7 +324,6 @@ struct FormStateTests {
   #endif
 
   #if os(macOS)
-  /// One theme at a time: SwiftUI has a single focus, so another window would take it.
   @Test(.serialized, arguments: ThemeCase.allCases)
   func `switching the theme keeps the text being typed, its focus and the scroll position`(themeCase: ThemeCase) async throws {
     let window = HostWindow(TypingForm().dsTheme(.default))
@@ -243,79 +372,6 @@ struct FormStateTests {
     let window = HostWindow(content.environment(\.colorScheme, .light))
     try await window.settle()
     return try #require(window.pixels)
-  }
-}
-
-@MainActor
-private final class HostWindow {
-  private static let bounds = CGRect(x: 0, y: 0, width: 300, height: 300)
-
-  #if os(macOS)
-  let window = NSWindow(contentRect: bounds, styleMask: .borderless, backing: .buffered, defer: false)
-  private let host: NSHostingView<AnyView>
-
-  init(_ content: some View) {
-    host = NSHostingView(rootView: AnyView(content))
-    window.isReleasedWhenClosed = false
-    window.contentView = host
-  }
-
-  var pixels: Data? {
-    guard let image = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return nil }
-    host.cacheDisplay(in: host.bounds, to: image)
-    return image.tiffRepresentation
-  }
-
-  func descendant<View: NSView>(_: View.Type, where isMatch: (View) -> Bool) -> View? {
-    var pending: [NSView] = [host]
-    while let view = pending.popLast() {
-      if let match = view as? View, isMatch(match) { return match }
-      pending.append(contentsOf: view.subviews.reversed())
-    }
-    return nil
-  }
-  #else
-  private let window = UIWindow(frame: bounds)
-  private let host: UIHostingController<AnyView>
-
-  init(_ content: some View) {
-    host = UIHostingController(rootView: AnyView(content))
-    window.rootViewController = host
-    window.isHidden = false
-  }
-
-  var pixels: Data? {
-    let format = UIGraphicsImageRendererFormat()
-    format.scale = 1
-    return UIGraphicsImageRenderer(bounds: Self.bounds, format: format).image { context in
-      host.view.layer.render(in: context.cgContext)
-    }
-    .pngData()
-  }
-
-  func descendant<View: UIView>(_: View.Type) -> View? {
-    var pending: [UIView] = [host.view]
-    while let view = pending.popLast() {
-      if let match = view as? View { return match }
-      pending.append(contentsOf: view.subviews.reversed())
-    }
-    return nil
-  }
-  #endif
-
-  /// The type of the root view stays the same, so only what the content does can change an identity.
-  func show(_ content: some View) {
-    host.rootView = AnyView(content)
-  }
-
-  func settle() async throws {
-    #if os(macOS)
-    host.layoutSubtreeIfNeeded()
-    #else
-    host.view.setNeedsLayout()
-    host.view.layoutIfNeeded()
-    #endif
-    try await Task.sleep(for: .milliseconds(50))
   }
 }
 #endif

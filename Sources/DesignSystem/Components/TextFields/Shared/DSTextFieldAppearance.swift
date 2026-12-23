@@ -38,16 +38,20 @@ public struct DSTextFieldAppearance: Sendable {
 
   func labelColor(state: DSTextFieldState, isEnabled: Bool) -> DSAppearanceColor {
     guard isEnabled else { return disabledContent }
-    return state == .error ? error : label
+    return state == .error ? errorText : label
   }
 
   func supportColor(state: DSTextFieldState, isEnabled: Bool) -> DSAppearanceColor {
     guard isEnabled else { return disabledContent }
-    return state == .error ? error : helper
+    return state == .error ? errorText : helper
   }
 
-  func contentColor(isEnabled: Bool) -> DSAppearanceColor {
-    isEnabled ? text : disabledContent
+  private var errorText: DSAppearanceColor {
+    #if os(visionOS)
+    text
+    #else
+    error
+    #endif
   }
 
   func accessoryColor(isEnabled: Bool) -> DSAppearanceColor {
@@ -58,7 +62,28 @@ public struct DSTextFieldAppearance: Sendable {
     isEnabled ? placeholder : disabledContent
   }
 
+  func promptColor(isEnabled: Bool, in colors: DSColorTheme) -> DSAppearanceColor? {
+    let color = placeholderColor(isEnabled: isEnabled)
+    return color.isApple(isEnabled ? .placeholder : .labelTertiary, in: colors) ? nil : color
+  }
+
+  func contentColor(isEnabled: Bool, in colors: DSColorTheme) -> DSAppearanceColor? {
+    #if os(macOS)
+    if !isEnabled, disabledContent.isApple(.labelTertiary, in: colors) {
+      return nil
+    }
+    #endif
+    return isEnabled ? text : disabledContent
+  }
+
   func tintColor(state: DSTextFieldState) -> DSAppearanceColor {
     state == .error ? error : tint
+  }
+}
+
+private extension DSAppearanceColor {
+  func isApple(_ role: DSColorRole, in colors: DSColorTheme) -> Bool {
+    guard case .role(role) = value, opacity == 1, case .system = colors.themeStyle(for: role) else { return false }
+    return true
   }
 }

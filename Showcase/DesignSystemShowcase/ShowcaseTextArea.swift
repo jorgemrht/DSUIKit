@@ -71,7 +71,7 @@ struct TextAreaShowcase: View {
         .textAreaTintedAppearance,
         text: text(.appearance),
         prompt: .textAreaPlaceholder,
-        appearance: .tinted(.dsSecondaryAccent)
+        appearance: .tinted(.dsSuccess)
       )
     }
 

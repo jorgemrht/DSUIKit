@@ -60,15 +60,11 @@ struct FormControlsShowcase: View {
 
     Form {
       Section {
-        LabeledContent(.formControlsCountry) {
-          Picker(.formControlsCountry, selection: $model.country) {
-            Text(.formControlsSelect).tag("")
-            ForEach(PreferencesModel.countries, id: \.self) { country in
-              Text(locale.localizedString(forRegionCode: country) ?? country).tag(country)
-            }
+        ShowcaseMenuPicker(title: .formControlsCountry, selection: $model.country) {
+          Text(.formControlsSelect).tag("")
+          ForEach(PreferencesModel.countries, id: \.self) { country in
+            Text(locale.localizedString(forRegionCode: country) ?? country).tag(country)
           }
-          .labelsHidden()
-          .showcaseMenuPicker()
         }
         .dsFieldMessage(model.validation[.country])
         .dsValidated(PreferencesField.country, value: model.country, validator: model.countryRule)
@@ -121,8 +117,12 @@ struct FormControlsShowcase: View {
 
       Section {
         Button(.formControlsDeleteAccount, role: .destructive) {}
+          #if !os(tvOS)
           .buttonStyle(.dsTertiary)
+          #endif
       }
+
+      ShowcaseFormAction(title: .formControlsCheck, action: model.submit)
     }
     .formStyle(.ds)
     .showcasePrimaryAction(.formControlsCheck, action: model.submit)
@@ -130,30 +130,46 @@ struct FormControlsShowcase: View {
   }
 }
 
-extension View {
-  func showcaseMenuPicker() -> some View {
-    #if os(watchOS)
-    pickerStyle(.automatic)
-    #else
-    pickerStyle(.menu)
-    #endif
-  }
-}
-
 struct ShowcaseMenuPicker<Value: Hashable, Options: View>: View {
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   let title: LocalizedStringResource
   @Binding var selection: Value
   @ViewBuilder let options: Options
 
   var body: some View {
-    LabeledContent {
-      Picker(title, selection: $selection) {
-        options
-      }
-      .showcaseMenuPicker()
-      .labelsHidden()
-    } label: {
-      Text(title)
+    #if os(watchOS)
+    Picker(title, selection: $selection) {
+      options
     }
+    .pickerStyle(.navigationLink)
+    #else
+    if dynamicTypeSize.isAccessibilitySize {
+      VStack(alignment: .leading, spacing: .spacingXXS) {
+        Text(title)
+          .accessibilityHidden(true)
+        picker
+      }
+    } else {
+      LabeledContent {
+        picker
+      } label: {
+        Text(title)
+      }
+      #if os(tvOS)
+      .focusSection()
+      #endif
+    }
+    #endif
   }
+
+  #if !os(watchOS)
+  private var picker: some View {
+    Picker(title, selection: $selection) {
+      options
+    }
+    .pickerStyle(.menu)
+    .labelsHidden()
+  }
+  #endif
 }

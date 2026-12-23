@@ -30,14 +30,6 @@ public extension ShapeStyle where Self == DSColorFamilyShapeStyle {
     Self(family: .accent, member: .base)
   }
 
-  static var dsSecondaryAccent: Self {
-    Self(family: .secondaryAccent, member: .base)
-  }
-
-  static var dsTertiaryAccent: Self {
-    Self(family: .tertiaryAccent, member: .base)
-  }
-
   static var dsError: Self {
     Self(family: .error, member: .base)
   }

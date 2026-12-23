@@ -23,9 +23,9 @@ struct CardButtonAndDropZoneTests {
   }
 
   @Test func `a card button passes its card options on`() {
-    let style = DSCardButtonStyle.dsCard(.elevated, cornerStyle: .capsule, padding: 0, showsBorder: true)
+    let style = DSCardButtonStyle.dsCard(.shadow, cornerStyle: .capsule, padding: 0, showsBorder: true)
 
-    #expect(style.variant == .elevated)
+    #expect(style.variant == .shadow)
     #expect(style.cornerStyle == .capsule)
     #expect(style.padding == 0)
     #expect(style.showsBorder)
@@ -38,6 +38,11 @@ struct CardButtonAndDropZoneTests {
     #expect(DSDropZonePhase.isTargeted(.active))
     #expect(!DSDropZonePhase.isTargeted(.exiting))
     #expect(!DSDropZonePhase.isTargeted(.ended(.copy)))
+  }
+
+  @Test func `the border of a targeted drop zone changes more than its color`() {
+    #expect(DSDropZonePhase.border(isTargeted: false) == StrokeStyle(lineWidth: 1.5, dash: [5]))
+    #expect(DSDropZonePhase.border(isTargeted: true) == StrokeStyle(lineWidth: 3))
   }
   #endif
 }

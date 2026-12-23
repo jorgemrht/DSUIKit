@@ -22,9 +22,16 @@ struct MarkCase: Sendable {
 }
 
 struct ThemeRulesTests {
+  #if os(visionOS)
+  private static let borderedDrawsTheLabel = true
+  #else
+  private static let borderedDrawsTheLabel = false
+  #endif
+
   @Test(arguments: [
     ProminenceCase(role: .label, prominence: .increased, yields: true),
     ProminenceCase(role: .labelQuaternary, prominence: .increased, yields: true),
+    ProminenceCase(role: .labelQuinary, prominence: .increased, yields: true),
     ProminenceCase(role: .label, prominence: .standard, yields: false),
     ProminenceCase(role: .background, prominence: .increased, yields: false),
     ProminenceCase(role: .family(.error, .label), prominence: .increased, yields: false)
@@ -36,7 +43,7 @@ struct ThemeRulesTests {
   @Test(arguments: [
     ProminentLabelCase(family: .error, kind: .prominent, drawsTheLabel: true),
     ProminentLabelCase(family: .error, kind: .glassProminent, drawsTheLabel: true),
-    ProminentLabelCase(family: .error, kind: .bordered, drawsTheLabel: DSButtonKind.bordered.fillsWithTint),
+    ProminentLabelCase(family: .error, kind: .bordered, drawsTheLabel: borderedDrawsTheLabel),
     ProminentLabelCase(family: .error, kind: .borderless, drawsTheLabel: false),
     ProminentLabelCase(family: .accent, kind: .prominent, drawsTheLabel: false),
     ProminentLabelCase(family: nil, kind: .prominent, drawsTheLabel: false)

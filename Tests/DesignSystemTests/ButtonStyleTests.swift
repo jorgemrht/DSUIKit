@@ -8,6 +8,7 @@ struct TintCase: Sendable {
   let expected: DSColorFamily
 }
 
+@MainActor
 struct ButtonStyleTests {
   @Test(arguments: [
     (DSButtonHierarchy.tertiary, DSButtonKind.borderless, DSButtonKind.glass),
@@ -31,11 +32,11 @@ struct ButtonStyleTests {
     #expect(DSButtonStyle.dsGlassProminent.kind == .glassProminent)
   }
 
-  @Test func `icon and fab styles draw only the icon`() {
+  @Test func `icon styles draw only the icon`() {
     #expect(DSButtonStyle.dsIcon.isIconOnly)
     #expect(DSButtonStyle.dsGlassIcon.isIconOnly)
-    #expect(DSButtonStyle.dsFAB.isIconOnly)
-    #expect(DSButtonStyle.dsGlassFAB.isIconOnly)
+    #expect(DSButtonStyle.dsIcon(hierarchy: .primary).isIconOnly)
+    #expect(DSButtonStyle.dsGlassIcon(hierarchy: .primary).isIconOnly)
     #expect(!DSButtonStyle.dsPrimary.isIconOnly)
   }
 
@@ -49,13 +50,24 @@ struct ButtonStyleTests {
   func `the caller's tint wins over the destructive role`(scenario: TintCase) {
     let explicit = scenario.tint.flatMap { DSTint(DSColorFamilyShapeStyle(family: $0, member: .base)) }
 
-    let resolved = DSTint.resolved(explicit, role: scenario.role, kind: .prominent)
+    let resolved = DSTint.resolved(explicit, role: scenario.role, kind: .prominent, in: DSColorTheme(accent: .orange))
     #expect(resolved?.family == scenario.expected)
+  }
+
+  @Test(arguments: [DSButtonKind.prominent, .glassProminent])
+  func `the primary button takes the default accent, except on apple tv`(kind: DSButtonKind) {
+    let resolved = DSTint.resolved(nil, role: nil, kind: kind, in: .default)
+    #if os(tvOS)
+    #expect(resolved == nil)
+    #expect(DSTint.resolved(DSTint(.dsAccent), role: nil, kind: kind, in: .default) == nil)
+    #else
+    #expect(resolved?.family == .accent)
+    #endif
   }
 
   @Test func `only a tint the caller passes counts as explicit`() {
     #expect(DSButtonStyle.dsPrimary.tint == nil)
-    #expect(DSButtonStyle.dsFAB.tint == nil)
+    #expect(DSButtonStyle.dsIcon(hierarchy: .primary).tint == nil)
     #expect(DSButtonStyle.dsPrimary(tint: .red).tint != nil)
     #expect(DSButtonStyle.dsPrimary(tint: .dsSuccess).tint != nil)
     #expect(DSButtonStyle.dsIcon(tint: .secondary).tint != nil)
@@ -64,7 +76,7 @@ struct ButtonStyleTests {
   @Test func `only a plain icon button keeps a minimum size`() {
     #expect(DSButtonStyle.dsIcon.keepsMinimumSize)
     #expect(!DSButtonStyle.dsIcon(hierarchy: .secondary).keepsMinimumSize)
-    #expect(!DSButtonStyle.dsFAB.keepsMinimumSize)
+    #expect(!DSButtonStyle.dsIcon(hierarchy: .primary).keepsMinimumSize)
     #expect(!DSButtonStyle.dsTertiary.keepsMinimumSize)
   }
 }

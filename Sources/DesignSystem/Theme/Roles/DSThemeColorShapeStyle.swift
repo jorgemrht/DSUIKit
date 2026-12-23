@@ -9,18 +9,6 @@ public struct DSThemeColorShapeStyle: ShapeStyle, DSRoleShapeStyle, Hashable {
 }
 
 public extension ShapeStyle where Self == DSThemeColorShapeStyle {
-  static var dsInverseBackground: Self {
-    Self(role: .inverseBackground)
-  }
-
-  static var dsInverseLabel: Self {
-    Self(role: .inverseLabel)
-  }
-
-  static var dsInverseAccent: Self {
-    Self(role: .inverseAccent)
-  }
-
   static var dsDimming: Self {
     Self(role: .dimming)
   }

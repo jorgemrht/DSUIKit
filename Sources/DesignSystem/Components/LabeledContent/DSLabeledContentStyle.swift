@@ -31,16 +31,35 @@ public struct DSLabeledContentStyle: LabeledContentStyle {
     .accessibilityElement(children: .combine)
   }
 
+  @ViewBuilder
   private func cardHeader(_ configuration: Configuration) -> some View {
+    #if os(watchOS)
+    ViewThatFits(in: .horizontal) {
+      cardHeaderRow(configuration)
+      VStack(alignment: .leading, spacing: .spacingXXS) {
+        cardHeaderLabel(configuration)
+        configuration.content
+      }
+    }
+    #else
+    cardHeaderRow(configuration)
+    #endif
+  }
+
+  private func cardHeaderRow(_ configuration: Configuration) -> some View {
     HStack(spacing: .spacingXXS) {
-      configuration.label
-        .labelStyle(.ds)
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(.dsLabel.secondary)
-        .accessibilityAddTraits(.isHeader)
+      cardHeaderLabel(configuration)
       Spacer(minLength: .spacingXXS)
       configuration.content
     }
+  }
+
+  private func cardHeaderLabel(_ configuration: Configuration) -> some View {
+    configuration.label
+      .labelStyle(.ds)
+      .font(.caption.weight(.semibold))
+      .foregroundStyle(.dsLabel.secondary)
+      .accessibilityAddTraits(.isHeader)
   }
 }
 

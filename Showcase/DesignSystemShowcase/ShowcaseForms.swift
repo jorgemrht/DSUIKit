@@ -89,6 +89,8 @@ struct FormsShowcase: View {
       } footer: {
         Text(.formsOptionalHint)
       }
+
+      ShowcaseFormAction(title: .formsSignUp, action: submit)
     }
     .formStyle(.ds)
     .showcasePrimaryAction(.formsSignUp, action: submit)
@@ -114,6 +116,9 @@ extension View {
     _ title: LocalizedStringResource,
     action: @escaping @MainActor () -> Void
   ) -> some View {
+    #if os(watchOS)
+    self
+    #else
     safeAreaBar(edge: .bottom) {
       Button(title, action: action)
         .buttonStyle(.dsPrimary)
@@ -122,5 +127,23 @@ extension View {
         .padding(.horizontal, .spacingS)
         .padding(.vertical, .spacingXS)
     }
+    #endif
+  }
+}
+
+struct ShowcaseFormAction: View {
+  let title: LocalizedStringResource
+  let action: @MainActor () -> Void
+
+  var body: some View {
+    #if os(watchOS)
+    Section {
+      Button(title, action: action)
+        .buttonStyle(.dsPrimary)
+        .buttonSizing(.flexible)
+        .controlSize(.large)
+        .listRowBackground(Color.clear)
+    }
+    #endif
   }
 }

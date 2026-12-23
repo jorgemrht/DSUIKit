@@ -22,15 +22,25 @@ struct ButtonsShowcase: View {
     }
 
     ShowcaseGroup(title: .buttonsGroupDestructiveRole) {
-      ShowcaseOption(title: .buttonsPrimary, alignment: .leading) {
+      destructiveSample(.buttonsPrimary) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsPrimary)
       }
-      ShowcaseOption(title: .buttonsSecondary, alignment: .leading) {
+      destructiveSample(.buttonsSecondary) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsSecondary)
       }
-      ShowcaseOption(title: .buttonsTertiary, alignment: .leading) {
+      destructiveSample(.buttonsTertiary) {
         Button(.buttonsDelete, role: .destructive) {}.buttonStyle(.dsTertiary)
       }
+    }
+  }
+
+  private func destructiveSample(
+    _ title: LocalizedStringResource,
+    @ViewBuilder content: () -> some View
+  ) -> some View {
+    VStack(alignment: .leading, spacing: .spacingXXXS) {
+      content()
+      ShowcaseCaption(title)
     }
   }
 
@@ -51,7 +61,7 @@ struct ButtonsShowcase: View {
         Menu(.buttonsMenu) {
           Button(.buttonsMenuAction) {}
         }
-        .dsMenu(hierarchy)
+        .menuStyle(.ds(hierarchy))
       }
     }
     #endif

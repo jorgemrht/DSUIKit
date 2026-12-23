@@ -1,10 +1,6 @@
 import SwiftUI
 
 public extension View {
-  func dsPadding(_ spacing: CGFloat) -> some View {
-    padding(spacing)
-  }
-
   func dsPadding(
     top: CGFloat = 0,
     leading: CGFloat = 0,
@@ -62,9 +58,9 @@ private extension EdgeInsets {
 
       Text(verbatim: "Axis")
         .font(.headline)
-        .foregroundStyle(.dsSecondaryAccent.label)
+        .foregroundStyle(.dsInfo.label)
         .dsPadding(vertical: .spacingS, horizontal: .spacingL)
-        .background(.dsSecondaryAccent.background, in: .rect(cornerRadius: .spacingXS))
+        .background(.dsInfo.background, in: .rect(cornerRadius: .spacingXS))
     }
     .dsPadding(vertical: .spacingL, horizontal: .spacingM)
     .background(.dsGroupedBackground)

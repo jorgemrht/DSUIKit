@@ -2,8 +2,6 @@ import SwiftUI
 
 public struct DSToggleStyle: ToggleStyle {
   let variant: DSToggleVariant
-  /// Without one, the switch keeps the tint around it, which is the theme's accent when the theme sets one, and Apple's
-  /// color when nothing sets a tint.
   let tint: AnyShapeStyle?
   let mark: DSOnTintShapeStyle
 

@@ -1,7 +1,15 @@
+import Foundation
+import Observation
+
 public struct DSFormValidation<Field: Hashable & CaseIterable>: Equatable {
   public private(set) var results: [Field: DSValidationResult] = [:]
+  let requests = DSValidationRequests<Field>()
 
   public init() {}
+
+  public static func == (lhs: Self, rhs: Self) -> Bool {
+    lhs.results == rhs.results
+  }
 
   public subscript(field: Field) -> DSValidationResult? {
     results[field]
@@ -34,6 +42,16 @@ public struct DSFormValidation<Field: Hashable & CaseIterable>: Equatable {
     value: Validator.Value,
     using validator: Validator
   ) -> DSValidationResult {
+    requests.add(field)
+    return update(field, value: value, using: validator)
+  }
+
+  @MainActor
+  mutating func update<Validator: DSValidator>(
+    _ field: Field,
+    value: Validator.Value,
+    using validator: Validator
+  ) -> DSValidationResult {
     let result = validator.validate(value)
     if results[field] != result {
       results[field] = result
@@ -47,5 +65,24 @@ public struct DSFormValidation<Field: Hashable & CaseIterable>: Equatable {
 
   public mutating func reset() {
     results.removeAll()
+  }
+}
+
+@Observable
+@MainActor
+final class DSValidationRequests<Field: Hashable> {
+  private(set) var identifiers: [Field: UUID] = [:]
+
+  nonisolated init() {}
+
+  func add(_ field: Field) {
+    identifiers[field] = UUID()
+  }
+}
+
+extension DSFormValidation {
+  @MainActor
+  func invalidField(requestedSince previous: [Field: UUID], in order: [Field]) -> Field? {
+    firstBlocking(in: order).flatMap { requests.identifiers[$0] == previous[$0] ? nil : $0 }
   }
 }

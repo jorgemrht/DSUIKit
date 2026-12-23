@@ -78,7 +78,7 @@ struct DSQRMatrix: Equatable, Sendable {
         bitsPerComponent: 8,
         bytesPerRow: width,
         space: CGColorSpaceCreateDeviceGray(),
-        bitmapInfo: CGImageAlphaInfo.none.rawValue
+        bitmapInfo: CGBitmapInfo(alpha: .none)
       ) else { return false }
       bitmap.interpolationQuality = .none
       bitmap.draw(image, in: CGRect(x: 0, y: 0, width: width, height: width))

@@ -55,6 +55,7 @@ public extension View {
 private extension View {
   func dsFormContext(_ form: DSResolvedForm<some Hashable & CaseIterable>) -> some View {
     environment(\.dsFormContext, DSFormContext(form))
+      .modifier(DSReportsInvalidField(form: form))
   }
 }
 

@@ -10,26 +10,9 @@ struct ShowcaseSidebar: View {
   var body: some View {
     List(selection: $selection) {
       Section {
-        Picker(.rootAppearanceTitle, selection: $appearance) {
-          ForEach(ShowcaseAppearance.allCases) { appearance in
-            Text(appearance.title).tag(appearance)
-          }
-        }
-        .showcaseSegmentedPicker()
-
-        Picker(.rootThemeTitle, selection: $theme) {
-          ForEach(ShowcaseTheme.allCases) { theme in
-            Text(theme.title).tag(theme)
-          }
-        }
-        .showcaseSegmentedPicker()
-
-        Picker(.rootLanguageTitle, selection: $language) {
-          ForEach(ShowcaseLanguage.allCases) { language in
-            Text(language.title).tag(language)
-          }
-        }
-        .showcaseSegmentedPicker()
+        ShowcaseSetting(title: .rootAppearanceTitle, selection: $appearance, name: \.title)
+        ShowcaseSetting(title: .rootThemeTitle, selection: $theme, name: \.title)
+        ShowcaseSetting(title: .rootLanguageTitle, selection: $language, name: \.title)
       }
       .showcaseRowBackground()
 
@@ -48,5 +31,51 @@ struct ShowcaseSidebar: View {
     .foregroundStyle(.dsLabel)
     .dsListBackgroundColor(.dsGroupedBackground)
     .navigationTitle(Text(.rootLibraryName))
+    #if os(macOS)
+    .navigationSplitViewColumnWidth(min: 220, ideal: 240)
+    #endif
   }
 }
+
+private struct ShowcaseSetting<Value: CaseIterable & Hashable & Identifiable>: View where Value.AllCases == [Value] {
+  let title: LocalizedStringResource
+  @Binding var selection: Value
+  let name: KeyPath<Value, LocalizedStringResource>
+
+  var body: some View {
+    #if os(tvOS)
+    Button {
+      let values = Value.allCases
+      let next = values.firstIndex(of: selection).map { ($0 + 1) % values.count } ?? 0
+      selection = values[next]
+    } label: {
+      VStack(alignment: .leading) {
+        Text(title)
+        ShowcaseSettingValue(name: selection[keyPath: name])
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    #else
+    Picker(title, selection: $selection) {
+      ForEach(Value.allCases) { value in
+        Text(value[keyPath: name]).tag(value)
+      }
+    }
+    .showcaseSidebarPicker()
+    #endif
+  }
+}
+
+#if os(tvOS)
+private struct ShowcaseSettingValue: View {
+  @Environment(\.isFocused) private var isFocused
+
+  let name: LocalizedStringResource
+
+  var body: some View {
+    Text(name)
+      .font(.caption)
+      .foregroundStyle(isFocused ? AnyShapeStyle(.secondary) : AnyShapeStyle(.dsLabel.secondary))
+  }
+}
+#endif

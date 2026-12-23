@@ -3,9 +3,6 @@
 import SwiftUI
 import Testing
 
-/// The label of the switch is a rectangle filled with the tint, so the pixels show the tint the switch gets.
-/// `ImageRenderer` leaves the switch itself out, and on tvOS its label too; `FormStateTests` looks at the switch of iOS.
-/// On visionOS, drawing Apple's switch in a test reports an issue.
 @MainActor
 struct SwitchTintTests {
   private static let theme = DSTheme(colors: DSColorTheme(accent: .orange))

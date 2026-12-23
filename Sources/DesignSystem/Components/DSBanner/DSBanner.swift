@@ -3,20 +3,21 @@ import SwiftUI
 public struct DSBanner: View {
   private let message: LocalizedStringResource
   private let systemSymbol: DSSystemSymbol?
-  private let variant: DSBannerVariant
+  private let status: DSStatus
   private let onDismiss: (@MainActor () -> Void)?
 
   @Environment(\.locale) private var locale
+  @Environment(\.dsTheme) private var theme
 
   public init(
     _ message: LocalizedStringResource,
-    variant: DSBannerVariant,
+    status: DSStatus,
     systemSymbol: DSSystemSymbol? = nil,
     onDismiss: (@MainActor () -> Void)? = nil
   ) {
     self.message = message
     self.systemSymbol = systemSymbol
-    self.variant = variant
+    self.status = status
     self.onDismiss = onDismiss
   }
 
@@ -25,7 +26,7 @@ public struct DSBanner: View {
       HStack(spacing: .spacingXXS) {
         if let systemSymbol {
           Image(systemSymbol: systemSymbol)
-            .foregroundStyle(variant.symbol)
+            .foregroundStyle(status.bannerSymbol(in: theme.colors))
             .accessibilityHidden(true)
         }
         Text(message)
@@ -36,7 +37,10 @@ public struct DSBanner: View {
         dismissButton(onDismiss)
       }
     }
-    .dsBanner(variant)
+    .dsBanner(status)
+    #if os(tvOS)
+    .focusSection()
+    #endif
     .onChange(of: message, initial: true) {
       message.announce(in: locale)
     }
@@ -46,9 +50,9 @@ public struct DSBanner: View {
     Button(role: .close, action: action)
       #if os(visionOS)
       .buttonStyle(.dsGlassIcon)
-      .foregroundStyle(variant.foreground)
+      .foregroundStyle(status.foreground)
       #else
-      .buttonStyle(.dsGlassIcon(tint: variant.foreground))
+      .buttonStyle(.dsGlassIcon(tint: status.foreground))
       #endif
   }
 }
@@ -84,8 +88,6 @@ struct DSBannerLayout<Message: View, DismissButton: View>: View {
     }
   }
 
-  /// Without room to wrap the message beside the close button, the button goes under a message that does not fit there
-  /// in one line, and a banner taller than the screen scrolls.
   private var narrowBanner: some View {
     ViewThatFits(in: .horizontal) {
       HStack(spacing: .spacingXXS) {
@@ -146,7 +148,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
 #Preview("Success") {
   DSThemePreview {
     BannerPreviewScreen {
-      DSBanner("Changes saved", variant: .success, systemSymbol: .success)
+      DSBanner("Changes saved", status: .success, systemSymbol: .success)
     }
   }
 }
@@ -154,7 +156,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
 #Preview("Warning") {
   DSThemePreview {
     BannerPreviewScreen {
-      DSBanner("Session about to expire", variant: .warning, systemSymbol: .warning)
+      DSBanner("Session about to expire", status: .warning, systemSymbol: .warning)
     }
   }
 }
@@ -164,7 +166,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
     BannerPreviewScreen {
       DSBanner(
         "No connection",
-        variant: .error,
+        status: .error,
         systemSymbol: .offline
       ) {}
     }
@@ -174,7 +176,7 @@ private struct BannerPreviewScreen<Banner: View>: View {
 #Preview("Info") {
   DSThemePreview {
     BannerPreviewScreen {
-      DSBanner("Version 2.0 available", variant: .info, systemSymbol: .info)
+      DSBanner("Version 2.0 available", status: .info, systemSymbol: .info)
     }
   }
 }

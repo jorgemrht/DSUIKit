@@ -45,7 +45,10 @@ private struct DSCardSurfaceButtonStyle: ButtonStyle {
       .opacity(DSCardButtonStyle.opacity(isEnabled: isEnabled, isPressed: configuration.isPressed))
       .contentShape(.rect)
       #if os(visionOS)
-      .dsFocusEffect(DSCornerStyle.resolved(card.cornerStyle, inherited: inheritedCornerStyle, default: .card).shape)
+      .dsFocusEffect(
+        DSCornerStyle.resolved(card.cornerStyle, inherited: inheritedCornerStyle, default: .card)
+          .shape(padding: card.padding)
+      )
       #endif
   }
 }
@@ -59,7 +62,7 @@ public extension PrimitiveButtonStyle where Self == DSCardButtonStyle {
   static func dsCard(
     _ variant: DSCardVariant? = nil,
     cornerStyle: DSCornerStyle? = nil,
-    padding: CGFloat = .spacingM,
+    padding: CGFloat = .cardPadding,
     appearance: DSCardAppearance? = nil,
     showsBorder: Bool = false
   ) -> Self {

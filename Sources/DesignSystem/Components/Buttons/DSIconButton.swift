@@ -30,6 +30,7 @@ public struct DSIconButton: View {
 #if DEBUG
 private extension DSSystemSymbol {
   static let search = Self("magnifyingglass")
+  static let trash = Self("trash")
 }
 
 #Preview("Icon buttons") {
@@ -40,6 +41,7 @@ private extension DSSystemSymbol {
       }
       DSIconButton("Search", systemSymbol: .search) {}
         .disabled(true)
+      DSIconButton("Delete", systemSymbol: .trash, role: .destructive) {}
     }
   }
 }

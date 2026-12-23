@@ -4,24 +4,11 @@ import AppKit
 import SwiftUI
 import Testing
 
-/// Each tint is drawn in its own process, because one that asks for itself overflows the stack and ends it.
 @MainActor
 struct AccentTintTests {
   @Test func `the accent draws as the tint of a progress view`() async {
     await #expect(processExitsWith: .success) {
       await MainActor.run { _ = draw { ProgressView().tint(.dsAccent) } }
-    }
-  }
-
-  @Test func `the secondary accent draws as the tint of a progress view`() async {
-    await #expect(processExitsWith: .success) {
-      await MainActor.run { _ = draw { ProgressView().tint(.dsSecondaryAccent) } }
-    }
-  }
-
-  @Test func `the tertiary accent draws as the tint of a progress view`() async {
-    await #expect(processExitsWith: .success) {
-      await MainActor.run { _ = draw { ProgressView().tint(.dsTertiaryAccent) } }
     }
   }
 

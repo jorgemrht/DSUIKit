@@ -3,7 +3,7 @@ import SwiftUI
 
 struct RemoteImageShowcase: View {
   private static let landscapeURL = URL(string: "https://picsum.photos/id/10/600/400")
-  private static let missingURL = URL(string: "https://example.com/missing.png")
+  private static let missingURL = URL(string: "https://picsum.photos/missing.png")
 
   var body: some View {
     ShowcasePage {
@@ -48,8 +48,6 @@ struct RemoteImageShowcase: View {
 #if !os(watchOS)
 struct QRCodeShowcase: View {
   private static let link = "https://developer.apple.com/design"
-  private static let ink = Color(red: 0.2, green: 0.15, blue: 0.55)
-  private static let paper = Color(red: 1, green: 0.93, blue: 0.7)
   private static let tooLongText = String(repeating: link, count: 100)
 
   var body: some View {
@@ -64,8 +62,9 @@ struct QRCodeShowcase: View {
           Image(systemSymbol: .star)
             .resizable()
             .scaledToFit()
-            .foregroundStyle(.black)
+            .foregroundStyle(.dsInfo)
         }
+        .environment(\.colorScheme, .light)
         .frame(maxWidth: Self.side)
       }
 
@@ -77,27 +76,30 @@ struct QRCodeShowcase: View {
       ShowcaseGroup(title: .qrCodeGroupCorners) {
         DSQRCode(Self.link, label: .qrCodeLabel, variant: .circular, cornerVariant: .circular)
           .frame(maxWidth: Self.side)
-        DSQRCode(Self.link, label: .qrCodeLabel, variant: .circular, appearance: .init(corners: Self.ink)) {
+        DSQRCode(Self.link, label: .qrCodeLabel, variant: .circular, appearance: .init(corners: .dsInfo)) {
           Image(systemSymbol: .star)
             .resizable()
             .scaledToFit()
-            .foregroundStyle(.black)
+            .foregroundStyle(.dsInfo)
         } cornerIcon: {
           Image(systemSymbol: .filledHeart)
             .resizable()
         }
+        .environment(\.colorScheme, .light)
         .frame(maxWidth: Self.side)
       }
 
       ShowcaseGroup(title: .qrCodeGroupColors) {
-        DSQRCode(Self.link, label: .qrCodeLabel, appearance: .init(corners: Self.ink))
+        DSQRCode(Self.link, label: .qrCodeLabel, appearance: .init(corners: .dsInfo))
+          .environment(\.colorScheme, .light)
           .frame(maxWidth: Self.side)
         DSQRCode(
           Self.link,
           label: .qrCodeLabel,
           variant: .rounded,
-          appearance: .init(modules: Self.ink, corners: .black, background: Self.paper)
+          appearance: .init(modules: .dsInfo, corners: .dsError, background: .dsGroupedBackground)
         )
+        .environment(\.colorScheme, .light)
         .frame(maxWidth: Self.side)
       }
 

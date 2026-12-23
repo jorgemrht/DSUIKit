@@ -28,7 +28,22 @@ public enum DSTextFieldAccessory {
     }
   }
 
+  static func showsLeadingSymbol(beside accessory: Self?) -> Bool {
+    #if os(watchOS)
+    switch accessory {
+    case .button, .clearButton: false
+    case .systemSymbol, .text, nil: true
+    }
+    #else
+    true
+    #endif
+  }
+
   static func showsClearButton(isVisible: Bool, whileEditing: Bool, isFocused: Bool) -> Bool {
+    #if os(tvOS) || os(watchOS)
+    isVisible
+    #else
     isVisible && (isFocused || !whileEditing)
+    #endif
   }
 }

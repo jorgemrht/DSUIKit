@@ -1,11 +1,11 @@
 import DSUIKit
 import SwiftUI
 
-struct IconAndFABShowcase: View {
+struct IconButtonsShowcase: View {
   var body: some View {
     ShowcasePage {
       iconButtons
-      fabs
+      primaryButtons
     }
   }
 
@@ -53,26 +53,27 @@ struct IconAndFABShowcase: View {
   }
 
   @ViewBuilder
-  private var fabs: some View {
-    ShowcaseGroup(title: .iconButtonsGroupFab) {
+  private var primaryButtons: some View {
+    ShowcaseGroup(title: .iconButtonsGroupPrimaryTint) {
       ShowcaseOptions {
-        ForEach(ShowcaseFABTint.allCases) { tint in
-          ShowcaseOption(title: tint.title) {
-            Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB(tint: tint.style))
-          }
+        ShowcaseOption(title: .optionTintAccent) {
+          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsIcon(hierarchy: .primary, tint: .dsAccent))
+        }
+        ShowcaseOption(title: .optionTintSuccess) {
+          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsIcon(hierarchy: .primary, tint: .dsSuccess))
         }
         ShowcaseOption(title: .optionDisabled) {
-          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsFAB).disabled(true)
+          Button(.iconButtonsAdd, systemSymbol: .add) {}.buttonStyle(.dsIcon(hierarchy: .primary)).disabled(true)
         }
       }
     }
 
-    ShowcaseGroup(title: .iconButtonsGroupFabControlSize) {
+    ShowcaseGroup(title: .iconButtonsGroupPrimaryControlSize) {
       ShowcaseOptions {
         ForEach(ShowcaseControlSize.allCases) { size in
           ShowcaseOption(title: size.title) {
             Button(.iconButtonsAdd, systemSymbol: .add) {}
-              .buttonStyle(.dsFAB)
+              .buttonStyle(.dsIcon(hierarchy: .primary))
               .controlSize(size.controlSize)
           }
         }

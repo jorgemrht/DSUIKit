@@ -1,8 +1,12 @@
 import SwiftUI
 
 public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
-  /// With less room than this above fixed buttons, they scroll with the rest.
   @ScaledMetric private var minimumScrollHeight = 120
+  #if os(tvOS)
+  @ScaledMetric private var maximumWidth = 820
+  #else
+  private let maximumWidth: CGFloat = 480
+  #endif
 
   private let title: LocalizedStringResource
   private let message: LocalizedStringResource?
@@ -29,7 +33,6 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
       page
       #if !os(watchOS)
       VStack(spacing: .spacingM) {
-        // The margin is inside: the scroll view would cut a wide symbol, which extends past its column.
         ScrollView {
           information
             .padding(.horizontal, .spacingXL)
@@ -44,7 +47,7 @@ public struct DSWelcomeView<Header: View, Features: View, Actions: View>: View {
         page
       }
     }
-    .frame(maxWidth: 480)
+    .frame(maxWidth: maximumWidth)
     .dsKeepsClearOfFold()
   }
 
@@ -144,9 +147,9 @@ private extension DSSystemSymbol {
       )
     } actions: {
       Button {} label: { Text(verbatim: "Not now") }
-        .buttonStyle(.dsGlass)
+        .buttonStyle(.dsSecondary)
       Button {} label: { Text(verbatim: "Continue") }
-        .buttonStyle(.dsGlassProminent)
+        .buttonStyle(.dsPrimary)
     }
   }
 }

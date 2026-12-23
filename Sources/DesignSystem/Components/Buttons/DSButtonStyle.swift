@@ -10,12 +10,10 @@ public struct DSButtonStyle: PrimitiveButtonStyle {
   var isIconOnly = false
 
   public func makeBody(configuration: Configuration) -> some View {
-    let resolvedTint = DSTint.resolved(tint, role: configuration.role, kind: kind)
+    let kind = drawnKind(role: configuration.role)
+    let resolvedTint = DSTint.resolved(tint, role: configuration.role, kind: kind, in: theme.colors)
 
-    kind.styled(button(
-      configuration,
-      foreground: resolvedTint?.label(role: configuration.role, kind: kind, in: theme.colors)
-    ))
+    kind.styled(button(configuration, kind: kind, tint: resolvedTint))
       .tint(resolvedTint?.style)
       .buttonBorderShape(borderShape)
       .labelStyle(iconOnly: isIconOnly)
@@ -25,21 +23,80 @@ public struct DSButtonStyle: PrimitiveButtonStyle {
     isIconOnly && kind == .borderless
   }
 
+  func drawnKind(role: ButtonRole?) -> DSButtonKind {
+    #if os(visionOS)
+    keepsMinimumSize && role == .destructive ? .bordered : kind
+    #else
+    kind
+    #endif
+  }
+
   @ViewBuilder
-  private func button(_ configuration: Configuration, foreground: Color?) -> some View {
-    if keepsMinimumSize {
+  private func button(_ configuration: Configuration, kind: DSButtonKind, tint: DSTint?) -> some View {
+    let foreground = DSTint.label(of: tint, role: configuration.role, kind: kind, in: theme.colors)
+
+    #if os(visionOS)
+    if configuration.role == .destructive {
       Button(role: configuration.role, action: configuration.trigger) {
-        configuration.label
-          .frame(minWidth: .controlSizeS, minHeight: .controlSizeS)
-          .contentShape(.rect)
+        if kind == .borderless {
+          configuration.label
+            .modifier(DSBorderlessDestructiveLabel(symbolStyle: tint?.style))
+        } else {
+          configuration.label
+            .modifier(DSEnabledForeground(color: foreground, kind: kind))
+        }
       }
-    } else if let foreground {
-      Button(role: configuration.role, action: configuration.trigger) {
-        configuration.label
-          .modifier(DSEnabledForeground(color: foreground))
-      }
+      .frame(minWidth: minimumSize, minHeight: minimumSize)
+    } else if keepsMinimumSize {
+      iconButton(configuration)
     } else {
       Button(configuration)
+        .modifier(DSEnabledForeground(color: foreground, kind: kind))
+    }
+    #else
+    if kind == .borderless, configuration.role == .destructive {
+      borderlessDestructiveButton(configuration, tint: tint)
+    } else if keepsMinimumSize {
+      iconButton(configuration)
+    } else if kind == .bordered {
+      Button(configuration)
+        .modifier(DSEnabledForeground(color: foreground, kind: kind))
+    } else {
+      Button(role: configuration.role, action: configuration.trigger) {
+        configuration.label
+          .modifier(DSEnabledForeground(color: foreground, kind: kind))
+      }
+    }
+    #endif
+  }
+
+  #if !os(visionOS)
+  private func borderlessDestructiveButton(_ configuration: Configuration, tint: DSTint?) -> some View {
+    let button = Group {
+      if keepsMinimumSize {
+        iconButton(configuration)
+      } else {
+        Button(configuration)
+      }
+    }
+    #if os(macOS)
+    return button
+    #else
+    return button.modifier(DSEnabledForeground(color: tint?.destructiveLabel(in: theme.colors), kind: kind))
+    #endif
+  }
+  #endif
+
+  private var minimumSize: CGFloat? {
+    keepsMinimumSize ? .controlSizeS : nil
+  }
+
+  private func iconButton(_ configuration: Configuration) -> some View {
+    Button(role: configuration.role, action: configuration.trigger) {
+      configuration.label
+        .frame(minWidth: minimumSize, minHeight: minimumSize)
+        .modifier(DSRequestedBorder())
+        .contentShape(.rect)
     }
   }
 
@@ -69,8 +126,10 @@ enum DSButtonKind: CaseIterable {
     self == .prominent || self == .glassProminent
   }
 
-  /// visionOS fills every button that has a border with the tint, so there the tint is what sets a prominent button
-  /// apart: Apple's `.bordered` and `.borderedProminent` draw the same.
+  var isGlass: Bool {
+    self == .glass || self == .glassProminent
+  }
+
   var fillsWithTint: Bool {
     #if os(visionOS)
     self != .borderless
@@ -181,25 +240,13 @@ public extension PrimitiveButtonStyle where Self == DSButtonStyle {
   ) -> Self {
     .init(kind: hierarchy.glassKind, tint: DSTint(tint), isIconOnly: true)
   }
-
-  static var dsFAB: Self {
-    .dsFAB()
-  }
-
-  static func dsFAB(tint: some ShapeStyle = DSAutomaticShapeStyle()) -> Self {
-    .init(kind: .prominent, tint: DSTint(tint), isIconOnly: true)
-  }
-
-  static var dsGlassFAB: Self {
-    .dsGlassFAB()
-  }
-
-  static func dsGlassFAB(tint: some ShapeStyle = DSAutomaticShapeStyle()) -> Self {
-    .init(kind: .glassProminent, tint: DSTint(tint), isIconOnly: true)
-  }
 }
 
 #if DEBUG
+private extension DSSystemSymbol {
+  static let trash = Self("trash")
+}
+
 #Preview("Buttons") {
   DSThemePreview {
     VStack(spacing: .spacingS) {
@@ -215,6 +262,14 @@ public extension PrimitiveButtonStyle where Self == DSButtonStyle {
         .buttonStyle(.dsGlassProminent)
       Button(role: .destructive) {} label: { Text(verbatim: "Delete") }
         .buttonStyle(.dsPrimary)
+      Button(role: .destructive) {} label: { Text(verbatim: "Delete") }
+        .buttonStyle(.dsSecondary)
+      Button(role: .destructive) {} label: { Text(verbatim: "Delete") }
+        .buttonStyle(.dsGlass)
+      Button(role: .destructive) {} label: {
+        Label { Text(verbatim: "Delete") } icon: { Image(systemSymbol: .trash) }
+      }
+      .buttonStyle(.dsTertiary)
       Button {} label: { Text(verbatim: "Disabled") }
         .buttonStyle(.dsPrimary)
         .disabled(true)

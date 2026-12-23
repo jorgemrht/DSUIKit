@@ -47,6 +47,7 @@ func path(_ role: DSColorRole) -> String {
   case .labelSecondary: "dsLabel.secondary"
   case .labelTertiary: "dsLabel.tertiary"
   case .labelQuaternary: "dsLabel.quaternary"
+  case .labelQuinary: "dsLabel.quinary"
   case .placeholder: "dsPlaceholder"
   case .link: "dsLink"
   case .background: "dsBackground"
@@ -54,6 +55,7 @@ func path(_ role: DSColorRole) -> String {
   case .backgroundTertiary: "dsBackground.tertiary"
   case .groupedBackground: "dsGroupedBackground"
   case .groupedBackgroundSecondary: "dsGroupedBackground.secondary"
+  case .groupedBackgroundTertiary: "dsGroupedBackground.tertiary"
   case .fill: "dsFill"
   case .fillSecondary: "dsFill.secondary"
   case .fillTertiary: "dsFill.tertiary"
@@ -62,9 +64,6 @@ func path(_ role: DSColorRole) -> String {
   case .separator: "dsSeparator"
   case .separatorOpaque: "dsSeparator.opaque"
   case let .family(family, member): path(family) + path(member)
-  case .inverseBackground: "dsInverseBackground"
-  case .inverseLabel: "dsInverseLabel"
-  case .inverseAccent: "dsInverseAccent"
   case .dimming: "dsDimming"
   case .shadow: "dsShadow"
   }
@@ -73,8 +72,6 @@ func path(_ role: DSColorRole) -> String {
 private func path(_ family: DSColorFamily) -> String {
   switch family {
   case .accent: "dsAccent"
-  case .secondaryAccent: "dsSecondaryAccent"
-  case .tertiaryAccent: "dsTertiaryAccent"
   case .error: "dsError"
   case .success: "dsSuccess"
   case .warning: "dsWarning"
@@ -104,7 +101,6 @@ final class FrameLog {
 }
 
 extension View {
-  /// `onGeometryChange` does not run inside an `ImageRenderer`.
   func logsFrame(_ name: String, in log: FrameLog) -> some View {
     background {
       GeometryReader { proxy in
@@ -112,5 +108,13 @@ extension View {
         Color.clear
       }
     }
+  }
+}
+
+struct Pixels: Equatable {
+  let bytes: [UInt8]
+
+  static func == (lhs: Self, rhs: Self) -> Bool {
+    lhs.bytes.count == rhs.bytes.count && zip(lhs.bytes, rhs.bytes).allSatisfy { abs(Int($0) - Int($1)) <= 2 }
   }
 }

@@ -76,6 +76,21 @@ struct FormValidationTests {
     #expect(scenario.order.element(before: scenario.field) == scenario.expected)
   }
 
+  @Test(arguments: [
+    (TestField.name, DSValidationResult.valid, TestField?.some(.email)),
+    (.name, .invalid("Wrong"), .some(.name)),
+    (.email, .invalid("Wrong"), .some(.email)),
+    (.password, .valid, nil),
+    (.password, .invalid("Wrong"), nil)
+  ])
+  func `return keeps the focus on an invalid field, except on the last one, which submits`(
+    field: TestField,
+    result: DSValidationResult,
+    expected: TestField?
+  ) {
+    #expect([TestField.name, .email, .password].focus(afterReturnOn: field, result: result) == expected)
+  }
+
   @MainActor
   @Test(arguments: [
     FirstInvalidCase(invalid: [], expected: nil),
@@ -188,6 +203,62 @@ struct FormValidationTests {
     ])
 
     #expect(rule.validate(scenario.value) == scenario.expected)
+  }
+
+  @MainActor
+  @Test func `a form reports the first error each time the app validates it`() {
+    let rule = DSValidation<String> { $0.isEmpty ? .invalid("Enter a value") : .valid }
+    var validation = DSFormValidation<TestField>()
+
+    func reported(_ change: () -> Void) -> TestField? {
+      let previous = validation.requests.identifiers
+      change()
+      #expect(validation.requests.identifiers != previous)
+      return validation.invalidField(requestedSince: previous, in: [.password, .email])
+    }
+    func submit(name: String, email: String) {
+      validation.validate(.name, value: name, using: rule)
+      validation.validate(.email, value: email, using: rule)
+    }
+
+    #expect(reported { submit(name: "", email: "") } == .email)
+    #expect(reported { submit(name: "", email: "") } == .email)
+    #expect(reported { submit(name: "", email: "text") } == .name)
+    #expect(reported { submit(name: "text", email: "text") } == nil)
+  }
+
+  @MainActor
+  @Test func `a form reports the error again when the app replaces its validation`() {
+    let rule = DSValidation<String> { $0.isEmpty ? .invalid("Enter a value") : .valid }
+    var replaced = DSFormValidation<TestField>()
+    replaced.validate(.name, value: "", using: rule)
+    var validation = DSFormValidation<TestField>()
+    validation.validate(.name, value: "", using: rule)
+
+    #expect(validation.invalidField(requestedSince: replaced.requests.identifiers, in: [.name]) == .name)
+  }
+
+  @MainActor
+  @Test func `validating again with the same result leaves an equal validation`() {
+    let rule = DSValidation<String> { $0.isEmpty ? .invalid("Enter a value") : .valid }
+    var validation = DSFormValidation<TestField>()
+    validation.validate(.name, value: "", using: rule)
+    let submitted = validation
+
+    validation.validate(.name, value: "", using: rule)
+    #expect(validation == submitted)
+  }
+
+  @MainActor
+  @Test func `a field that validates itself is not reported by the form`() {
+    let rule = DSValidation<String> { $0.isEmpty ? .invalid("Enter a value") : .valid }
+    var validation = DSFormValidation<TestField>()
+    validation.validate(.name, value: "", using: rule)
+    let submitted = validation.requests.identifiers
+
+    _ = validation.update(.email, value: "", using: rule)
+    #expect(validation[.email].isInvalid)
+    #expect(validation.invalidField(requestedSince: submitted, in: TestField.allCases) == nil)
   }
 
   @Test(arguments: [

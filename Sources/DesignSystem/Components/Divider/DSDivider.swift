@@ -1,6 +1,8 @@
 import SwiftUI
 
 public struct DSDivider: View {
+  @Environment(\.dsTheme) private var theme
+
   private let color: DSAppearanceColor
 
   public init(color: some ShapeStyle = .dsSeparator) {
@@ -8,9 +10,18 @@ public struct DSDivider: View {
   }
 
   public var body: some View {
-    Divider()
-      .opacity(0)
-      .overlay(color, ignoresSafeAreaEdges: [])
+    if isNative {
+      Divider()
+    } else {
+      Divider()
+        .hidden()
+        .overlay(color, ignoresSafeAreaEdges: [])
+    }
+  }
+
+  private var isNative: Bool {
+    guard case .role(.separator) = color.value, case .system = theme.colors.separatorStyle else { return false }
+    return color.opacity == 1
   }
 }
 
@@ -23,6 +34,7 @@ public struct DSDivider: View {
         DSDivider()
       }
       .frame(height: .controlSizeS)
+      DSDivider(color: .dsAccent)
     }
   }
 }

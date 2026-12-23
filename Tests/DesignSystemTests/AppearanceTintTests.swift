@@ -6,8 +6,8 @@ struct AppearanceTintTests {
   private static let tints: [Color] = [.mint, .purple, .orange]
 
   @Test(arguments: tints)
-  func `a tinted card uses the color for its filled container`(tint: Color) throws {
-    #expect(try rgba(DSCardAppearance.tinted(tint).filledContainer) == rgba(tint))
+  func `a tinted card uses the color for its background`(tint: Color) throws {
+    #expect(try rgba(DSCardAppearance.tinted(tint).background) == rgba(tint))
   }
 
   @Test(arguments: tints)
@@ -21,7 +21,7 @@ struct AppearanceTintTests {
   }
 
   @Test func `the default appearances keep the original colors`() {
-    #expect(described(DSCardAppearance.default.filledContainer) == "dsBackground.secondary")
+    #expect(described(DSCardAppearance.default.background) == "dsBackground.secondary")
     #expect(described(DSTextFieldAppearance.default.tint) == "dsAccent")
     #expect(DSSkeletonAppearance.default.tint == nil)
   }
