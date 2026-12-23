@@ -13,7 +13,7 @@ struct ShowcaseCodeRow<Sample: View>: View {
         .frame(minWidth: .showcaseSampleColumn, alignment: .leading)
 
       VStack(alignment: .leading, spacing: .spacingXXXXS) {
-        Text(verbatim: code)
+        ShowcaseCodeText(code: code)
           .font(font.monospaced())
           #if !os(watchOS)
           .lineLimit(5)
@@ -28,6 +28,19 @@ struct ShowcaseCodeRow<Sample: View>: View {
       }
     }
     .showcaseFocusStop()
+  }
+}
+
+struct ShowcaseCodeText: View {
+  let code: String
+
+  var body: some View {
+    #if os(watchOS)
+    Text(verbatim: code.replacing(/([a-z])([.A-Z])/) { "\($0.output.1)\u{200B}\($0.output.2)" })
+      .accessibilityLabel(Text(verbatim: code))
+    #else
+    Text(verbatim: code)
+    #endif
   }
 }
 

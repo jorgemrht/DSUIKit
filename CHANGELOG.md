@@ -35,7 +35,7 @@ Every entry compares with 2.2.0.
 
 **Theme**
 
-- The 29 Material 3 roles and their `Color` names (`dsPrimary`, `dsOnSurface`, …) are replaced by 42 roles named like Apple's iOS 27 UI Kit (`.dsLabel`, `.dsBackground`, `.dsFill`, `.dsSeparator` and their levels, and the families `.dsAccent` to `.dsInfo`). Apple has one accent and no inverse colors, so the secondary, tertiary and inverse roles of 2.2.0 have no replacement: pass a second brand color as `tint:`.
+- The 29 Material 3 roles and their `Color` names (`dsPrimary`, `dsOnSurface`, …) are replaced by 42 roles named like Apple's own colors (`.dsLabel`, `.dsBackground`, `.dsFill`, `.dsSeparator` and their levels, and the families `.dsAccent` to `.dsInfo`). Apple has one accent and no inverse colors, so the secondary, tertiary and inverse roles of 2.2.0 have no replacement: pass a second brand color as `tint:`.
 - Every role of `DSColorTheme` is optional; a role the app leaves out keeps Apple's value. On visionOS `.dsFill` and `.dsFill.secondary` start as Apple's tertiary fill, because the first two are white over glass and hide the white text.
 - On watchOS, which is always dark, the default colors take their dark values; 2.2.0 drew the light ones.
 - `designSystemTheme(_:)` is `dsTheme(_:)`.
@@ -55,6 +55,7 @@ Every entry compares with 2.2.0.
 - `.dsGlass`, with Apple's monochrome label, and `.dsGlassProminent`.
 - `tint:` on every button style. The destructive role takes the theme's error color, and a tint you pass wins over it. In an inactive window of the Mac, labels lose their color where Apple's do. With no tint, `.dsSecondary`, its icon and its menu keep Apple's gray background and the label Apple draws on each platform: in the accent on iOS and iPadOS, in the normal text color on macOS, tvOS and watchOS. There a destructive one looks as Apple's does, which on macOS is like any other. On tvOS `.dsPrimary` keeps Apple's gray plate too until the theme sets an accent. On visionOS, where Apple fills both `.bordered` and `.borderedProminent` with the tint, only the primary and prominent styles take the accent on their own, and the label on a tint is black or white by contrast unless the theme sets it.
 - On visionOS a destructive `.dsTertiary` keeps its text in the normal color and draws its symbol in the error color, and a destructive tertiary `.dsIcon` takes the soft error background: Apple's red text cannot be read over glass.
+- In Dark Mode with Increase Contrast on, the label of a prominent button or menu is black or white, whichever contrasts more with its color, because the system colors get lighter there. A `prominentLabel` the theme sets wins.
 - `.menuStyle(.ds(_:tint:))`: a `Menu` with the look of a button hierarchy. Not on watchOS.
 - With Show Borders on, a `.dsIcon` without a border and the button of a field draw a circle around their symbol.
 - `DSCopyButton(_:copiedTitle:action:)`: confirms a copy for a moment and announces it.
@@ -64,6 +65,7 @@ Every entry compares with 2.2.0.
 
 - `dsForm`, `dsField`, `dsValidated`, `dsFieldMessage`, `DSValidator`, `DSValidation`, `DSFormValidation`, and `DSFormStyle` (`.ds`), Apple's grouped form. When Return is blocked by an invalid value, the focus stays in the field and VoiceOver reads the message; on the last field, Return moves the focus to the first invalid field instead of submitting. On the watch, where a text field does not take the focus from code, the form scrolls to the first invalid field when the app validates it. On every platform VoiceOver reads the message of that field then.
 - An error in `dsTextField`, `DSTextArea` or `dsFieldMessage` adds a symbol in the error color, so it does not depend on color alone. On visionOS its text keeps the normal color, because red text cannot be read over glass.
+- The button of a field lines up with the edge of the text, and an error symbol does not shorten the line between two rows of a form.
 - `DSFormValidation.allValid(in:)`: true only when every field in the list has a valid result, so a form nobody has touched is not valid.
 - `dsSwitch`: Apple's `.switch`. It keeps the color Apple gives it on each platform until the theme sets an `accent` or you pass `tint:`.
 - `dsCheckbox` (Apple's `.checkbox` on macOS; the other platforms have none, so the package makes it with SF Symbols). The checkbox shows the mixed state of a `Toggle(sources:isOn:)`.
@@ -74,7 +76,8 @@ Every entry compares with 2.2.0.
 - `.groupBoxStyle(.ds)`: Apple's `GroupBox` with the look of a card. Not on tvOS or watchOS.
 - `.labelStyle(.ds)`, with icon edge, spacing, alignment, icon tint and `.ds(status:)`. The icon stays on the first line by default; pass `.center` when it stands for the whole text and `.top` when it is larger than the text.
 - `.labeledContentStyle(.dsFigure)`, a large value with its caption, and `.dsCardHeader`.
-- `DSWelcomeView` and `DSFeatureRow`.
+- `DSMessageView`, a screen for a welcome, What's New or the reason for a permission: the title at the top, any view you pass in the middle and the buttons at the bottom. The content scrolls only when it does not fit, `maxWidth:` makes room for content in columns, and `onClose` puts a close button in place of the buttons. `onClose` is not on watchOS.
+- `DSFeatureRow(title:subtitle:systemSymbol:)`, a row with a symbol, a title and a subtitle.
 - `DSQRCode(_:label:variant:cornerVariant:appearance:failureSymbol:icon:cornerIcon:)`, with square, rounded or circular modules, corners with their own frame and center, `DSQRCodeAppearance` for the colors of the modules, the corners and the background, and a symbol for a text too long for a code. Not on watchOS.
 - `dsDropZone(for:isEnabled:action:)`, whose border turns solid and thicker while a drop is over it. Not on tvOS or watchOS.
 - `DSDivider`, Apple's `Divider` with the theme's separator color when the theme sets it, or the color you pass.
@@ -97,5 +100,5 @@ Every entry compares with 2.2.0.
 
 **Documentation and demo**
 
-- `Documentation/Theme.md`: how the theme works and which roles each component uses.
+- `Documentation/Design.md`: the color palette, with every role and its values.
 - A demo app for iOS, macOS, visionOS, tvOS and watchOS.

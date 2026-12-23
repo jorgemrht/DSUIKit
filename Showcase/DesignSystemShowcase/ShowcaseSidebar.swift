@@ -6,6 +6,7 @@ struct ShowcaseSidebar: View {
   @Binding var theme: ShowcaseTheme
   @Binding var language: ShowcaseLanguage
   @Binding var selection: ShowcaseSection?
+  let fillsRows: Bool
 
   var body: some View {
     List(selection: $selection) {
@@ -14,7 +15,7 @@ struct ShowcaseSidebar: View {
         ShowcaseSetting(title: .rootThemeTitle, selection: $theme, name: \.title)
         ShowcaseSetting(title: .rootLanguageTitle, selection: $language, name: \.title)
       }
-      .showcaseRowBackground()
+      .showcaseRowBackground(isVisible: fillsRows)
 
       Section {
         ForEach(ShowcaseSection.allCases) { section in
@@ -26,10 +27,12 @@ struct ShowcaseSidebar: View {
         Text(.rootComponents)
           .foregroundStyle(.dsLabel.secondary)
       }
-      .showcaseRowBackground()
+      .showcaseRowBackground(isVisible: fillsRows)
     }
     .foregroundStyle(.dsLabel)
+    #if !os(tvOS)
     .dsListBackgroundColor(.dsGroupedBackground)
+    #endif
     .navigationTitle(Text(.rootLibraryName))
     #if os(macOS)
     .navigationSplitViewColumnWidth(min: 220, ideal: 240)

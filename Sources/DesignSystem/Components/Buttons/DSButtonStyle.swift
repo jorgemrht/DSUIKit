@@ -3,6 +3,7 @@ import SwiftUI
 public struct DSButtonStyle: PrimitiveButtonStyle {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsTheme) private var theme
+  @Environment(\.prominentLabelNeedsContrast) private var needsContrast
 
   let kind: DSButtonKind
   var tint: DSTint?
@@ -33,7 +34,13 @@ public struct DSButtonStyle: PrimitiveButtonStyle {
 
   @ViewBuilder
   private func button(_ configuration: Configuration, kind: DSButtonKind, tint: DSTint?) -> some View {
-    let foreground = DSTint.label(of: tint, role: configuration.role, kind: kind, in: theme.colors)
+    let foreground = DSTint.label(
+      of: tint,
+      role: configuration.role,
+      kind: kind,
+      in: theme.colors,
+      needsContrast: needsContrast
+    )
 
     #if os(visionOS)
     if configuration.role == .destructive {

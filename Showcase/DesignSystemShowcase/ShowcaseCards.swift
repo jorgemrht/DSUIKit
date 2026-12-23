@@ -152,6 +152,7 @@ private struct DropZoneSample: View {
       PasteButton(payloadType: URL.self) { urls in
         droppedCount += urls.count
       }
+      .buttonBorderShape(.capsule)
     }
   }
 }

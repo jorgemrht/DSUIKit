@@ -65,8 +65,14 @@ private extension GlassShowcase {
     }
 
     ShowcaseGroup(title: .glassGroupTint) {
-      Button(.glassFavorite, systemSymbol: .heart) {}
-        .buttonStyle(.dsGlassIcon(tint: .dsError))
+      ShowcaseOptions {
+        ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+          ShowcaseOption(title: hierarchy.title) {
+            Button(.glassFavorite, systemSymbol: .heart) {}
+              .buttonStyle(.dsGlassIcon(hierarchy: hierarchy, tint: .dsWarning))
+          }
+        }
+      }
     }
 
     ShowcaseGroup(title: .glassGroupButtonGroup) {

@@ -4,6 +4,7 @@ import SwiftUI
 public struct DSMenuStyle: MenuStyle {
   @Environment(\.dsCornerStyle) private var inheritedCornerStyle
   @Environment(\.dsTheme) private var theme
+  @Environment(\.prominentLabelNeedsContrast) private var needsContrast
   #if os(tvOS)
   @FocusState private var isFocused: Bool
   #endif
@@ -13,7 +14,13 @@ public struct DSMenuStyle: MenuStyle {
 
   public func makeBody(configuration: Configuration) -> some View {
     let resolvedTint = DSTint.resolved(tint, role: nil, kind: kind, in: theme.colors)
-    let foreground = DSTint.label(of: resolvedTint, role: nil, kind: kind, in: theme.colors)
+    let foreground = DSTint.label(
+      of: resolvedTint,
+      role: nil,
+      kind: kind,
+      in: theme.colors,
+      needsContrast: needsContrast
+    )
 
     kind.styled(Menu(configuration).menuStyle(.button))
       .tint(resolvedTint?.style)

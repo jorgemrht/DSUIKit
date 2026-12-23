@@ -51,8 +51,7 @@ struct ButtonsShowcase: View {
         .buttonStyle(.dsSecondary)
 
       DSCopyButton(.buttonsCopyLink, copiedTitle: .buttonsCopied) {}
-        .labelStyle(.iconOnly)
-        .buttonStyle(.dsTertiary)
+        .buttonStyle(.dsIcon)
     }
 
     #if !os(watchOS)

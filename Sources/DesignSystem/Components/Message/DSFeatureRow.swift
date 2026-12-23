@@ -2,12 +2,12 @@ import SwiftUI
 
 public struct DSFeatureRow: View {
   private let title: LocalizedStringResource
-  private let detail: LocalizedStringResource
+  private let subtitle: LocalizedStringResource
   private let systemSymbol: DSSystemSymbol
 
-  public init(title: LocalizedStringResource, detail: LocalizedStringResource, systemSymbol: DSSystemSymbol) {
+  public init(title: LocalizedStringResource, subtitle: LocalizedStringResource, systemSymbol: DSSystemSymbol) {
     self.title = title
-    self.detail = detail
+    self.subtitle = subtitle
     self.systemSymbol = systemSymbol
   }
 
@@ -16,7 +16,7 @@ public struct DSFeatureRow: View {
       VStack(alignment: .leading, spacing: .spacingXXXXS) {
         Text(title)
           .fontWeight(.semibold)
-        Text(detail)
+        Text(subtitle)
           .foregroundStyle(.dsLabel.secondary)
           .fixedSize(horizontal: false, vertical: true)
       }

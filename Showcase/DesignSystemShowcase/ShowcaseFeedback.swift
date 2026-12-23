@@ -8,19 +8,22 @@ struct BannersShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      ShowcaseMenuPicker(title: .bannersTitleStyle, selection: $status) {
-        Text(.bannersNone).tag(DSStatus?.none)
-        ForEach(DSStatus.allCases, id: \.self) { status in
-          Text(status.title).tag(DSStatus?.some(status))
+      ShowcaseGroup(title: .showcaseOptions) {
+        ShowcaseCaption(.bannersAnchored)
+
+        ShowcaseMenuPicker(title: .bannersTitleStyle, selection: $status) {
+          Text(.bannersNone).tag(DSStatus?.none)
+          ForEach(DSStatus.allCases, id: \.self) { status in
+            Text(status.title).tag(DSStatus?.some(status))
+          }
         }
+
+        Toggle(isOn: $showsSymbol) { Text(.bannersSymbol) }
+          .toggleStyle(.dsSwitch)
+
+        Toggle(isOn: $showsClose) { Text(.bannersCloseButton) }
+          .toggleStyle(.dsSwitch)
       }
-
-      Toggle(isOn: $showsSymbol) { Text(.bannersSymbol) }
-
-      Toggle(isOn: $showsClose) { Text(.bannersCloseButton) }
-
-      Text(.bannersAnchored)
-        .foregroundStyle(.dsLabel.secondary)
 
       ShowcaseGroup(title: .bannersGroupCustomContent) {
         Label(.bannersMessageCustomContent, systemSymbol: .star)
@@ -71,17 +74,23 @@ struct LoadingShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Toggle(isOn: $showsLoading) { Text(.loadingToggle) }
-      Toggle(isOn: $showsLoadingWithMessage) { Text(.loadingToggleWithMessage) }
+      ShowcaseGroup(title: .showcaseOptions) {
+        Toggle(isOn: $showsLoading) { Text(.loadingToggle) }
+          .toggleStyle(.dsSwitch)
+        Toggle(isOn: $showsLoadingWithMessage) { Text(.loadingToggleWithMessage) }
+          .toggleStyle(.dsSwitch)
+      }
 
-      Text(.loadingScreenContent)
-        .frame(maxWidth: .infinity, minHeight: 240)
-        .dsCard()
-        .dsLoading(
-          showsLoading || showsLoadingWithMessage,
-          message: showsLoadingWithMessage ? .loadingMessage : nil,
-          in: .rect(cornerRadius: .cornerRadiusL)
-        )
+      ShowcaseGroup(title: .showcaseExample) {
+        Text(.loadingScreenContent)
+          .frame(maxWidth: .infinity, minHeight: 240)
+          .dsCard()
+          .dsLoading(
+            showsLoading || showsLoadingWithMessage,
+            message: showsLoadingWithMessage ? .loadingMessage : nil,
+            in: .rect(cornerRadius: .cornerRadiusL)
+          )
+      }
     }
   }
 }
@@ -91,6 +100,14 @@ struct ProgressShowcase: View {
 
   var body: some View {
     ShowcasePage {
+      #if !os(tvOS)
+      ShowcaseGroup(title: .showcaseOptions) {
+        Slider(value: $fraction, in: 0 ... 1) {
+          Text(.progressSlider)
+        }
+      }
+      #endif
+
       ShowcaseGroup(title: .progressGroupLinear) {
         ProgressView(value: fraction) { Text(.progressUploading) } currentValueLabel: {
           Text(fraction, format: .percent.precision(.fractionLength(0)))
@@ -111,19 +128,15 @@ struct ProgressShowcase: View {
         ProgressView { Text(.progressLoading) }
           .progressViewStyle(.circular)
           .tint(.dsAccent)
+        #if os(macOS)
         ProgressView()
           .progressViewStyle(.linear)
           .tint(.dsAccent)
+        #endif
       }
 
       appearances
       controlSizes
-
-      #if !os(tvOS)
-      Slider(value: $fraction, in: 0 ... 1) {
-        Text(.progressSlider)
-      }
-      #endif
     }
   }
 
@@ -188,17 +201,19 @@ struct AppUpdateShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Button(.appUpdateShowOptional) {
-        update = Self.storeURL.map { DSAppUpdate(isRequired: false, url: $0) }
-      }
-      .buttonStyle(.dsSecondary)
-      .buttonSizing(.flexible)
+      ShowcaseGroup(title: .showcaseOptions) {
+        Button(.appUpdateShowOptional) {
+          update = Self.storeURL.map { DSAppUpdate(isRequired: false, url: $0) }
+        }
+        .buttonStyle(.dsSecondary)
+        .buttonSizing(.flexible)
 
-      Button(.appUpdateShowForced) {
-        update = Self.storeURL.map { DSAppUpdate(isRequired: true, url: $0) }
+        Button(.appUpdateShowForced) {
+          update = Self.storeURL.map { DSAppUpdate(isRequired: true, url: $0) }
+        }
+        .buttonStyle(.dsPrimary)
+        .buttonSizing(.flexible)
       }
-      .buttonStyle(.dsPrimary)
-      .buttonSizing(.flexible)
     }
     .dsAppUpdate(
       update,
@@ -207,26 +222,5 @@ struct AppUpdateShowcase: View {
       onUpdate: { update = nil },
       onDismiss: { update = nil }
     )
-  }
-}
-
-struct WelcomeShowcase: View {
-  var body: some View {
-    DSWelcomeView(title: .welcomeTitle, message: .welcomeMessage) {
-      Image(systemSymbol: .star)
-        .font(.largeTitle)
-        .foregroundStyle(.dsAccent)
-        .accessibilityHidden(true)
-    } features: {
-      DSFeatureRow(title: .welcomeFeatureShareTitle, detail: .welcomeFeatureShareDetail, systemSymbol: .share)
-      DSFeatureRow(title: .welcomeFeatureSearchTitle, detail: .welcomeFeatureSearchDetail, systemSymbol: .search)
-    } actions: {
-      Button(.welcomeNotNow) {}
-        .buttonStyle(.dsSecondary)
-      Button(.welcomeContinue) {}
-        .buttonStyle(.dsPrimary)
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(.dsBackground)
   }
 }

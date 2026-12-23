@@ -9,17 +9,17 @@ struct ColorRoleRow: View {
 
   var body: some View {
     ShowcaseRow {
-      HStack(spacing: .spacingS) {
+      HStack(spacing: .spacingXXS) {
         swatch(on: .dsBackground)
         swatch(on: .dsGroupedBackground)
       }
 
       VStack(alignment: .leading, spacing: .spacingXXXXS) {
-        Text(verbatim: role.path)
-          .font(.body.monospaced())
+        ShowcaseCodeText(code: role.path)
+          .font(.footnote.monospaced())
           #if !os(watchOS)
           .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
-          .minimumScaleFactor(0.6)
+          .minimumScaleFactor(0.8)
           #endif
           .foregroundStyle(.dsLabel)
         Text(role.detail(in: theme))

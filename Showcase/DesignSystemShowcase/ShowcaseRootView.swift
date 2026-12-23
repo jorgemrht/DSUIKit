@@ -7,9 +7,17 @@ struct ShowcaseRootView: View {
   @Binding var language: ShowcaseLanguage
   @Binding var selection: ShowcaseSection?
 
+  @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
   var body: some View {
     NavigationSplitView {
-      ShowcaseSidebar(appearance: $appearance, theme: $theme, language: $language, selection: $selection)
+      ShowcaseSidebar(
+        appearance: $appearance,
+        theme: $theme,
+        language: $language,
+        selection: $selection,
+        fillsRows: horizontalSizeClass == .compact
+      )
     } detail: {
       ShowcaseDetail(selection: selection)
     }
@@ -38,7 +46,7 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
   case loading
   case progress
   case appUpdate
-  case welcome
+  case message
   case remoteImage
   #if !os(tvOS) && !os(watchOS)
   case feedback
@@ -74,7 +82,7 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     case .loading: .rootSectionLoading
     case .progress: .rootSectionProgress
     case .appUpdate: .rootSectionAppUpdate
-    case .welcome: .rootSectionWelcome
+    case .message: .rootSectionMessage
     case .remoteImage: .rootSectionRemoteImage
     #if !os(tvOS) && !os(watchOS)
     case .feedback: .rootSectionFeedback
@@ -109,7 +117,7 @@ enum ShowcaseSection: CaseIterable, Identifiable, Hashable {
     case .loading: LoadingShowcase()
     case .progress: ProgressShowcase()
     case .appUpdate: AppUpdateShowcase()
-    case .welcome: WelcomeShowcase()
+    case .message: MessageShowcase()
     case .remoteImage: RemoteImageShowcase()
     #if !os(tvOS) && !os(watchOS)
     case .feedback: FeedbackShowcase()
@@ -156,7 +164,7 @@ struct ShowcaseGroup<Content: View>: View {
   @ViewBuilder let content: Content
 
   var body: some View {
-    VStack(alignment: .leading, spacing: .spacingXXS) {
+    VStack(alignment: .leading, spacing: .spacingXS) {
       Text(title)
         .font(.headline)
         .foregroundStyle(.dsLabel.secondary)
@@ -189,9 +197,9 @@ extension View {
     #endif
   }
 
-  func showcaseRowBackground() -> some View {
+  func showcaseRowBackground(isVisible: Bool) -> some View {
     #if os(iOS)
-    listRowBackground(Color.dsGroupedBackgroundSecondary)
+    listRowBackground(isVisible ? Color.dsGroupedBackgroundSecondary : nil)
     #else
     self
     #endif

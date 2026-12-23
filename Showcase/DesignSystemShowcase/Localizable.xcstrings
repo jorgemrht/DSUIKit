@@ -4585,6 +4585,330 @@
         }
       }
     },
+    "message.choice.subtitle" : {
+      "comment" : "Subtitle of a row of the notifications sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick the notifications you want to get."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decide qué avisos quieres recibir."
+          }
+        }
+      }
+    },
+    "message.choice.title" : {
+      "comment" : "Title of a row of the notifications sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You choose"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú eliges"
+          }
+        }
+      }
+    },
+    "message.continue" : {
+      "comment" : "Main button of the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
+    },
+    "message.favorites.title" : {
+      "comment" : "Title of a card of the welcome sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorites"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoritos"
+          }
+        }
+      }
+    },
+    "message.footnote" : {
+      "comment" : "Note under the features of the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this later in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podrás cambiarlo después en Ajustes."
+          }
+        }
+      }
+    },
+    "message.notifications.title" : {
+      "comment" : "Title of the sample that explains the permission for notifications.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on notifications"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa las notificaciones"
+          }
+        }
+      }
+    },
+    "message.notNow" : {
+      "comment" : "Button that skips the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        }
+      }
+    },
+    "message.quiet.subtitle" : {
+      "comment" : "Subtitle of a row of the notifications sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You only get what matters to you."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo recibes lo que te importa."
+          }
+        }
+      }
+    },
+    "message.quiet.title" : {
+      "comment" : "Title of a row of the notifications sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without noise"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin ruido"
+          }
+        }
+      }
+    },
+    "message.sample.notifications" : {
+      "comment" : "Button that opens the notifications message sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones"
+          }
+        }
+      }
+    },
+    "message.sample.welcome" : {
+      "comment" : "Button that opens the welcome message sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenida"
+          }
+        }
+      }
+    },
+    "message.search.title" : {
+      "comment" : "Title of a feature on the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca"
+          }
+        }
+      }
+    },
+    "message.share.title" : {
+      "comment" : "Title of a feature on the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte"
+          }
+        }
+      }
+    },
+    "message.theme.title" : {
+      "comment" : "Title of a feature on the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Customize"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personaliza"
+          }
+        }
+      }
+    },
+    "message.time.subtitle" : {
+      "comment" : "Subtitle of a row of the notifications sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know at once when someone writes to you."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entérate al momento cuando alguien te escriba."
+          }
+        }
+      }
+    },
+    "message.time.title" : {
+      "comment" : "Title of a row of the notifications sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A tiempo"
+          }
+        }
+      }
+    },
+    "message.welcome.title" : {
+      "comment" : "Large title of the sample message screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to the library"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida"
+          }
+        }
+      }
+    },
+    "option.controlSize.extraLarge" : {
+      "comment" : "Caption of a sample drawn with the extra large control size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra large"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extra grande"
+          }
+        }
+      }
+    },
     "option.controlSize.large" : {
       "comment" : "Caption of a sample drawn with the large control size.",
       "extractionState" : "manual",
@@ -4599,6 +4923,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grande"
+          }
+        }
+      }
+    },
+    "option.controlSize.mini" : {
+      "comment" : "Caption of a sample drawn with the mini control size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mini"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mini"
           }
         }
       }
@@ -5593,6 +5935,24 @@
         }
       }
     },
+    "root.section.message" : {
+      "comment" : "Name of the message screen in the list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensaje"
+          }
+        }
+      }
+    },
     "root.section.progress" : {
       "comment" : "Name of a component page in the component list and its navigation title.",
       "extractionState" : "manual",
@@ -5751,24 +6111,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tokens"
-          }
-        }
-      }
-    },
-    "root.section.welcome" : {
-      "comment" : "Sidebar entry and title of the page about the welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bienvenida"
           }
         }
       }
@@ -5955,6 +6297,42 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "showcase.example" : {
+      "comment" : "Title of the group with the live sample of a screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejemplo"
+          }
+        }
+      }
+    },
+    "showcase.options" : {
+      "comment" : "Title of the group with the controls that change the sample of a screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones"
           }
         }
       }
@@ -8409,150 +8787,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada barra mide lo mismo que su espaciado."
-          }
-        }
-      }
-    },
-    "welcome.continue" : {
-      "comment" : "Main button of the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuar"
-          }
-        }
-      }
-    },
-    "welcome.feature.search.detail" : {
-      "comment" : "Description of the search feature on the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Find anything you have saved, even when there are many items."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Encuentra lo que hayas guardado, aunque haya muchos elementos."
-          }
-        }
-      }
-    },
-    "welcome.feature.search.title" : {
-      "comment" : "Title of a feature on the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Busca"
-          }
-        }
-      }
-    },
-    "welcome.feature.share.detail" : {
-      "comment" : "Description of the sharing feature on the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send a link to anyone."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envía un enlace a quien quieras."
-          }
-        }
-      }
-    },
-    "welcome.feature.share.title" : {
-      "comment" : "Title of a feature on the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comparte"
-          }
-        }
-      }
-    },
-    "welcome.message" : {
-      "comment" : "Note under the features of the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can change this later in Settings."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podrás cambiarlo después en Ajustes."
-          }
-        }
-      }
-    },
-    "welcome.notNow" : {
-      "comment" : "Button that skips the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not now"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ahora no"
-          }
-        }
-      }
-    },
-    "welcome.title" : {
-      "comment" : "Large title of the sample welcome screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome to the library"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te damos la bienvenida"
           }
         }
       }

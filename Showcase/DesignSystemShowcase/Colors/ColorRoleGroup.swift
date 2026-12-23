@@ -35,20 +35,20 @@ struct ColorRoleGroup: Identifiable {
       ColorRoleSample(".dsGroupedBackground.tertiary", .dsGroupedBackground.tertiary, library: true, unused: true)
     ]),
     Self(title: .colorsGroupFill, roles: [
-      ColorRoleSample(".dsFill", .dsFill),
+      ColorRoleSample(".dsFill", .dsFill, unused: true),
       ColorRoleSample(".dsFill.secondary", .dsFill.secondary, unused: true),
-      ColorRoleSample(".dsFill.tertiary", .dsFill.tertiary),
-      ColorRoleSample(".dsFill.quaternary", .dsFill.quaternary),
+      ColorRoleSample(".dsFill.tertiary", .dsFill.tertiary, unused: true),
+      ColorRoleSample(".dsFill.quaternary", .dsFill.quaternary, unused: true),
       ColorRoleSample(".dsFill.quinary", .dsFill.quinary, unused: true)
     ]),
     Self(title: .colorsGroupSeparator, roles: [
       ColorRoleSample(".dsSeparator", .dsSeparator),
-      ColorRoleSample(".dsSeparator.opaque", .dsSeparator.opaque, library: true)
+      ColorRoleSample(".dsSeparator.opaque", .dsSeparator.opaque, library: true, unused: true)
     ]),
     Self(title: .colorsGroupAccent, roles: [
       ColorRoleSample(".dsAccent", .dsAccent),
-      ColorRoleSample(".dsAccent.background", .dsAccent.background),
-      ColorRoleSample(".dsAccent.label", .dsAccent.label),
+      ColorRoleSample(".dsAccent.background", .dsAccent.background, unused: true),
+      ColorRoleSample(".dsAccent.label", .dsAccent.label, unused: true),
       ColorRoleSample(".dsAccent.prominentLabel", .dsAccent.prominentLabel, library: true)
     ]),
     Self(title: .colorsGroupError, roles: [
@@ -61,19 +61,19 @@ struct ColorRoleGroup: Identifiable {
       ColorRoleSample(".dsSuccess", .dsSuccess),
       ColorRoleSample(".dsSuccess.background", .dsSuccess.background),
       ColorRoleSample(".dsSuccess.label", .dsSuccess.label),
-      ColorRoleSample(".dsSuccess.prominentLabel", .dsSuccess.prominentLabel, library: true, unused: true)
+      ColorRoleSample(".dsSuccess.prominentLabel", .dsSuccess.prominentLabel, library: true)
     ]),
     Self(title: .colorsGroupWarning, roles: [
       ColorRoleSample(".dsWarning", .dsWarning),
       ColorRoleSample(".dsWarning.background", .dsWarning.background),
       ColorRoleSample(".dsWarning.label", .dsWarning.label),
-      ColorRoleSample(".dsWarning.prominentLabel", .dsWarning.prominentLabel, library: true, unused: true)
+      ColorRoleSample(".dsWarning.prominentLabel", .dsWarning.prominentLabel, library: true)
     ]),
     Self(title: .colorsGroupInfo, roles: [
       ColorRoleSample(".dsInfo", .dsInfo),
       ColorRoleSample(".dsInfo.background", .dsInfo.background),
       ColorRoleSample(".dsInfo.label", .dsInfo.label),
-      ColorRoleSample(".dsInfo.prominentLabel", .dsInfo.prominentLabel, library: true, unused: true)
+      ColorRoleSample(".dsInfo.prominentLabel", .dsInfo.prominentLabel, library: true)
     ]),
     Self(title: .colorsGroupLayers, roles: [
       ColorRoleSample(".dsDimming", .dsDimming, library: true),

@@ -85,7 +85,7 @@ struct LabelsShowcase: View {
       }
 
       ShowcaseGroup(title: .labelsGroupFeatureRow) {
-        DSFeatureRow(title: .labelsFeatureTitle, detail: .labelsFeatureDescription, systemSymbol: .star)
+        DSFeatureRow(title: .labelsFeatureTitle, subtitle: .labelsFeatureDescription, systemSymbol: .star)
       }
 
       ShowcaseGroup(title: .labelsGroupAvatarRow) {
@@ -144,13 +144,15 @@ struct SkeletonShowcase: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: .spacingM) {
-      Toggle(isOn: $isLoading) { Text(.skeletonLoading) }
-        .toggleStyle(.dsSwitch)
+      ShowcaseGroup(title: .showcaseOptions) {
+        Toggle(isOn: $isLoading) { Text(.skeletonLoading) }
+          .toggleStyle(.dsSwitch)
 
-      Toggle(isOn: $isTinted) { Text(.skeletonTinted) }
-        .toggleStyle(.dsSwitch)
+        Toggle(isOn: $isTinted) { Text(.skeletonTinted) }
+          .toggleStyle(.dsSwitch)
+      }
 
-      DSDivider()
+      Divider()
 
       VStack(alignment: .leading, spacing: .spacingM) {
         ForEach(SkeletonItem.items(isLoading: isLoading).enumerated(), id: \.element.id) { index, item in
@@ -277,23 +279,32 @@ struct LoadMoreShowcase: View {
 
   var body: some View {
     List {
-      Toggle(.loadMoreSimulateFailure, isOn: $simulatesFailure)
-
-      ForEach(0 ..< count, id: \.self) { index in
-        Text(.loadMoreRow(number: index + 1))
-          .showcaseFocusStop()
+      Section {
+        Toggle(isOn: $simulatesFailure) { Text(.loadMoreSimulateFailure) }
+          .toggleStyle(.dsSwitch)
+      } header: {
+        Text(.showcaseOptions)
       }
 
-      if count < limit {
-        DSLoadMoreRow(isLoading: isLoading, hasFailed: hasFailed) {
-          loadNextPage()
+      Section {
+        ForEach(0 ..< count, id: \.self) { index in
+          Text(.loadMoreRow(number: index + 1))
+            .showcaseFocusStop()
         }
 
-        if hasFailed {
-          Button(.loadMoreRetry) {
+        if count < limit {
+          DSLoadMoreRow(isLoading: isLoading, hasFailed: hasFailed) {
             loadNextPage()
           }
+
+          if hasFailed {
+            Button(.loadMoreRetry) {
+              loadNextPage()
+            }
+          }
         }
+      } header: {
+        Text(.showcaseExample)
       }
     }
     .dsListBackgroundColor(.dsBackground)
@@ -321,26 +332,30 @@ struct CornerStyleShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      ShowcaseMenuPicker(title: .cornerStyleTitleStyle, selection: $selection) {
-        ForEach(CornerStyleOption.allCases) { option in
-          Text(option.title).tag(option)
+      ShowcaseGroup(title: .showcaseOptions) {
+        ShowcaseMenuPicker(title: .cornerStyleTitleStyle, selection: $selection) {
+          ForEach(CornerStyleOption.allCases) { option in
+            Text(option.title).tag(option)
+          }
         }
       }
 
-      VStack(alignment: .leading, spacing: .spacingS) {
-        Button(.cornerStylePrimary) {}
-          .buttonStyle(.dsPrimary)
-        #if os(macOS)
-        TextField(.cornerStyleName, text: $text)
-          .dsTextField(.bordered, title: .cornerStyleBordered)
-        DSTextArea(.cornerStyleNotes, text: $area)
-        #endif
-        Text(.cornerStyleCard)
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .dsCard(.bordered)
+      ShowcaseGroup(title: .showcaseExample) {
+        VStack(alignment: .leading, spacing: .spacingS) {
+          Button(.cornerStylePrimary) {}
+            .buttonStyle(.dsPrimary)
+          #if os(macOS)
+          TextField(.cornerStyleName, text: $text)
+            .dsTextField(.bordered, title: .cornerStyleBordered)
+          DSTextArea(.cornerStyleNotes, text: $area)
+          #endif
+          Text(.cornerStyleCard)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .dsCard(.bordered)
+        }
+        .dsCornerStyle(selection.style)
+        .showcaseConcentricContainer()
       }
-      .dsCornerStyle(selection.style)
-      .showcaseConcentricContainer()
     }
   }
 }
@@ -382,18 +397,22 @@ struct ScreenScrollShowcase: View {
 
   var body: some View {
     VStack(spacing: .spacingS) {
-      ShowcaseRow {
-        Button(.screenScrollFewer) {
-          rows = max(1, rows - 1)
+      ShowcaseGroup(title: .showcaseOptions) {
+        ShowcaseRow {
+          Button(.screenScrollFewer) {
+            rows = max(1, rows - 1)
+          }
+          .buttonStyle(.dsSecondary)
+          Button(.screenScrollMore) {
+            rows = min(30, rows + 1)
+          }
+          .buttonStyle(.dsSecondary)
+          Text(.screenScrollRowCount(count: rows))
+          Spacer(minLength: 0)
         }
-        .buttonStyle(.dsSecondary)
-        Button(.screenScrollMore) {
-          rows = min(30, rows + 1)
-        }
-        .buttonStyle(.dsSecondary)
-        Text(.screenScrollRowCount(count: rows))
-        Spacer(minLength: 0)
       }
+
+      Divider()
 
       Text(.screenScrollFold)
         .font(.caption)

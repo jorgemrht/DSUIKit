@@ -76,7 +76,7 @@ struct FormControlsShowcase: View {
           in: ...Date.now,
           displayedComponents: .date
         )
-        .dsFieldMessage(model.validation[.birthday], appearance: .showcaseCustom)
+        .dsFieldMessage(model.validation[.birthday])
         .dsValidated(PreferencesField.birthday, value: model.birthday, validator: model.birthdayRule)
         #endif
       } header: {

@@ -80,9 +80,9 @@ struct FeatureRowTests {
   }
 
   #if !os(watchOS)
-  @Test func `a welcome screen that scrolls does not cut a symbol wider than its column`() throws {
+  @Test func `a message screen that scrolls does not cut a symbol wider than its column`() throws {
     let log = FrameLog()
-    let renderer = ImageRenderer(content: DSWelcomeView(title: "Title") {} features: {
+    let renderer = ImageRenderer(content: DSMessageView(title: "Title") {} content: {
       Color.clear.frame(height: 600).background {
         GeometryReader { proxy in
           let _ = log.frames["scroll view"] = proxy.bounds(of: .scrollView)

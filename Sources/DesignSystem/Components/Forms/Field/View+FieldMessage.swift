@@ -19,5 +19,8 @@ public extension View {
         appearance: appearance
       )
     }
+    #if !os(tvOS) && !os(watchOS)
+    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+    #endif
   }
 }

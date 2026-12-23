@@ -35,8 +35,14 @@ struct IconButtonsShowcase: View {
     }
 
     ShowcaseGroup(title: .iconButtonsGroupTint) {
-      Button(.iconButtonsFavorite, systemSymbol: .heart) {}
-        .buttonStyle(.dsIcon(hierarchy: .secondary, tint: .dsWarning))
+      ShowcaseOptions {
+        ForEach(DSButtonHierarchy.allCases, id: \.self) { hierarchy in
+          ShowcaseOption(title: hierarchy.title) {
+            Button(.iconButtonsFavorite, systemSymbol: .heart) {}
+              .buttonStyle(.dsIcon(hierarchy: hierarchy, tint: .dsWarning))
+          }
+        }
+      }
     }
 
     ShowcaseGroup(title: .iconButtonsGroupIconButtonControlSize) {

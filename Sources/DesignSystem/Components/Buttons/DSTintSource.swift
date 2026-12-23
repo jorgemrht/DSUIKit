@@ -12,8 +12,8 @@ struct DSTint {
   let style: AnyShapeStyle
   let family: DSColorFamily?
 
-  #if os(visionOS)
   private let color: Color?
+  #if os(visionOS)
   private var isSoftError = false
   #endif
 
@@ -25,9 +25,7 @@ struct DSTint {
   private init(style tint: some ShapeStyle) {
     style = AnyShapeStyle(tint)
     family = DSColorFamily(tint: tint)
-    #if os(visionOS)
     color = DSAppearanceColor(tint).color
-    #endif
   }
 
   static func resolved(_ explicit: Self?, role: ButtonRole?, kind: DSButtonKind, in colors: DSColorTheme) -> Self? {
@@ -52,7 +50,13 @@ struct DSTint {
     return Self(style: DSColorFamilyShapeStyle(family: role == .destructive ? .error : .accent, member: .base))
   }
 
-  static func label(of tint: Self?, role: ButtonRole?, kind: DSButtonKind, in colors: DSColorTheme) -> Color? {
+  static func label(
+    of tint: Self?,
+    role: ButtonRole?,
+    kind: DSButtonKind,
+    in colors: DSColorTheme,
+    needsContrast: Bool = false
+  ) -> Color? {
     #if os(tvOS)
     if role == .destructive {
       return nil
@@ -60,6 +64,7 @@ struct DSTint {
     #endif
     if let tint {
       return tint.label(role: role, kind: kind, in: colors)
+        ?? tint.contrastingLabel(kind: kind, isNeeded: needsContrast)
     }
     return kind.untintedLabel(role: role, in: colors)
   }
@@ -74,6 +79,31 @@ struct DSTint {
     }
     #endif
     return nil
+  }
+
+  private func contrastingLabel(kind: DSButtonKind, isNeeded: Bool) -> Color? {
+    guard isNeeded, kind.isProminent, let color else { return nil }
+    return Color(DSContrastingLabelStyle(background: color))
+  }
+}
+
+extension EnvironmentValues {
+  var prominentLabelNeedsContrast: Bool {
+    colorScheme == .dark && colorSchemeContrast == .increased
+  }
+}
+
+private struct DSContrastingLabelStyle: ShapeStyle, Hashable {
+  let background: Color?
+
+  func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+    let background = background?.resolve(in: environment)
+    let label: Color = if let background, background.opacity > 0.5, DSOnTintShapeStyle.prefersBlack(on: background) {
+      .black
+    } else {
+      .white
+    }
+    return label.resolve(in: environment)
   }
 }
 
@@ -130,20 +160,6 @@ private extension DSTint {
       return label
     }
     return Color(DSContrastingLabelStyle(background: color))
-  }
-}
-
-private struct DSContrastingLabelStyle: ShapeStyle, Hashable {
-  let background: Color?
-
-  func resolve(in environment: EnvironmentValues) -> Color.Resolved {
-    let background = background?.resolve(in: environment)
-    let label: Color = if let background, background.opacity > 0.5, DSOnTintShapeStyle.prefersBlack(on: background) {
-      .black
-    } else {
-      .white
-    }
-    return label.resolve(in: environment)
   }
 }
 #endif

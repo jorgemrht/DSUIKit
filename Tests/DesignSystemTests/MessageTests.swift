@@ -4,8 +4,8 @@ import SwiftUI
 import Testing
 
 @MainActor
-struct WelcomeTests {
-  @Test func `on apple tv the column of the welcome screen grows with the text`() throws {
+struct MessageTests {
+  @Test func `on apple tv the column of the message screen grows with the text`() throws {
     let standard = try columnWidth(.large)
     let largest = try columnWidth(.accessibility5)
 
@@ -15,7 +15,7 @@ struct WelcomeTests {
 
   private func columnWidth(_ size: DynamicTypeSize) throws -> CGFloat {
     let log = FrameLog()
-    let screen = DSWelcomeView(title: "Welcome") {
+    let screen = DSMessageView(title: "Title") {
       Color.clear.frame(height: 10).logsFrame("header", in: log)
     } actions: {
       Color.clear.frame(width: 10, height: 10)

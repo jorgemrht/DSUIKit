@@ -9,6 +9,9 @@ struct ShowcaseDetail: View {
     if let selection {
       selection.destination
         .navigationTitle(Text(selection.title.resolved(in: locale)))
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
     } else {
       ContentUnavailableView {
         Text(.rootPickComponent)

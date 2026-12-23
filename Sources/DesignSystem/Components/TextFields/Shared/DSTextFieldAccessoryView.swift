@@ -64,5 +64,13 @@ struct DSTextFieldAccessoryView: View {
     #else
     .buttonStyle(.plain)
     #endif
+    #if os(iOS) || os(macOS)
+    .padding(.vertical, -Self.hitRegionOverflow)
+    .padding(.trailing, -Self.hitRegionOverflow)
+    #endif
   }
+
+  #if os(iOS) || os(macOS)
+  private static let hitRegionOverflow = (CGFloat.controlSizeS - .iconSizeM) / 2
+  #endif
 }

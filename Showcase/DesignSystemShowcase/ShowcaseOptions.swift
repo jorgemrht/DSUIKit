@@ -5,9 +5,17 @@ struct ShowcaseOptions<Content: View>: View {
   @ScaledMetric private var minimumWidth: CGFloat
   private let content: Content
 
-  init(minimumWidth: CGFloat = .controlSizeXL + .spacingS, @ViewBuilder content: () -> Content) {
+  init(minimumWidth: CGFloat = Self.defaultMinimumWidth, @ViewBuilder content: () -> Content) {
     _minimumWidth = ScaledMetric(wrappedValue: minimumWidth)
     self.content = content()
+  }
+
+  private static var defaultMinimumWidth: CGFloat {
+    #if os(tvOS)
+    .controlSizeXL * 2
+    #else
+    .controlSizeXL + .spacingS
+    #endif
   }
 
   var body: some View {
@@ -123,9 +131,11 @@ private nonisolated struct ShowcaseOptionsLayout: Layout {
 }
 
 enum ShowcaseControlSize: CaseIterable, Identifiable {
+  case mini
   case small
   case regular
   case large
+  case extraLarge
 
   var id: Self {
     self
@@ -133,17 +143,21 @@ enum ShowcaseControlSize: CaseIterable, Identifiable {
 
   var controlSize: ControlSize {
     switch self {
+    case .mini: .mini
     case .small: .small
     case .regular: .regular
     case .large: .large
+    case .extraLarge: .extraLarge
     }
   }
 
   var title: LocalizedStringResource {
     switch self {
+    case .mini: .optionControlSizeMini
     case .small: .optionControlSizeSmall
     case .regular: .optionControlSizeRegular
     case .large: .optionControlSizeLarge
+    case .extraLarge: .optionControlSizeExtraLarge
     }
   }
 }

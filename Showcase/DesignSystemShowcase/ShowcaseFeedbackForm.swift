@@ -9,18 +9,23 @@ struct FeedbackShowcase: View {
 
   var body: some View {
     ShowcasePage {
-      Button(.feedbackOpen) {
-        isSent = false
-        isPresented = true
+      ShowcaseGroup(title: .showcaseOptions) {
+        Toggle(isOn: $failsToSend) { Text(.feedbackFailsToSend) }
+          .toggleStyle(.dsSwitch)
       }
-      .buttonStyle(.dsPrimary)
-      .buttonSizing(.flexible)
 
-      Toggle(isOn: $failsToSend) { Text(.feedbackFailsToSend) }
+      ShowcaseGroup(title: .showcaseExample) {
+        Button(.feedbackOpen) {
+          isSent = false
+          isPresented = true
+        }
+        .buttonStyle(.dsPrimary)
+        .buttonSizing(.flexible)
 
-      if isSent {
-        Label(.feedbackSent, systemSymbol: .success)
-          .labelStyle(.ds(status: .success))
+        if isSent {
+          Label(.feedbackSent, systemSymbol: .success)
+            .labelStyle(.ds(status: .success))
+        }
       }
     }
     .sheet(isPresented: $isPresented) {

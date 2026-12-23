@@ -75,7 +75,6 @@ struct FormsShowcase: View {
       } footer: {
         Text(model.isSubmitted ? .formsAccountCreated : .formsReturnHint)
       }
-      .headerProminence(.increased)
 
       Section {
         TextField(.formsNickname, text: $model.nickname)
@@ -93,7 +92,7 @@ struct FormsShowcase: View {
       ShowcaseFormAction(title: .formsSignUp, action: submit)
     }
     .formStyle(.ds)
-    .showcasePrimaryAction(.formsSignUp, action: submit)
+    .showcasePrimaryAction(.formsSignUp, isHidden: hidesPrimaryAction, action: submit)
     .dsForm(
       validation: $model.validation,
       focus: $focus,
@@ -106,6 +105,14 @@ struct FormsShowcase: View {
     )
   }
 
+  private var hidesPrimaryAction: Bool {
+    #if os(iOS)
+    focus != nil
+    #else
+    false
+    #endif
+  }
+
   private func submit() {
     focus = model.submit()
   }
@@ -114,20 +121,38 @@ struct FormsShowcase: View {
 extension View {
   func showcasePrimaryAction(
     _ title: LocalizedStringResource,
+    isHidden: Bool = false,
     action: @escaping @MainActor () -> Void
   ) -> some View {
     #if os(watchOS)
     self
-    #else
+    #elseif os(tvOS)
     safeAreaBar(edge: .bottom) {
-      Button(title, action: action)
-        .buttonStyle(.dsPrimary)
-        .buttonSizing(.flexible)
-        .controlSize(.large)
-        .padding(.horizontal, .spacingS)
-        .padding(.vertical, .spacingXS)
+      ShowcasePrimaryAction(title: title, action: action)
+    }
+    #else
+    safeAreaInset(edge: .bottom, spacing: 0) {
+      if !isHidden {
+        ShowcasePrimaryAction(title: title, action: action)
+          .frame(maxWidth: .infinity)
+          .background(.bar)
+      }
     }
     #endif
+  }
+}
+
+private struct ShowcasePrimaryAction: View {
+  let title: LocalizedStringResource
+  let action: @MainActor () -> Void
+
+  var body: some View {
+    Button(title, action: action)
+      .buttonStyle(.dsPrimary)
+      .buttonSizing(.flexible)
+      .controlSize(.large)
+      .padding(.horizontal, .spacingS)
+      .padding(.vertical, .spacingXS)
   }
 }
 

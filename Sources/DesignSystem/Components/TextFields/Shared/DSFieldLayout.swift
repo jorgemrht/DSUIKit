@@ -24,6 +24,9 @@ struct DSFieldLayout<Field: View, Support: View>: View {
 
       support
     }
+    #if !os(tvOS) && !os(watchOS)
+    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+    #endif
   }
 }
 

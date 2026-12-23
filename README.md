@@ -67,7 +67,7 @@ Every name uses the `DS` or `ds` prefix. Styles apply with the matching SwiftUI 
 | `DSCopyButton` | Button that confirms a copy for a moment | titles, symbols, action |
 | `dsCard` (`buttonStyle`) | A card that is a button; Apple's `.card` on tvOS | variant, corner style, padding, appearance, border |
 
-Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, focus and hover are the system's on each platform: set them with `controlSize` and `buttonSizing`. With Show Borders on, a `dsIcon` or `DSIconButton` without a border, and the button of a field, draw a circle around their symbol, because the system draws none for a symbol alone. In an inactive window of the Mac, a label gives up the color of the theme wherever Apple takes the color of the button away. A `dsSecondary` with no tint of its own keeps the background Apple gives `.bordered`, and its label the color Apple gives it: the accent on iOS and iPadOS, the normal text color on macOS, tvOS and watchOS. On visionOS, where buttons are already glass, the glass styles use `.bordered` and `.borderedProminent`. Apple draws those two the same there and fills both with the tint, so only the primary and prominent styles take the accent on their own: the others keep the system's material, or the soft error background when they are destructive, unless you pass a tint. The label on a tint is black or white there, whichever contrasts more, unless the theme sets the `prominentLabel` of that tint. Red text cannot be read over the glass of a window, so on visionOS a destructive `dsTertiary` keeps its text in the normal color and draws only its symbol in the error color, and a destructive `dsIcon` or `DSIconButton` without a border takes the soft error background. For a symbol alone use one of those two, not `dsTertiary` with `.labelStyle(.iconOnly)`, whose red symbol has little contrast on glass; a destructive `dsTertiary` with only a text has no red, so its words have to say what it does. The role stays in every case.
+Every button is a SwiftUI `Button` with Apple's own style, so sizes, states, focus and hover are the system's on each platform: set them with `controlSize` and `buttonSizing`. On visionOS Apple's buttons keep the width of their label even with `.buttonSizing(.flexible)`, so these do too. With Show Borders on, a `dsIcon` or `DSIconButton` without a border, and the button of a field, draw a circle around their symbol, because the system draws none for a symbol alone. In an inactive window of the Mac, a label gives up the color of the theme wherever Apple takes the color of the button away. A `dsSecondary` with no tint of its own keeps the background Apple gives `.bordered`, and its label the color Apple gives it: the accent on iOS and iPadOS, the normal text color on macOS, tvOS and watchOS. On visionOS, where buttons are already glass, the glass styles use `.bordered` and `.borderedProminent`. Apple draws those two the same there and fills both with the tint, so only the primary and prominent styles take the accent on their own: the others keep the system's material, or the soft error background when they are destructive, unless you pass a tint. The label on a tint is black or white there, whichever contrasts more, unless the theme sets the `prominentLabel` of that tint; the other platforms do the same in Dark Mode with Increase Contrast on. Red text cannot be read over the glass of a window, so on visionOS a destructive `dsTertiary` keeps its text in the normal color and draws only its symbol in the error color, and a destructive `dsIcon` or `DSIconButton` without a border takes the soft error background. For a symbol alone use one of those two, not `dsTertiary` with `.labelStyle(.iconOnly)`, whose red symbol has little contrast on glass; a destructive `dsTertiary` with only a text has no red, so its words have to say what it does. The role stays in every case.
 
 To make glass buttons that sit close together merge and morph, put them in Apple's `GlassEffectContainer(spacing:)`, with a spacing token such as `.spacingS`. visionOS does not have it.
 
@@ -155,7 +155,8 @@ Progress has no style of its own: use Apple's, tinted with a role, such as `Prog
 | `ds` (`groupBoxStyle`) | Apple's `GroupBox` with the look of `dsCard`; not on tvOS or watchOS | the options of `dsCard` |
 | `ds` (`labelStyle`) | Label style for Apple's `Label` | icon edge (leading or trailing), spacing, vertical alignment (first line by default), icon tint or status |
 | `dsFigure`, `dsCardHeader` (`labeledContentStyle`) | A large value with its caption; the header line of a card | system symbol on `dsFigure` |
-| `DSWelcomeView`, `DSFeatureRow` | Welcome or What's New screen | header, features, message, actions |
+| `DSMessageView` | A full screen with one message, such as a welcome, What's New or why the app asks for a permission: the title at the top, any view you pass in the middle and the buttons at the bottom, the main one first. The content scrolls only when it does not fit | header, content, footnote, actions, or `onClose` for a close button instead of actions (not on watchOS, where a sheet has its own), maximum width, for example for content in columns |
+| `DSFeatureRow` | A symbol with a title and a subtitle, for the content of a `DSMessageView` or anywhere else | title, subtitle, system symbol |
 | `DSQRCode` | QR code, black on white by default; not on watchOS | square, rounded or circular modules, corner variant, appearance (modules, corners, background), failure symbol, centre icon, corner icon |
 | `dsDropZone` | Dashed area that accepts a drop, with a solid, thicker border while a drop is over it; not on tvOS or watchOS. Not everyone can drag, so offer another way next to it, such as Apple's `PasteButton` or a button that opens a file | type, enabled, corner style, padding |
 | `DSDivider` | Apple's `Divider`, in the theme's separator color when the theme sets it | color (any shape style) |
@@ -179,7 +180,7 @@ GroupBox {
 .groupBoxStyle(.ds(.bordered))
 ```
 
-A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(status: .warning))`. `DSFeatureRow`, the symbol with a title and a description under it of a welcome screen, is a native `Label` whose title holds both texts. Its symbol goes above the texts with an accessibility text size and on the watch. A symbol wider than its column, such as `person.3.fill`, extends past it on both sides without reaching the text, so leave the row a margin. A row with other content is built the same way:
+A status line, such as a warning or an OK inside a text, is a `Label` with `.labelStyle(.ds(status: .warning))`. `DSFeatureRow`, the symbol with a title and a subtitle under it, is a native `Label` whose title holds both texts. Its symbol goes above the texts with an accessibility text size and on the watch. A symbol wider than its column, such as `person.3.fill`, extends past it on both sides without reaching the text, so leave the row a margin. A row with other content is built the same way:
 
 ```swift
 Label {
@@ -277,7 +278,24 @@ Declare a theme once, as a `static let`, and never build it inside `body`: Swift
 
 A role stored as a color goes straight into `tint(_:)`: `.tint(.dsAccent)`. Only the opaque separator needs its type: `.tint(DSSeparatorShapeStyle.dsSeparator.opaque)`. It is also a `Color` static, for APIs that take only colors: `.shadow(color: .dsShadow, radius: 4)`, `Color.dsErrorProminentLabel`. Do not write the static out in a tint, as in `.tint(Color.dsAccent)`: on macOS some controls then ignore the theme. The theme's values can be read back: `DSTheme.brand.colors.accent`.
 
-The full guide, with every role, what each component uses, contrast and the two example themes, is in [Documentation/Theme.md](Documentation/Theme.md).
+The labels, placeholder, link, backgrounds, fills and `.dsSeparator` also take any shape style, through a method named like the role:
+
+```swift
+let colors = DSColorTheme(accent: Color("Brand"))
+  .backgroundSecondary(Color("Brand").gradient)
+  .separator(.fill.secondary)
+```
+
+A few things to know when you set colors:
+
+- Give each color four values: light, dark, and an Increase Contrast version of both. An asset catalog color holds all four. For watchOS, which is always dark, it needs a value for Apple Watch: give it the dark one.
+- Aim for a contrast of 4.5:1 in text up to 17 pt and 3:1 in larger or bold text. Some of Apple's defaults sit below that, such as white on the system green and orange, and the package keeps them.
+- The base of a family also moves its soft `.background`, unless you set that one too.
+- `tint(_:)` does not change `.dsAccent`: set `accent` in the theme, which also tints the system's controls. Do not add `.tint(.dsAccent)` above a whole app: with a theme that sets no accent it only takes away the color Apple gives a switch.
+- On macOS, the accent color a person picks in System Settings replaces the app's `AccentColor`, unless they pick Multicolor.
+- Apple's backgrounds get lighter in a dark sheet. A color of your own does not.
+
+Every role and its values are in the [color palette](Documentation/Design.md).
 
 ### Tokens
 
