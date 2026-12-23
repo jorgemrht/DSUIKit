@@ -11,7 +11,7 @@ Every entry compares with 2.2.0.
 - Requires version 27 of iOS, iPadOS, macOS, Mac Catalyst, tvOS, watchOS and visionOS (2.2.0 required 26), and Swift 6.4 with Xcode 27.1 or later.
 - The package, product, module and repository are renamed from `JDesignSystem` to `DSUIKit`: `import JDesignSystem` becomes `import DSUIKit`.
 - The `Jds` and `jds` prefixes are `DS` and `ds`.
-- The package defines no text, and no symbol beyond the two default ones of `DSCopyButton`. Every text it takes is a `LocalizedStringResource` instead of a `String`.
+- The package defines no text, and no symbol beyond the ones of the checkbox and of an error in a field, and the two default ones of `DSCopyButton`. Every text it takes is a `LocalizedStringResource` instead of a `String`.
 
 **Buttons**
 

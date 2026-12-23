@@ -4,6 +4,7 @@ public struct DSLoadMoreRow: View {
   private let isLoading: Bool
   private let hasFailed: Bool
   private let loadMore: @MainActor () -> Void
+  private let update = UUID()
   @State private var isVisible = false
 
   public init(isLoading: Bool, hasFailed: Bool, loadMore: @escaping @MainActor () -> Void) {
@@ -29,7 +30,7 @@ public struct DSLoadMoreRow: View {
     .onDisappear {
       isVisible = false
     }
-    .onChange(of: [isLoading, hasFailed]) {
+    .onChange(of: update) {
       requestLoadIfNeeded()
     }
   }

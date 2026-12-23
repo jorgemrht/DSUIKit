@@ -147,7 +147,11 @@ private struct WelcomeCards: View {
 }
 
 private struct WelcomeCard: View {
+  #if os(tvOS)
+  @ScaledMetric(relativeTo: .title) private var symbolHeight = 96
+  #else
   @ScaledMetric(relativeTo: .title) private var symbolHeight = 36
+  #endif
 
   let title: LocalizedStringResource
   let systemSymbol: DSSystemSymbol

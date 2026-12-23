@@ -3,10 +3,14 @@ import SwiftUI
 public struct DSMessageView<Header: View, Content: View, Actions: View>: View {
   @ScaledMetric private var minimumScrollHeight = 120
   #if os(tvOS)
-  @ScaledMetric private var readableWidth = 820
+  @ScaledMetric private var readableWidth = 1000
   #else
   private let readableWidth: CGFloat = 480
   #endif
+
+  @State private var height: CGFloat = 0
+  @State private var buttonsHeight: CGFloat = 0
+  @State private var pageHeight: CGFloat?
 
   private let title: LocalizedStringResource
   private let footnote: LocalizedStringResource?
@@ -51,36 +55,50 @@ public struct DSMessageView<Header: View, Content: View, Actions: View>: View {
   }
 
   private var column: some View {
-    ViewThatFits(in: .vertical) {
-      page
-      #if !os(watchOS)
-      VStack(spacing: .spacingM) {
-        ScrollView {
-          information
-            .padding([.horizontal, .top], .spacingXL)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .frame(minHeight: minimumScrollHeight, idealHeight: minimumScrollHeight)
-        buttons
-          .padding([.horizontal, .bottom], .spacingXL)
-      }
-      #endif
+    VStack(spacing: 0) {
       ScrollView {
-        page
+        DSFillingLayout(minHeight: scrollHeight) {
+          page
+          Color.clear
+            .accessibilityHidden(true)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
+        }
       }
+      .frame(idealHeight: pageHeight)
       .scrollBounceBehavior(.basedOnSize)
+      if !scrollsButtons {
+        buttonsSection
+      }
     }
+    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
   }
 
   private var page: some View {
-    VStack(spacing: .spacingM) {
+    VStack(spacing: 0) {
       information
-      buttons
+        .padding(Self.pageInsets)
+      if scrollsButtons {
+        buttonsSection
+      }
     }
+  }
+
+  private var buttonsSection: some View {
+    buttons
+      .padding(.top, .spacingM)
+      .padding(Self.buttonInsets)
+      .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { buttonsHeight = $0 }
+  }
+
+  private var scrollHeight: CGFloat {
+    max(0, scrollsButtons ? height : height - buttonsHeight)
+  }
+
+  private var scrollsButtons: Bool {
     #if os(watchOS)
-    .scenePadding(.horizontal)
+    true
     #else
-    .padding(.spacingXL)
+    Actions.self == EmptyView.self || (buttonsHeight > 0 && height - buttonsHeight < minimumScrollHeight)
     #endif
   }
 
@@ -139,12 +157,47 @@ public struct DSMessageView<Header: View, Content: View, Actions: View>: View {
     }
   }
 
+  private static var pageInsets: EdgeInsets {
+    #if os(watchOS)
+    EdgeInsets()
+    #else
+    EdgeInsets(top: .spacingXL, leading: .spacingXL, bottom: 0, trailing: .spacingXL)
+    #endif
+  }
+
+  private static var buttonInsets: EdgeInsets {
+    #if os(watchOS)
+    EdgeInsets()
+    #else
+    EdgeInsets(top: 0, leading: .spacingXL, bottom: .spacingXL, trailing: .spacingXL)
+    #endif
+  }
+
   private static var sectionSpacing: CGFloat {
     #if os(watchOS)
     .spacingS
     #else
     .spacingL
     #endif
+  }
+}
+
+private struct DSFillingLayout: Layout {
+  let minHeight: CGFloat
+
+  func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    let size = pageSize(of: subviews, width: proposal.width)
+    return CGSize(width: size.width, height: max(size.height, minHeight))
+  }
+
+  func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+    let height = pageSize(of: subviews, width: bounds.width).height
+    subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+    subviews.last?.place(at: bounds.origin, proposal: ProposedViewSize(width: 0, height: height))
+  }
+
+  private func pageSize(of subviews: Subviews, width: CGFloat?) -> CGSize {
+    subviews.first?.sizeThatFits(ProposedViewSize(width: width, height: nil)) ?? .zero
   }
 }
 

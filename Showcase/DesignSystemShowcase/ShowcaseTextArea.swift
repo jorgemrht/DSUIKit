@@ -8,7 +8,13 @@ struct TextAreaShowcase: View {
   var body: some View {
     ShowcasePage {
       #if os(tvOS) || os(watchOS)
-      Text(.textAreaUnavailable)
+      ContentUnavailableView {
+        Label {
+          Text(.textAreaUnavailable)
+        } icon: {
+          Image(systemSymbol: .unavailable)
+        }
+      }
       #else
       states
       styles

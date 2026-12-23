@@ -30,7 +30,7 @@ A SwiftUI design system for Apple platforms: themed components, a color theme bu
 - [x] One shape, one accent and one variant vocabulary shared by every component
 - [x] Corner style, card and text field variants and appearances that a container can set once for everything below
 - [x] Dynamic Type, Reduce Motion and VoiceOver aware
-- [x] No third-party dependencies, no UIKit or AppKit, no user-facing text of its own
+- [x] No third-party dependencies, no user-facing text of its own
 - [x] A demo app that renders every component
 
 ## Requirements
@@ -316,7 +316,7 @@ Every role and its values are in the [color palette](Documentation/Design.md).
 | Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons and cards below it and, on macOS but not on Mac Catalyst, of fields and text areas. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` and `.ds` group box below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to the card or the style always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
-| Texts and symbols | The package defines no text, and its only symbols are the defaults of `DSCopyButton`, which the app can replace. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every other `DSSystemSymbol`. |
+| Texts and symbols | The package defines no text, and its only symbols are the ones of the checkbox and of an error in a field, and the defaults of `DSCopyButton`, which the app can replace. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every other `DSSystemSymbol`. |
 | Accessibility | Controls Apple has are Apple's, with their accessibility. The few the package makes, such as the checkbox outside macOS, keep the behavior of the control they stand for. The skeleton shimmer and `dsAnimation` follow Reduce Motion. |
 
 ## Example project

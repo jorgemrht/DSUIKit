@@ -9,7 +9,7 @@ struct MessageTests {
     let standard = try columnWidth(.large)
     let largest = try columnWidth(.accessibility5)
 
-    #expect(standard == 820 - .spacingXL * 2)
+    #expect(standard == 1000 - .spacingXL * 2)
     #expect(largest > standard * 1.5)
   }
 

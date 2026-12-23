@@ -23,7 +23,7 @@ Open an issue before writing a new component or changing the public API, so the 
 - Reuse before creating: a new look is a variant of an existing base (an enum case or a parameter), not a new type with copied code.
 - Keep the public API small. Names follow Apple's terms, with one term per concept across the whole API.
 - Everything the code shows is in English, and the source has no comments.
-- Tests use Swift Testing, are parameterized with explicit input and expected pairs, and cover logic (models, tokens, theme resolution), not rendering.
+- Tests use Swift Testing, are parameterized with explicit input and expected pairs, and cover logic (models, tokens, theme resolution). A test renders a view only to check what logic cannot show, such as an overlap or a color.
 
 ## License
 

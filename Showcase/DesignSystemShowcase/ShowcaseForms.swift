@@ -126,16 +126,10 @@ extension View {
   ) -> some View {
     #if os(watchOS)
     self
-    #elseif os(tvOS)
-    safeAreaBar(edge: .bottom) {
-      ShowcasePrimaryAction(title: title, action: action)
-    }
     #else
-    safeAreaInset(edge: .bottom, spacing: 0) {
+    safeAreaBar(edge: .bottom) {
       if !isHidden {
         ShowcasePrimaryAction(title: title, action: action)
-          .frame(maxWidth: .infinity)
-          .background(.bar)
       }
     }
     #endif

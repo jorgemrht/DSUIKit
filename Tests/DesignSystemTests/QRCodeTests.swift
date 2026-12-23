@@ -119,6 +119,19 @@ struct QRCodeTests {
     #expect(made == ["aM", "bM", "cM", "bM", "bH"])
   }
 
+  @Test func `the cache tells apart two texts that look the same and have other bytes`() {
+    var cache = DSQRCache(capacity: 2)
+    var made: [[UInt8]] = []
+    for text in ["\u{e9}", "e\u{301}"] {
+      _ = cache.matrix(for: text, correction: .medium) { text, _ in
+        made.append(Array(text.utf8))
+        return nil
+      }
+    }
+
+    #expect(made == [[0xC3, 0xA9], [0x65, 0xCC, 0x81]])
+  }
+
   @Test func `the cache remembers that a text does not fit`() {
     var cache = DSQRCache(capacity: 1)
     var count = 0

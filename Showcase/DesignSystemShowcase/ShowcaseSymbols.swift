@@ -27,6 +27,7 @@ extension DSSystemSymbol {
   static let filledHeart = Self("heart.fill")
   static let devices = Self("iphone")
   static let nobodyConnected = Self("person.2.slash")
+  static let unavailable = Self("nosign")
   static let close = Self("xmark")
   static let send = Self("paperplane.fill")
   static let problem = Self("ant.fill")

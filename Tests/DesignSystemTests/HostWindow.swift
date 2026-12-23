@@ -3,13 +3,15 @@ import SwiftUI
 
 @MainActor
 final class HostWindow {
-  private static let bounds = CGRect(x: 0, y: 0, width: 300, height: 300)
+  private let bounds: CGRect
 
   #if os(macOS)
-  let window = NSWindow(contentRect: bounds, styleMask: .borderless, backing: .buffered, defer: false)
+  let window: NSWindow
   private let host: NSHostingView<AnyView>
 
-  init(_ content: some View) {
+  init(_ content: some View, size: CGSize = CGSize(width: 300, height: 300)) {
+    bounds = CGRect(origin: .zero, size: size)
+    window = NSWindow(contentRect: bounds, styleMask: .borderless, backing: .buffered, defer: false)
     host = NSHostingView(rootView: AnyView(content))
     window.isReleasedWhenClosed = false
     window.contentView = host
@@ -30,12 +32,15 @@ final class HostWindow {
     return nil
   }
   #else
-  @diagnose(DeprecatedDeclaration, as: ignored, reason: "The test process has no window scene to pass.")
-  private let window = UIWindow(frame: bounds)
+  private let window: UIWindow
   private let host: UIHostingController<AnyView>
 
-  init(_ content: some View) {
+  @diagnose(DeprecatedDeclaration, as: ignored, reason: "The test process has no window scene to pass.")
+  init(_ content: some View, size: CGSize = CGSize(width: 300, height: 300)) {
+    bounds = CGRect(origin: .zero, size: size)
+    window = UIWindow(frame: bounds)
     host = UIHostingController(rootView: AnyView(content))
+    host.safeAreaRegions = []
     window.rootViewController = host
     window.isHidden = false
   }
@@ -50,7 +55,7 @@ final class HostWindow {
   var pixels: Data? {
     let format = UIGraphicsImageRendererFormat()
     format.scale = 1
-    return UIGraphicsImageRenderer(bounds: Self.bounds, format: format).image { context in
+    return UIGraphicsImageRenderer(bounds: bounds, format: format).image { context in
       host.view.layer.render(in: context.cgContext)
     }
     .pngData()

@@ -5,7 +5,13 @@ struct GlassShowcase: View {
   var body: some View {
     ShowcasePage(background: LinearGradient.showcaseGlassBackdrop) {
       #if os(visionOS)
-      Text(.glassUnavailable)
+      ContentUnavailableView {
+        Label {
+          Text(.glassUnavailable)
+        } icon: {
+          Image(systemSymbol: .unavailable)
+        }
+      }
       #else
       texts
       icons

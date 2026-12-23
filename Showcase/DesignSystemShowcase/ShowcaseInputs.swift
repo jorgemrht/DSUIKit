@@ -35,7 +35,7 @@ struct TextFieldsShowcase: View {
       }
 
       ShowcaseGroup(title: .textFieldsGroupBorderedError) {
-        TextField(.textFieldsPassword, text: $bordered)
+        SecureField(.textFieldsPassword, text: $bordered)
           .dsTextField(
             .bordered,
             title: .textFieldsPassword,
