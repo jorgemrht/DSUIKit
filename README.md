@@ -233,7 +233,7 @@ extension DSSystemSymbol {
   static let heart = Self("heart.fill")
 }
 
-DSQRCode(link, label: .sessionLink, variant: .circular, cornerVariant: .rounded) {
+DSQRCode(link, accessibilityLabel: .sessionLink, variant: .circular, cornerVariant: .rounded) {
   Image(.logo).resizable()
 } cornerIcon: {
   Image(systemSymbol: .heart).resizable()

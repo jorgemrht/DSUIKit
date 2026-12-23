@@ -245,14 +245,14 @@ extension DSTextFieldAppearance {
     text: .dsInfo.label,
     accessory: .dsInfo,
     placeholder: .dsLabel.tertiary,
-    label: showcaseLabel,
-    helper: .dsLabel.secondary,
+    title: showcaseTitle,
+    message: .dsLabel.secondary,
     error: .dsWarning,
     disabledContent: .dsLabel.quaternary,
     tint: .dsInfo
   )
 
-  private static var showcaseLabel: some ShapeStyle {
+  private static var showcaseTitle: some ShapeStyle {
     #if os(visionOS)
     .dsInfo.label
     #else

@@ -44,8 +44,8 @@ struct TextFieldModelTests {
     label: String,
     support: String
   ) {
-    #expect(described(defaultAppearance.labelColor(state: state, isEnabled: isEnabled)) == label)
-    #expect(described(defaultAppearance.supportColor(state: state, isEnabled: isEnabled)) == support)
+    #expect(described(defaultAppearance.titleColor(state: state, isEnabled: isEnabled)) == label)
+    #expect(described(defaultAppearance.messageColor(state: state, isEnabled: isEnabled)) == support)
   }
 
   nonisolated private static var disabledContent: String? {
@@ -100,16 +100,16 @@ struct TextFieldModelTests {
       text: .red,
       accessory: .green,
       placeholder: .gray,
-      label: .blue,
-      helper: .orange,
+      title: .blue,
+      message: .orange,
       error: .brown,
       tint: .pink
     )
     #expect(try rgba(#require(custom.contentColor(isEnabled: true, in: .default))) == rgba(.red))
     #expect(try rgba(custom.accessoryColor(isEnabled: true)) == rgba(.green))
     #expect(try rgba(custom.placeholderColor(isEnabled: true)) == rgba(.gray))
-    #expect(try rgba(custom.labelColor(state: .normal, isEnabled: true)) == rgba(.blue))
-    #expect(try rgba(custom.supportColor(state: .normal, isEnabled: true)) == rgba(.orange))
+    #expect(try rgba(custom.titleColor(state: .normal, isEnabled: true)) == rgba(.blue))
+    #expect(try rgba(custom.messageColor(state: .normal, isEnabled: true)) == rgba(.orange))
     #expect(try rgba(custom.tintColor(state: .normal)) == rgba(.pink))
     #expect(try rgba(custom.tintColor(state: .error)) == rgba(.brown))
   }

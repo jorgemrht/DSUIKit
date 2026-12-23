@@ -4,8 +4,8 @@ public struct DSTextFieldAppearance: Sendable {
   public let text: DSAppearanceColor
   public let accessory: DSAppearanceColor
   public let placeholder: DSAppearanceColor
-  public let label: DSAppearanceColor
-  public let helper: DSAppearanceColor
+  public let title: DSAppearanceColor
+  public let message: DSAppearanceColor
   public let error: DSAppearanceColor
   public let disabledContent: DSAppearanceColor
   public let tint: DSAppearanceColor
@@ -14,8 +14,8 @@ public struct DSTextFieldAppearance: Sendable {
     text: some ShapeStyle = .dsLabel,
     accessory: some ShapeStyle = .dsLabel.secondary,
     placeholder: some ShapeStyle = .dsPlaceholder,
-    label: some ShapeStyle = .dsLabel.secondary,
-    helper: some ShapeStyle = .dsLabel.secondary,
+    title: some ShapeStyle = .dsLabel.secondary,
+    message: some ShapeStyle = .dsLabel.secondary,
     error: some ShapeStyle = .dsError,
     disabledContent: some ShapeStyle = .dsLabel.tertiary,
     tint: some ShapeStyle = .dsAccent
@@ -23,8 +23,8 @@ public struct DSTextFieldAppearance: Sendable {
     self.text = DSAppearanceColor(text)
     self.accessory = DSAppearanceColor(accessory)
     self.placeholder = DSAppearanceColor(placeholder)
-    self.label = DSAppearanceColor(label)
-    self.helper = DSAppearanceColor(helper)
+    self.title = DSAppearanceColor(title)
+    self.message = DSAppearanceColor(message)
     self.error = DSAppearanceColor(error)
     self.disabledContent = DSAppearanceColor(disabledContent)
     self.tint = DSAppearanceColor(tint)
@@ -36,14 +36,14 @@ public struct DSTextFieldAppearance: Sendable {
     Self(tint: color)
   }
 
-  func labelColor(state: DSTextFieldState, isEnabled: Bool) -> DSAppearanceColor {
+  func titleColor(state: DSTextFieldState, isEnabled: Bool) -> DSAppearanceColor {
     guard isEnabled else { return disabledContent }
-    return state == .error ? errorText : label
+    return state == .error ? errorText : title
   }
 
-  func supportColor(state: DSTextFieldState, isEnabled: Bool) -> DSAppearanceColor {
+  func messageColor(state: DSTextFieldState, isEnabled: Bool) -> DSAppearanceColor {
     guard isEnabled else { return disabledContent }
-    return state == .error ? errorText : helper
+    return state == .error ? errorText : message
   }
 
   private var errorText: DSAppearanceColor {

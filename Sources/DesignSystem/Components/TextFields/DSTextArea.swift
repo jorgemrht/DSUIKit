@@ -151,7 +151,7 @@ public struct DSTextArea: View {
 
         if showsCharacterCount, let maxLength {
           counter(maxLength: maxLength)
-            .foregroundStyle(appearance.supportColor(state: resolvedState, isEnabled: isEnabled))
+            .foregroundStyle(appearance.messageColor(state: resolvedState, isEnabled: isEnabled))
             .modifier(DSErrorSymbol(
               isShown: resolvedState == .error && message == nil && title == nil,
               color: appearance.error

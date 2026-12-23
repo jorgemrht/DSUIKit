@@ -14,7 +14,7 @@ struct DSFieldLayout<Field: View, Support: View>: View {
     VStack(alignment: .leading, spacing: .spacingXXXS) {
       if let title {
         Text(title)
-          .foregroundStyle(appearance.labelColor(state: state, isEnabled: isEnabled))
+          .foregroundStyle(appearance.titleColor(state: state, isEnabled: isEnabled))
           .modifier(DSErrorSymbol(isShown: state == .error && !hasMessage, color: appearance.error))
           .font(.subheadline)
           .accessibilityHidden(true)

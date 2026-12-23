@@ -11,7 +11,7 @@ struct TextFieldSupportText: View {
   var body: some View {
     if let message {
       Text(message)
-        .foregroundStyle(appearance.supportColor(state: state, isEnabled: isEnabled))
+        .foregroundStyle(appearance.messageColor(state: state, isEnabled: isEnabled))
         .accessibilityValue(errorAnnouncement ?? "", isEnabled: announcesError)
         .modifier(DSErrorSymbol(isShown: state == .error, color: appearance.error))
         .font(.caption)

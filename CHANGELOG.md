@@ -31,7 +31,7 @@ Every entry compares with 2.2.0.
 - `JdsTextArea` is `DSTextArea`, a native vertical `TextField`: `placeholder:` is `prompt:` and `minHeight:` is `minLines:`. It needs a title or a prompt, which names it for VoiceOver. It is not available on tvOS or watchOS. On macOS, Return now submits it and Option-Return adds a line; in 2.2.0, Return added the line.
 - VoiceOver no longer adds its own "Error:" text: pass `errorAnnouncement:`.
 - `JdsTextFieldState.focused` is removed: the states are `normal` and `error`, and the system draws the focus.
-- `JdsTextFieldAppearance.standard` is `DSTextFieldAppearance.default`. Its colors take any shape style; `prompt` is `accessory`, `tint` is new, and the container and indicator colors are removed.
+- `JdsTextFieldAppearance.standard` is `DSTextFieldAppearance.default`. Its colors take any shape style; `prompt` is `accessory`, `label` is `title`, `helper` is `message`, `tint` is new, and the container and indicator colors are removed.
 
 **Theme**
 
@@ -78,7 +78,7 @@ Every entry compares with 2.2.0.
 - `.labeledContentStyle(.dsFigure)`, a large value with its caption, and `.dsCardHeader`.
 - `DSMessageView`, a screen for a welcome, What's New or the reason for a permission: the title at the top, any view you pass in the middle and the buttons at the bottom. The content scrolls only when it does not fit, `maxWidth:` makes room for content in columns, and `onClose` puts a close button in place of the buttons. `onClose` is not on watchOS.
 - `DSFeatureRow(title:subtitle:systemSymbol:)`, a row with a symbol, a title and a subtitle.
-- `DSQRCode(_:label:variant:cornerVariant:appearance:failureSymbol:icon:cornerIcon:)`, with square, rounded or circular modules, corners with their own frame and center, `DSQRCodeAppearance` for the colors of the modules, the corners and the background, and a symbol for a text too long for a code. Not on watchOS.
+- `DSQRCode(_:accessibilityLabel:variant:cornerVariant:appearance:failureSymbol:icon:cornerIcon:)`, with square, rounded or circular modules, corners with their own frame and center, `DSQRCodeAppearance` for the colors of the modules, the corners and the background, and a symbol for a text too long for a code. Not on watchOS.
 - `dsDropZone(for:isEnabled:action:)`, whose border turns solid and thicker while a drop is over it. Not on tvOS or watchOS.
 - `DSDivider`, Apple's `Divider` with the theme's separator color when the theme sets it, or the color you pass.
 - `DSRemoteImage`, `DSLoadMoreRow(isLoading:hasFailed:loadMore:)`, `dsScreenScroll()`, `dsKeepsClearOfFold()`.

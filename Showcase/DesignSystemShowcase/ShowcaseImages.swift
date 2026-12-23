@@ -53,12 +53,12 @@ struct QRCodeShowcase: View {
   var body: some View {
     ShowcasePage {
       ShowcaseGroup(title: .qrCodeGroupSquare) {
-        DSQRCode(Self.link, label: .qrCodeLabel)
+        DSQRCode(Self.link, accessibilityLabel: .qrCodeLabel)
           .frame(maxWidth: Self.side)
       }
 
       ShowcaseGroup(title: .qrCodeGroupRoundedIcon) {
-        DSQRCode(Self.link, label: .qrCodeLabel, variant: .rounded) {
+        DSQRCode(Self.link, accessibilityLabel: .qrCodeLabel, variant: .rounded) {
           Image(systemSymbol: .star)
             .resizable()
             .scaledToFit()
@@ -69,14 +69,14 @@ struct QRCodeShowcase: View {
       }
 
       ShowcaseGroup(title: .qrCodeGroupCircular) {
-        DSQRCode(Self.link, label: .qrCodeLabel, variant: .circular)
+        DSQRCode(Self.link, accessibilityLabel: .qrCodeLabel, variant: .circular)
           .frame(maxWidth: Self.side)
       }
 
       ShowcaseGroup(title: .qrCodeGroupCorners) {
-        DSQRCode(Self.link, label: .qrCodeLabel, variant: .circular, cornerVariant: .circular)
+        DSQRCode(Self.link, accessibilityLabel: .qrCodeLabel, variant: .circular, cornerVariant: .circular)
           .frame(maxWidth: Self.side)
-        DSQRCode(Self.link, label: .qrCodeLabel, variant: .circular, appearance: .init(corners: .dsInfo)) {
+        DSQRCode(Self.link, accessibilityLabel: .qrCodeLabel, variant: .circular, appearance: .init(corners: .dsInfo)) {
           Image(systemSymbol: .star)
             .resizable()
             .scaledToFit()
@@ -90,12 +90,12 @@ struct QRCodeShowcase: View {
       }
 
       ShowcaseGroup(title: .qrCodeGroupColors) {
-        DSQRCode(Self.link, label: .qrCodeLabel, appearance: .init(corners: .dsInfo))
+        DSQRCode(Self.link, accessibilityLabel: .qrCodeLabel, appearance: .init(corners: .dsInfo))
           .environment(\.colorScheme, .light)
           .frame(maxWidth: Self.side)
         DSQRCode(
           Self.link,
-          label: .qrCodeLabel,
+          accessibilityLabel: .qrCodeLabel,
           variant: .rounded,
           appearance: .init(modules: .dsInfo, corners: .dsError, background: .dsGroupedBackground)
         )
@@ -104,7 +104,7 @@ struct QRCodeShowcase: View {
       }
 
       ShowcaseGroup(title: .qrCodeGroupTooLong) {
-        DSQRCode(Self.tooLongText, label: .qrCodeLabel, failureSymbol: .qrCode)
+        DSQRCode(Self.tooLongText, accessibilityLabel: .qrCodeLabel, failureSymbol: .qrCode)
           .frame(maxWidth: Self.side)
       }
     }

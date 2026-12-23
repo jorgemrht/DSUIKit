@@ -16,7 +16,7 @@ extension DSQRCodeVariant {
 
 public struct DSQRCode<Icon: View, CornerIcon: View>: View {
   private let text: String
-  private let label: LocalizedStringResource
+  private let accessibilityLabel: LocalizedStringResource
   private let variant: DSQRCodeVariant
   private let cornerVariant: DSQRCodeVariant
   private let appearance: DSQRCodeAppearance
@@ -26,7 +26,7 @@ public struct DSQRCode<Icon: View, CornerIcon: View>: View {
 
   public init(
     _ text: String,
-    label: LocalizedStringResource,
+    accessibilityLabel: LocalizedStringResource,
     variant: DSQRCodeVariant = .square,
     cornerVariant: DSQRCodeVariant? = nil,
     appearance: DSQRCodeAppearance = .default,
@@ -35,7 +35,7 @@ public struct DSQRCode<Icon: View, CornerIcon: View>: View {
     @ViewBuilder cornerIcon: () -> CornerIcon = { EmptyView() }
   ) {
     self.text = text
-    self.label = label
+    self.accessibilityLabel = accessibilityLabel
     self.variant = variant
     self.cornerVariant = cornerVariant ?? variant.defaultCorner
     self.appearance = appearance
@@ -72,7 +72,7 @@ public struct DSQRCode<Icon: View, CornerIcon: View>: View {
     .clipShape(.rect(cornerRadius: .cornerRadiusL))
     .accessibilityIgnoresInvertColors(matrix != nil)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(Text(label))
+    .accessibilityLabel(Text(accessibilityLabel))
     .accessibilityAddTraits(.isImage)
     .accessibilityHidden(matrix == nil)
   }
@@ -191,8 +191,8 @@ private extension DSSystemSymbol {
 #Preview("QR codes") {
   DSThemePreview {
     HStack(spacing: .spacingM) {
-      DSQRCode("https://apple.com", label: "Link to the website")
-      DSQRCode("https://apple.com", label: "Link to the website", variant: .rounded) {
+      DSQRCode("https://apple.com", accessibilityLabel: "Link to the website")
+      DSQRCode("https://apple.com", accessibilityLabel: "Link to the website", variant: .rounded) {
         Image(systemSymbol: .star)
           .resizable()
           .scaledToFit()
@@ -201,15 +201,15 @@ private extension DSSystemSymbol {
       .environment(\.colorScheme, .light)
       DSQRCode(
         "https://apple.com",
-        label: "Link to the website",
+        accessibilityLabel: "Link to the website",
         appearance: .init(corners: .dsInfo)
       )
       .environment(\.colorScheme, .light)
-      DSQRCode("https://apple.com", label: "Link to the website", variant: .circular, cornerIcon: {
+      DSQRCode("https://apple.com", accessibilityLabel: "Link to the website", variant: .circular, cornerIcon: {
         Image(systemSymbol: .heart)
           .resizable()
       })
-      DSQRCode(String(repeating: "a", count: 5000), label: "Link to the website", failureSymbol: .failure)
+      DSQRCode(String(repeating: "a", count: 5000), accessibilityLabel: "Link to the website", failureSymbol: .failure)
     }
   }
 }
