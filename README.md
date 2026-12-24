@@ -129,6 +129,7 @@ Validation rules come from the app. The library runs them and shows the result u
 | `DSBanner` | Message anchored to an edge; VoiceOver reads it when it appears and when its message changes | status (success, warning, error, info), system symbol, optional dismiss |
 | `dsBanner` | The banner look for any view; on visionOS its color goes over Apple's `.bar` material until the theme sets a `background`, so it hides what scrolls below it | status |
 | `dsLoading` | Blocks a view or a whole screen with a progress card; the indicator is Apple's gray one, or in the accent when the theme sets it (not on macOS) | optional message, shape of the veil |
+| `dsLinear` (`progressViewStyle`) | Apple's `.linear` progress bar, which on the Mac keeps its color in an inactive window | tint |
 | `dsSkeleton` | Turns the view into its own loading placeholder; VoiceOver finds only the message you pass, so pass one unless the screen already says that it is loading | message for VoiceOver, appearance |
 | `dsAppUpdate`, `DSAppUpdateView` | Optional or forced app update prompt; a forced one stays until the app takes it away | texts, system symbol, actions |
 | `DSFeedbackView` | Form to send feedback: a topic, a message, an optional email and a switch to include the device information; not on tvOS or watchOS | topics, texts, system symbols, device information on or off at first, send action |
@@ -145,7 +146,16 @@ Present `DSFeedbackView` in Apple's `sheet`; it brings its own navigation bar. T
 }
 ```
 
-Progress has no style of its own: use Apple's, tinted with a role, such as `ProgressView(value: 0.6).progressViewStyle(.linear).tint(.dsAccent)`. Without the tint it takes the theme's `accent` when the theme sets one, and Apple's color when not.
+Apple's linear progress bar turns gray in an inactive window of the Mac, such as a panel that stays on screen while another app is active. When its color has a meaning, use `dsLinear`, which keeps it:
+
+```swift
+ProgressView(value: 0.9) { Text(.storage) }
+  .progressViewStyle(.dsLinear(tint: .dsWarning))
+```
+
+With no tint of its own it takes the `tint(_:)` around it, which is the theme's `accent` when the theme sets one, and Apple's color when not. On macOS, and on Mac Catalyst with the Mac idiom, the package draws the bar, in `.dsFill.secondary` with an edge in `.dsFill.tertiary`, with the size, the labels and the accessibility of Apple's; everywhere else it is Apple's own. A progress with no known amount, or one that follows a range of dates, is always Apple's, so it does turn gray. The bar has no animation of its own.
+
+For any other progress use Apple's styles, tinted with a role, such as `ProgressView(value: 0.6).progressViewStyle(.circular).tint(.dsAccent)`.
 
 ### Layout and content
 
@@ -312,12 +322,12 @@ Every role and its values are in the [color palette](Documentation/Design.md).
 
 | Convention | How it works |
 | --- | --- |
-| Appearance | Buttons and toggles are Apple's controls and take a `tint`; progress is Apple's, with `tint(_:)`. Cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. The QR code has only `.default`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
+| Appearance | Buttons and toggles are Apple's controls and take a `tint`; progress is Apple's, with `tint(_:)`, and `dsLinear` takes a `tint` too. Cards, text fields and skeletons have `.default` and `.tinted(_:)`; `.tinted(_:)` takes a role such as `.dsSuccess` or any color, and the skeleton a `Color`. The QR code has only `.default`. Every color of an appearance is a shape style, so it can be a role, and `color` reads it back as a `Color` when it is one; `nil` leaves an optional part out. Pass them with a leading dot, never by naming the type. |
 | Corner style | `dsCornerStyle(_:)` on a container changes the border shape of text buttons and cards below it and, on macOS but not on Mac Catalyst, of fields and text areas. A value passed to a component always wins. |
 | Card variant | `dsCardVariant(_:)` on a container sets the variant of every `dsCard()` and `.ds` group box below it, and `dsCardAppearance(_:)` its appearance, such as `.grouped` on a grouped background. A value passed to the card or the style always wins. |
 | Text field variant | `dsTextFieldVariant(_:)` on a container sets the variant of every `dsTextField()` below it. A variant passed to `dsTextField` always wins. |
 | Texts and symbols | The package defines no text, and its only symbols are the ones of the checkbox and of an error in a field, and the defaults of `DSCopyButton`, which the app can replace. Every text the package takes is a `LocalizedStringResource`, never a `String` or a `LocalizedStringKey`, including the `Label`, `Button` and `Tab` initializers with a `DSSystemSymbol`. The app passes every text and every other `DSSystemSymbol`. |
-| Accessibility | Controls Apple has are Apple's, with their accessibility. The few the package makes, such as the checkbox outside macOS, keep the behavior of the control they stand for. The skeleton shimmer and `dsAnimation` follow Reduce Motion. |
+| Accessibility | Controls Apple has are Apple's, with their accessibility. The few the package makes, such as the checkbox outside macOS or the bar of `dsLinear` on the Mac, keep the behavior of the control they stand for. The skeleton shimmer and `dsAnimation` follow Reduce Motion. |
 
 ## Example project
 

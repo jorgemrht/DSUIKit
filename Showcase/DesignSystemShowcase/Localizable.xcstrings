@@ -5143,6 +5143,24 @@
         }
       }
     },
+    "progress.group.keepsColor" : {
+      "comment" : "Header of the linear progress samples that keep their color in an inactive window.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linear that keeps its color"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lineal que conserva su color"
+          }
+        }
+      }
+    },
     "progress.group.linear" : {
       "comment" : "Header of the linear progress samples.",
       "extractionState" : "manual",
@@ -5175,6 +5193,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tinte"
+          }
+        }
+      }
+    },
+    "progress.keepsColor.caption" : {
+      "comment" : "Explains the linear progress samples that keep their color.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the Mac, Apple's linear bar turns gray in an inactive window. This one keeps its color."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el Mac, la barra lineal de Apple se vuelve gris en una ventana inactiva. Esta conserva su color."
           }
         }
       }
