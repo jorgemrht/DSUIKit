@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `.progressViewStyle(.dsLinear)`, with an optional `tint:`: Apple's `.linear` bar, which on the Mac keeps its color in an inactive window, where Apple's turns gray. A progress with no known amount, or one that follows a range of dates, is still Apple's.
+
 ## 3.0.0
 
 Every entry compares with 2.2.0.

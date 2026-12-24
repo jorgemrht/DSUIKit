@@ -116,6 +116,18 @@ struct ProgressShowcase: View {
         .tint(.dsAccent)
       }
 
+      ShowcaseGroup(title: .progressGroupKeepsColor) {
+        ShowcaseCaption(.progressKeepsColorCaption)
+        ProgressView(value: fraction) { Text(.progressUploading) } currentValueLabel: {
+          Text(fraction, format: .percent.precision(.fractionLength(0)))
+        }
+        .progressViewStyle(.dsLinear)
+        ProgressView(value: fraction) { Text(.bannersWarning) }
+          .progressViewStyle(.dsLinear(tint: .dsWarning))
+        ProgressView(value: fraction) { Text(.bannersError) }
+          .progressViewStyle(.dsLinear(tint: .dsError))
+      }
+
       ShowcaseGroup(title: .progressGroupCircular) {
         ProgressView(value: fraction) { Text(.progressSyncing) } currentValueLabel: {
           Text(fraction, format: .percent.precision(.fractionLength(0)))
