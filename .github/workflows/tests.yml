@@ -1,0 +1,75 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: ${{ matrix.platform }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: iOS
+            destination: platform=iOS Simulator,name=iPhone 18 Pro
+            example: DesignSystemShowcase
+          - platform: macOS
+            destination: platform=macOS
+            example: DesignSystemShowcase
+          - platform: tvOS
+            destination: platform=tvOS Simulator,name=Apple TV 4K (4th generation)
+            example: DesignSystemShowcaseTV
+          - platform: watchOS
+            destination: platform=watchOS Simulator,name=Apple Watch Series 12 (46mm)
+            example: DesignSystemShowcaseWatch
+          - platform: visionOS
+            destination: platform=visionOS Simulator,name=Apple Vision Pro
+            example: DesignSystemShowcase
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+      DESTINATION: ${{ matrix.destination }}
+      EXAMPLE: ${{ matrix.example }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run the tests
+        run: xcodebuild test -scheme DSUIKit -destination "$DESTINATION"
+      - name: Build the example app
+        run: xcodebuild build -project Showcase/DesignSystemShowcase.xcodeproj -scheme "$EXAMPLE" -destination "$DESTINATION"
+
+  build:
+    name: ${{ matrix.platform }}, Xcode ${{ matrix.xcode }}
+    runs-on: xcode-27
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Mac Catalyst
+            xcode: '27.3'
+            destination: generic/platform=macOS,variant=Mac Catalyst
+          - platform: iOS
+            xcode: '27.1'
+            destination: generic/platform=iOS
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+      DESTINATION: ${{ matrix.destination }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the library
+        run: xcodebuild build -scheme DSUIKit -destination "$DESTINATION"
